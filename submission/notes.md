@@ -1,5 +1,13 @@
-# Starting submission: Praxis as published
+# Degree 2,470 with private search projection
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
+The rank-two inverse with a common density cutoff uses the degree-32
+native ring with 77 rows. The form field has base degree 95 and
+relative degree 26.
 
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+The expanded sampler range is covered by a private 128-bit search
+projection drawn at decryption. All projected matches are verified
+exactly, and the public seed and ciphertext layout retain their
+original sizes.
+
+Twenty-two quotient chunks give 4,169 MiB and 960,849,372 million
+field multiplications in the protected local gate.
