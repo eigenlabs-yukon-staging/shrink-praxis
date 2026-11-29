@@ -1,5 +1,3 @@
-# Starting submission: Praxis as published
+# Single-cell Praxis with tag-conditioned RMS accounting
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
-
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+Conditioning on the sampled tags fixes the two increment lengths and still leaves an independent sum of 391,693 ordinary coordinates for the anchor. A conditional atom bound and the exact moments of a continuous upper bound on the larger increment reduce the squared RMS surcharge to (g+1)^2/3300. The 8,192-position chunking, one-phase search schedule, signed largest-log output and native Module-SIS instance are carried forward. The local gate reports 72 MiB and 99,883,418,777 million multiplications.
