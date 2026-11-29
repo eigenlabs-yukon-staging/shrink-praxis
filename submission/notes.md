@@ -1,5 +1,10 @@
-# Starting submission: Praxis as published
+# Degree 4,248 with small suffix orders
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
+The native coefficient ring has 132 rows and the form field is a tower
+of base degree 118 and relative degree 36. The stronger actual density
+condition confines every rank-three suffix order below g/100, so the
+full-width attached rectangles give mass times covolume below 3/g^3.
 
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+With nine aligned chunks the protected score is 5,449 MiB and 23,346
+million field multiplications. The proof uses the padding-free dense
+layout, native ring, and signed anchor timing analysis of earlier points.
