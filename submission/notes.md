@@ -1,5 +1,10 @@
-# Starting submission: Praxis as published
+# One linear weight family at degree 2,700
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
+The n=2,700 scalar form has one linear family and one Frobenius tie.
+The common high-density cutoff gives a full-width rank-two covolume
+bound of 2000001/1000000. The larger sampled box makes the protected
+Euclidean hardness threshold attainable at the lower matrix rank.
 
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+The local exact score is 3,547 MiB and 109,615,735 million field
+multiplications. It is a smaller, slower point than the degree-3,276
+linear-weight candidate.
