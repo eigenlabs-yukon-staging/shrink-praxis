@@ -1,5 +1,11 @@
-# Starting submission: Praxis as published
+# Degree 3,960 with one dense cutoff
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
+The native coefficient ring has 123 rows, and the form field has base
+degree 110 and relative degree 36. The inverse theorem uses one common
+density cutoff. Multiplying the prefix ceiling factors bounds the
+height directly in terms of mass and yields the full-width
+rank-three covolume constant 282843/100000.
 
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+Twenty-one quotient chunks give 5,248 MiB and 71,220 million field
+multiplications in the protected gate. The proof uses the
+padding-free native-ring construction and signed-anchor timing bound.
