@@ -1,0 +1,1055 @@
+# Praxis with a Euclidean coefficient-norm SIS reduction
+
+Let $N$ be the external variable count, $N_o=N$, and $N_*=N+3$ the sampled box dimension. The three internal Boolean tags preserve the external relation.
+
+## Amendment C5
+
+The checked predicate is
+
+```text
+ring_mode == dR and dR == 32 and ring_log == 5 and (q-1)%64 == 0 and lam == 100 and N == 391693 and nu == 2048 and nc == 1692 and pack_digits == 17 and is_int(short_columns) and 0 <= short_columns and 15*short_columns <= N and is_int(form_pad) and 3 <= form_pad and form_pad <= dR and n == 3276 and seed_degree == 91 and K1 >= K2+1 and K2 == 36 and J <= 24 and matrix_coeffs >= 55000000 and dR*((ell+1)*(3*floor(k/2)+2*(k%2))+2*floor(k/2)) + 2*(81*k+80*(ell+1)) + 2*D+N+nc+2099+(2*K1+2*K2+6)*(N+4)+K2 + (Delta-Delta/nu+2*ceil((D-1)/nu)+16)+(J+3)*n+C_mask + 152316+80*(n+J+1)+10000+189336+(N+1)+100 <= 3*matrix_coeffs and (J-1)*Delta+N+5+1655 <= 2*D-2
+```
+
+Let $d=d_R$, $s_0=\mathrm{seed\_degree}$, $s_p=\mathrm{short\_columns}$, $p_f=\mathrm{form\_pad}$, $S_0=\lceil(D-1)/\nu\rceil$ and $m=k(\ell+1)d$. Require $d=\mathrm{ring\_mode}=32$, $\mathrm{ring\_log}=5$, $64\mid q-1$, $\lambda=100$, $N=391693$, $\nu=2048$, $n_c=1692$, $\mathrm{pack\_digits}=17$, $0\le s_p\in\mathbb Z$, $15s_p\le N$, $p_f\in\mathbb Z\cap[3,32]$, $n=3276$, $s_0=91$, $K_1\ge K_2+1$, $K_2=36$, $J\le24$ and $m\ge55000000$. The work guard $W+V\le3m$ uses
+\[
+ W=d[(\ell+1)(3\lfloor k/2\rfloor+2(k\bmod2))+2\lfloor k/2\rfloor]+2(81k+80(\ell+1)),
+\]
+\[
+ \begin{split}
+ V={}&2D+N+n_c+2099+(2K_1+2K_2+6)(N+4)+K_2 \\
+ &+\Delta-\Delta/\nu+2S_0+16+(J+3)n+C_{\rm mask} \\
+ &+152316+80(n+J+1)+10000+189336+(N+1)+100.
+ \end{split}
+\]
+The ledger of C7 proves the bound for every admitted parameter choice.
+
+### The prescribed coefficient ring
+
+Use exactly $R=\mathbb Z[Y]/(Y^{32}+1)$ with basis $1,Y,\ldots,Y^{31}$. The modulus is irreducible over $\mathbb Q$ by Eisenstein at two after substituting $Y=X+1$: the constant term is two and the intermediate binomial coefficients vanish modulo two by repeated squaring. Since $64\mid q-1$, fix a primitive $64$th root $\omega$ in $\mathbb F_q$. Its 32 distinct odd powers are all roots of $Y^{32}+1$. Simultaneous evaluation is therefore a ring isomorphism $E:R/qR\to\mathbb F_q^{32}$ by interpolation and multiplicativity. This is a change of representation of the same uniformly sampled prescribed coefficient-ring challenge. Pack and measure norms in the displayed ordinary coefficient basis.
+
+To evaluate, first scale coordinate $j$ by $\omega^j$ and then apply the unnormalized Fourier matrix with kernel $\omega^2$. The radix-two transform has $32\cdot5/2=80$ twiddle positions and at least one free unit twiddle per block. The block counts sum to 31, so at most 49 twiddles cost a product. The 31 initial scalings give at most 80 products for $E$. Its inverse applies the inverse Fourier kernel and at most 32 final scalings by $32^{-1}\omega^{-j}$, totaling at most 81. Both unnormalized Fourier matrices are symmetric, so the corresponding transposes reverse the order of scaling and transformation with the same counts. Thus $U_d=81$ bounds $E^{-\top}$ and $V_d=80$ bounds $E^\top$.
+
+### Seed-oracle encoding
+
+At each existing seed and entry index, the raw answer is a uniform independent tuple in $\mathbb F_q^{d_R}$ in evaluation-map order, reused on repeated queries. The conceptual ring entry is its inverse under the bijection $E$, hence uniform in the integral coefficient basis. Encryption and decryption consume the tuple directly, so no per-entry forward transform is needed. $W$ charges the transforms of the mask functionals and accumulated columns. Targets programs the same representation from the uniform coefficient challenge.
+
+For the regular right list require $(J-1)∆+N_o+5+1655\le2D-2$.
+
+## Amendment I2
+
+Use $R_{\rm tr}\ge18$ and require
+\[
+1000\exp(-99 R_{\rm tr}^2 N/(200(N+3)))\leε_{\rm tr}.
+\]
+The remaining requirements are $ε_{\rm tr}<μ$, $g^5μ>1$, $ε_{\rm tr}<μ_{\rm tr}$, and $g^3μ>2$, where $μ=θ-100ε_{\rm tr}$. The actual covariance trimming radius is $\widehat R=R_{\rm tr}\sqrt{N/(N+3)}$, with $N_*=N_o+3$. I3 proves the upper tail $10^d\exp(-99\widehat R^2/200)$ by Markov's inequality. For counting use the enclosing ellipsoid of radius $R_{\rm tr}\ge\widehat R$, as in I3.
+
+Any projected feature-row deviation from the center is at most $\widehat R(g/\sqrt{12})\sqrt{N_*}$ times that row's coefficient sup norm by Cauchy--Schwarz. A difference doubles this bound, which gives $R_{\rm tr}g\sqrt{N/3}=T_{\rm tr}$ as the factor. The determinant and lifting comparisons in I5 and I6 therefore use the protected definition of $T_{\rm tr}$. The other uses concern the trimming loss and the enclosing ellipsoid.
+
+## Amendment I3
+
+The complete checked predicate is
+
+```text
+Lambda1 >= 2*sqrt(3)*R_tr*sqrt((N+3)) and Lambda2 >= sqrt(2)*pi*R_tr**2*(N+3) and Lambda3 >= 20*pi*R_tr**3*(N+3)*sqrt((N+3))/(9*sqrt(2)) and ((1+2/10**7)**6*max((68/10)*5*(1+11657/2000),128*34/19)<(381/25)**2 and (17/5)*(381/25)<52 and 4*(381/25)<61 and 4*(1+2*(N+3)/2**49)**4<10*(431/1000))
+```
+
+The amended (I3) is
+\[
+Λ_1\ge 2\sqrt3 R_{\rm tr}\sqrt N_*,\qquad
+Λ_2\ge \sqrt2 π R_{\rm tr}^2 N_*,\qquad
+Λ_3\ge \frac{20 π R_{\rm tr}^3 N_*\sqrt N_*}{9\sqrt2} .
+\]
+The rank-two and rank-three geometric lower bounds change. All three inequalities here are checked by the parameter model.
+
+### Which inverse-theorem steps use the change
+
+P3 includes I3. Other admissibility tests are independent of $Λ_i$. The unchanged lattice operations define all prefixes and fibers. The strong regularity bound $mh\leγ_d/g^d$ implies the original one. I2 gives the trimming loss, and mu_tr proves the rank-two base and excludes the premise of B.18(c). The projected counts below feed I3 regularization and I6 inversion.
+
+### Integer-lattice facts used below
+
+For an integral basis $B$ with a largest row minor on $J$, each component of $y\in{\rm span}_{\mathbb R}B$ is $B_iB_J^{-1}y_J$, with entries of the row $B_iB_J^{-1}$ bounded by one in absolute value by Cramer's rule and maximality of the minor. The component is therefore at most $\|y_J\|_1$ in absolute value. When the columns of $B$ generate a saturated integer lattice, their quotient in the ambient free integer group is torsion-free and finitely generated, hence free. Extending these columns by lifts of a quotient basis gives a unimodular basis of the ambient group. Taking its transpose shows $B^\top\mathbb Z^I=\mathbb Z^d$.
+
+For the lifting fact, let $Δ$ be an integer matrix of rank $k'>0$ with a nonzero minor $M$ of order $k'$ on rows $I_0$ and columns $J_0$. Put $δ=\det M$. Assume $δ\ne0\bmod q$, so $M$ is invertible modulo the prime $q$. Given $c^\topΔ=0\bmod q$, write $I_1$ for the remaining rows and choose an integer vector $w\equivδ^{-1}c_{I_1}\bmod q$. Set $u_{I_1}=δ w$ and $u_{I_0}^\top=-w^\topΔ_{I_1,J_0}{\rm adj}M$. Then $u^\topΔ_{J_0}=0$ by the adjugate identity. Those columns span the column space over $\mathbb Q$, so $u^\topΔ=0$. The inside rows also agree with $c$ modulo $q$, by uniqueness of the solution for them using $M$ invertible modulo $q$. For rank zero take $u=c$. These facts use no inverse-parameter condition other than the nonzero modular minor at the lifting step.
+
+### Prefix estimates
+
+Here are the unchanged parts of the prefix lemma on the amended parameter domain. Let $Θ$ be a saturated lattice of rank $d$, with integral basis matrix $B$ and a largest minor on $J$. Order its coordinates with $J$ first, let $I_k$ be the first $k$ coordinates, and let $Θ_k={\rm span}_{\mathbb R}(B_{I_k})\cap\mathbb Z^{I_k}$, $k\ge d$. Let $h_k,m_k$ be its height and largest fiber density. Its rank is $d$ because the selected minor remains invertible. If $Y$ is a basis of $Θ_k$, then $B_{I_k}=Y C$ for an integral nonsingular $d$-square matrix $C$. The fibers of the prefix are thus the level sets of $B_{I_k}^{\top}r$. The group $G_k=B_{I_k}^{\top}\mathbb Z^{I_k}=C^\top\mathbb Z^d$, by saturation and the integer-lattice lemma (b), has index $|\det C|$ in $\mathbb Z^d$. The $d$-row determinants of $B_{I_k}$ are multiplied from those of $Y$ by $\det C$. As their largest absolute value is the original $h(Θ)$, this gives $h_k [\mathbb Z^d:G_k]=h(Θ)$ and shows that $J$ is still a largest minor for $Θ_k$. At $k=d$, the column span is all of $\mathbb R^J$, so $Θ_d=\mathbb Z^J$, $h_d=1$ and $m_d=g^{-d}$. At the full set of coordinates the saturated lattice is $Θ$.
+
+On adding the next row to $B_{I_k}$, let $s_k$ be the order of that row as a column in the quotient $\mathbb Z^d/G_k$. Adjoining it multiplies the size of the subgroup modulo $G_k$ by $s_k$, so $h_{k+1}=s_k h_k$ by the index identity. For a fixed value of $B_{I_{k+1}}^\top r$, the new coordinate is in at most one residue class modulo $s_k$; its allowed values in an interval of $g$ integers number at most $\lceil g/s_k\rceil$. For each such value the remaining prefix has fiber density at most $m_k$. Consequently $m_{k+1}\le m_k\lceil g/s_k\rceil/g$. If $s_k\ge g$ this also makes the new coordinate constant on the fiber. If $s_k=1$, the power inequality $m_{k+1}^b h_{k+1}^{b-1}\le m_k^b h_k^{b-1}$ is immediate. For $2\le s=s_k<g$, use $\lceil g/s\rceil/g\le 1/s+1/g\le s^{-1+1/b}$. To verify the second inequality, if $s\ge2^b$ then $1/s+1/g<2/s\le s^{-1+1/b}$. Otherwise $g\ge2^b$ and the concave function $x^{1/b}-1-x/2^b$ is nonnegative on $[2,2^b]$: it is zero at $2^b$, and at $2$ it is at least $(\log 2)/b-2^{1-b}>0$ for $b\ge7$. The last strict inequality follows from $\log 2>1/2$ and $2^{b-2}>b$ for integers $b\ge7$. This proves the power inequality in all its cases.
+
+Rank-two regularity at the common cutoff is proved in mu_tr.
+
+### Trimming estimate
+
+For the trimming lemma, a centered uniform box entry can be added to a uniform independent variable on $[-1/2,1/2]$ to get the continuous uniform variable on $[-g/2,g/2]$. The added variable's moment generating function is at least one by convexity, so the centered box entry has moment generating function bounded by $\sinh(x)/x$ with $x=tg/2$ at argument $t$. Its series is bounded by $e^{x^2/6}$ because $(2j+1)!\ge6^j j!$ for $j\ge0$, by induction on $j$. Let $Y=B^\top r-\mathbb E[B^\top r]$ and $\Sigma=(g^2/12)B^\top B$. Independence of the box entries gives $\mathbb E e^{u^\top Y}\le e^{u^\top\Sigma u/2}$. With $Z$ an independent standard $d$-dimensional Gaussian, the Gaussian moment generating function gives
+\[
+ \mathbb E e^{(99/200)\|\Sigma^{-1/2}Y\|_2^2}
+ =\mathbb E e^{\sqrt{99/100} Z^\top\Sigma^{-1/2}Y}
+ \le \mathbb E e^{(99/200)\|Z\|_2^2}=10^d .
+\]
+The inequality conditions on $Z$; the last equality follows by scaling each normal density in the integral. By Markov's inequality the probability of being outside the trimming ellipsoid is at most $10^d e^{-99\widehat R^2/200}\leε_{\rm tr}$ by (I2) and $d\le3$. Trimming any subset removes at most that absolute density. This establishes the trimming conclusion without a norm assumption.
+
+### Projected fiber counts
+
+The claim of `lem:sparse` is as follows. Let $B$ be a basis of an integral lattice $Θ$ on $I\subseteq[N_*]$, of rank $d\in[3]$. Take $i'\in[N_*]\setminus I$. Let $F\ne\varnothing$ be a set in the box on $I\cup\{i'\}$ trimmed by $Θ$, and $\Phi(r)=(B^\top r_I,r_{i'})$. If (a) $\Phi(F)$ has affine dimension $d+1$ and lies in a coset of an index-$q$ subgroup of $\mathbb Z^{d+1}$, then
+$\Pr[F]\leΛ_d g^d h(Θ)m(Θ)/q$.
+If (b) $F^\perp$ has rank $d'$ with $1\le d'<d$, a largest minor on $J\subseteq I$, and every vector of $F^\perp$ restricts to a vector in ${\rm span}_{\mathbb R}Θ$ on $I$, then
+$\Pr[F]h(F^\perp)\leΛ_{d-d'} g^{d-d'}h(Θ)m(Θ)$.
+Here $F^\perp$ is the lattice of integer vectors normal to the differences in $F$.
+
+For each possible image $(y,x)$, the probability of $B^\top r_I=y,r_{i'}=x$ is at most $m(Θ)/g$ by independence, so $\Pr[F]\le|\Phi(F)|m(Θ)/g$. We count images in $C=\mathcal{T}_Θ\times[2,g+1]$.
+
+For (a), put $s=d+1$, $δ=q$, $J=\varnothing$, and let $p$ be the identity. Write $B=(B_1,B_2)$ with $B_1$ empty, and use $|\det(B_1)_J|=1$.
+For (b), put $s=d+1-d'$ and let $Y$ be an integral basis matrix of $F^\perp$; $Y_J$ is invertible. The submatrix $B_J$ has row rank $d'$ since the columns $Y_J$ lie in its real column span. The integral kernel of $B_J$ is saturated in $\mathbb Z^d$, of rank $d-d'$. It has a basis that extends to an integral basis of $\mathbb Z^d$: the quotient by a saturated subgroup of $\mathbb Z^d$ is finitely generated and torsion-free, hence free, and lifts of a quotient basis give the extension. Using this basis change, write $B=(B_1,B_2)$ where $(B_2)_J=0$ and $(B_1)_J$ is invertible square. The columns of $B_2$ number $s-1$. Trimming is basis independent since the mean and covariance transform by the same invertible change on the image coordinates.
+
+In case (b), the injective map $a=(a_{[d]},a_{d+1})\mapsto(Ba_{[d]},a_{d+1})$ maps the real annihilator of the differences of $\Phi(F)$ isomorphically onto the real annihilator of the differences of $F$, by the restriction assumption. The first annihilator has dimension $d'$ and its integer points form a saturated lattice with basis matrix $V$. The real annihilator of differences of $F$ is spanned by its integer points because those differences are integer vectors, so the restriction premise on integer normals suffices for this isomorphism. Split its rows into $V_1,V_2,V_3$ of lengths $d',s-1,1$. The image of its basis is $Y A$ for an integral nonsingular $d'$-square matrix $A$, as its columns are integral independent normals. At rows $J$, this gives
+\[
+(B_1)_J V_1=Y_J A .
+\]
+Consequently $V_1$ is invertible and $|\det(B_1)_J| δ\ge h(F^\perp)$, where $δ=|\det V_1|$. Write $y=(y_1,y_2)$ according to the basis split. Projection $p:(y,x)\mapsto(y_2,x)$ is injective on any affine translate of the kernel of $V^\top$, because there the first block of a difference is determined by $V_1^\top$. It therefore preserves the affine dimension of $\Phi(F)$, which is $s$. The projections of differences of image points lie in the kernel of
+\[
+ (y_2,x)\longmapsto V_2^\top y_2 + x V_3^\top
+          \pmod{V_1^\top\mathbb Z^{d'}} .
+\]
+The map is onto because $V^\top \mathbb Z^{d+1}=\mathbb Z^{d'}$ by saturation and `lem:lattice-facts` (b), while the $y_1$ contribution vanishes in the quotient. The kernel has index $δ$ in $\mathbb Z^s$. Thus in both cases $p(\Phi(F))$ has full affine dimension $s$, cardinality $|\Phi(F)|$, and lies in $p(C)$ and in a coset of an index-$δ$ lattice.
+
+A full-dimensional finite set $X$ of $m$ points in such a coset has ${\rm vol}_s{\rm conv}(X)\ge(m-s)δ/s!$. To see this, start from any $s+1$ affinely independent points forming a simplex. One can add the points successively while maintaining a triangulation of their hull using all inserted points as vertices. For a point outside the hull, each boundary facet simplex strictly visible to the point gives a new simplex by coning it to the point. Those simplices have disjoint interiors and fill the new region, as rays from the point first hit the old hull in its visible boundary. At least one facet is strictly visible, so at least one full simplex is added. If a point is in the hull, take the unique smallest face of the triangulation containing it. This face has positive dimension since the point is distinct from all earlier vertices. Subdivide that face by coning its boundary faces to the point and make the corresponding subdivision of every full simplex incident to it, by adjoining the complementary simplex vertices. This covers exactly those full simplices and replaces each by at least two, since the point lies in the relative interior of the face. Hence there are at least $m-s$ full simplices. Each has volume at least $δ/s!$, since the determinant of $s$ independent differences of coset points is a nonzero integer multiple of the determinant $δ$ of its lattice. Since $m\ge s+1$, the region containing $X$, if convex, has volume at least $δ/s!$. In particular, applying both consequences to $p(C)$ gives
+\[
+ |\Phi(F)|\le s!{\rm vol}_s p(C)/δ+s
+             \le (s+1)!{\rm vol}_s p(C)/δ .
+\]
+
+The projection of the ellipsoid $\mathcal{T}_Θ$ to the last $s-1$ coordinates has volume at most $v_{s-1}R_{\rm tr}^{s-1}(g/\sqrt{12})^{s-1}\sqrt{\det(B_2^\top B_2)}$, where $v_j$ is the volume of the Euclidean unit $j$-ball. Indeed, write its enclosing ellipsoid as the image of a unit ball by $R_{\rm tr}\Sigma_Θ^{1/2}$ plus the center. The projected map has a Gram matrix on its range equal to the bottom-right block $R_{\rm tr}^2(g^2/12)B_2^\top B_2$, which gives the product of its nonzero singular values. The interval in $p(C)$ has length $g-1$. In either case $(B_2)_J=0$. By expansion of $\det(B_2^\top B_2)$ into squared row minors, and because $|\det(B_1)_J\det(B_2)_{J'}|=|\det B_{J\cup J'}|\le h(Θ)$ for each $J'\subseteq I\setminus J$ of size $s-1$,
+\[
+ |\det(B_1)_J| \sqrt{\det(B_2^\top B_2)}
+ \le h(Θ)\sqrt{\binom{N_*}{s-1}} .
+\]
+Combining with the counting bound and $\Pr[F]\le |\Phi(F)|m(Θ)/g$ gives
+\[
+ \Pr[F]|\det(B_1)_J|δ
+ \le g^{j}h(Θ)m(Θ)
+      (j+2)!v_j R_{\rm tr}^{j}\sqrt{\binom{N_*}{j}/12^j},
+ \ j=s-1 .
+\]
+Use $\binom{N_*}{j}\le N_*^j/j!$ and $v_1=2,v_2=π,v_3=4π/3$. The three upper bounds on the geometric factor are $2\sqrt3 R_{\rm tr}\sqrt N_*$, $\sqrt2π R_{\rm tr}^2N_*$, and $20π R_{\rm tr}^3N_*^{3/2}/(9\sqrt2)$. They are at most the three allowed $Λ_j$. In case (a), divide by $q$ to obtain the claim. In (b), replace $|\det(B_1)_J|δ$ by $h(F^\perp)$ on the left to obtain the claim.
+
+### Regularization with the new count
+
+This subsection proves regularization under the growth conditions in Amendment I4.
+
+The claim of `lem:regularize` is that a saturated lattice $Θ$ on $I\subseteq[N_*]$ of rank $d\in[4]$ with $m(Θ)\geμ+(4-d)ε_{\rm tr}$ is contained in a regular saturated lattice of rank in $[d,4]$ and maximum fiber density at least $m(Θ)-(4-d)ε_{\rm tr}$.
+
+Write $e=ε_{\rm tr}$ in this paragraph and the next two. Induct downwards on rank for all such $I$ simultaneously. Each recursive normal and its regular extension use the same prefix coordinates. An extension is only to the next coordinate of $I$. The premises at ranks three and four are impossible by the pivot mass bound and $μ>g^{-3}$. At rank two use the full-normal rule of mu_tr with no deletion. Every rank-two return has passed through that case. For rank one, use `lem:prefix` with a largest minor at $J$ and $J$ first in the coordinate order. Denote the prefixes by $Θ_k$, their heights and max densities by $h_k,m_k$, and the step order by $s_k$. The densities are nonincreasing, so each is at least $μ+(4-d)e$. Take a densest fiber of $Θ_k$ to form $F_k$. If the preceding $F_{k-1}^\perp$ strictly contains $Θ_{k-1}$, trim this fiber using $\widetildeΘ_{k-1}$ specified below. Otherwise leave the fiber whole. The density of each $F_k$ is at least $m_k-e$ by `lem:trim`. Its normal lattice contains $Θ_k$. If this inclusion is strict, saturation gives a rank $d_k>d$. Its rank is at most two by $μ>g^{-3}$ and the pivot mass bound, since $\Pr[F_k]\ge μ$. Its max fiber density is at least $\Pr[F_k]\geμ+(3-d)e\geμ+(4-d_k)e$. By induction let $\widetildeΘ_k$ be a regular saturated containing lattice of rank at least $d_k$, with $m(\widetildeΘ_k)\ge m(F_k^\perp)-(4-d_k)e\ge m_k-(4-d)e$. This constructs the trimming lattice for the next step, and if $F_{|I|}^\perp\neΘ$ it gives the desired final lattice.
+
+If $F_{|I|}^\perp=Θ$, let $j<|I|$ be the last strict index, or $j=d-1$ when there is none. For $j<k<|I|$ the step order $s_k$ is below $g$. Otherwise `lem:prefix` (b) would make the new coordinate constant in the fiber of $Θ_{k+1}$ containing $F_{k+1}$; its unit vector would then be in $F_{k+1}^\perp=Θ_{k+1}$ and vanish at $J$, forbidden by `lem:lattice-facts` (a). Iterating the power inequality in `lem:prefix` (b) gives
+\[
+ μ(m(Θ)h(Θ))^{b-1}
+ \le m(Θ)^b h(Θ)^{b-1}
+ \le m_{j+1}^{b}h_{j+1}^{b-1}.
+\]
+When $j=d-1$, $m_d=g^{-d}, h_d=1$. The bound on $γ_d^{b-1}$ in (I4) gives $m_d^{b}h_d^{b-1}\leμ(γ_d/g^d)^{b-1}$.
+
+When $j\ge d$, let $\tilde d$ be the rank of $\widetildeΘ_j$. The set $F_{j+1}$ uses this lattice for trimming. Its normal lattice is exactly $Θ_{j+1}$, of rank $d<\tilde d$, and with largest minor on $J$ by `lem:prefix` (a). Restrictions to the first $j$ coordinates lie in the span of $Θ_j$ by the definition of the prefix lattice, hence in the span of $\widetildeΘ_j$. Apply projected count (b). Since $\Pr[F_{j+1}]\ge m_{j+1}-e\ge m_{j+1}/A_{\rm inv}$ by (I4) and $m_{j+1}\geμ$, the stronger induction bound gives
+\[
+ m_{j+1}h_{j+1}\le A_{\rm inv}L_{\tilde d,d}γ_{\tilde d}/g^d .
+\]
+Also $m_{j+1}\le m_j\le\Pr[F_j]+e\le g^{-d-1}+e\leμ P_d^{b-1}$ by the rank of $F_j^\perp$ and (I4). For $d=1$, (I4) allows $2e$ in the numerator and therefore implies the same inequality. Here $L_{\tilde d,d}=Λ_{\tilde d-d}$. Thus (I4) gives $A_{\rm inv}L_{\tilde d,d}γ_{\tilde d}P_d\leγ_d$. Multiplying yields $m_{j+1}^b h_{j+1}^{b-1}\leμ(γ_d/g^d)^{b-1}$. Now $b>1$ and $μ>0$ give $m(Θ)h(Θ)\leγ_d/g^d$. This proves regularity and finishes the induction.
+
+B.21 follows from the same induction at the common cutoff $μ_{\rm tr}=μ$. Its rank-three base (B.18(c)) has empty premise. For rank one its input slack is $2e$. The trimmed normal then has mass at least $μ+e$, as required for the rank-two base of B.21; that base has zero loss. All other bounds in the proof use only $m\geμ$.
+
+## Amendment I4
+
+Require $g^2\le2^{40}\cdot2^λ$, $Γ_i\geγ_i$, and $γ_i μ_{\rm tr}\le Γ_i μ$ for $i=1,2$, together with
+\[
+\begin{gathered}
+ Γ_3\ge9ξ_{\rm tr},\qquad
+ A_{\rm inv}\geμ_{\rm tr}/(μ_{\rm tr}-ε_{\rm tr}),\\
+ P_2^{b-1}\ge(g^{-3}+ε_{\rm tr})/μ_{\rm tr},\qquad
+ P_1^{b-1}\ge(g^{-2}+2ε_{\rm tr})/μ_{\rm tr},\\
+ γ_2^{b-1}\ge g^{-2}/μ_{\rm tr},\qquad
+ γ_1^{b-1}\ge g^{-1}/μ_{\rm tr},\\
+ γ_2\ge A_{\rm inv}Λ_1Γ_3P_2,\qquad
+ γ_1\ge A_{\rm inv}\max\{Λ_1γ_2,Λ_2Γ_3\}P_1 .
+\end{gathered}
+\]
+The upper range gives $\sqrt g\le 2^{10}2^{λ/4}$, so the expected $O(\sqrt g N_*^{1/4})$ group work is $O(2^{λ/4}N_*^{1/4})$ for the common efficiency derivation.
+
+I3 uses the displayed bounds at the common cutoff $μ_{\rm tr}=μ$. The unchanged $H_2\geγ_2/(g^2μ)$ bounds the height by the stronger induction inequality. I5–I6 use these bounds for the minor tests and inverse. Trimming and sparse counting depend on the basis, covariance and fiber density, as shown in I3.
+
+## Amendment mu_tr
+
+Set $μ_{\rm tr}=μ=θ-100ε_{\rm tr}$. The checked $g^3μ>2$ implies $μ>g^{-3}$. Since $g\ge2^{49}$, $1\leξ_{\rm tr}\le\exp(508/g)\le1/(1-508/g)<2$. Thus the denominator in $H_3=ξ_{\rm tr}g/(g^4μ-ξ_{\rm tr})$ is positive. I4 gives $H_i=Γ_i/(g^iμ)\geγ_i/(g^iμ)$ for $i=1,2$; write $γ_3=Γ_3$. I3 gives the projected counts and prefix growth at this common cutoff.
+
+A rank-$d$ normal has fiber mass at most $g^{-d}$ by conditioning on all coordinates outside an independent set of $d$ pivots. For a saturated rank-two lattice of mass $m\ge μ$, the full normal of a densest fiber contains it and has rank at most two by that bound. Both lattices are saturated, so they are equal. Let $s_i$ be the suffix orders for a largest minor first, with $h=\prod_i s_i$ by the height formula in I3. The ceiling factors of the prefix lemma and $\lceil g/s\rceil\le(g+s-1)/s$ give
+\[
+ m\le\frac{g^{-2}}{h}\prod_i\left(1+\frac{s_i-1}{g}\right)
+ \le\frac{g^{-2}}{h}\left(1+\frac{h-1}{g}\right).
+\]
+The last inequality follows by induction: the product of the factors for orders $a$ and $b$ is at most the factor for $ab$, since $(a-1)(b-1)/g^2\le(a-1)(b-1)/g$. Consequently
+\[
+ h\le\frac{g-1}{g^3m-1}<g,\qquad mh<2/g^2\le γ_2/g^2.
+\]
+This proves the rank-two base with zero loss and gives $h\le γ_2/(g^2μ)\le H_2$. The rank-three premise at the trimming cutoff is empty. The prefix and trimming lemmas depend on fiber geometry and I2's covariance radius, as established in I3; the cutoff enters through these density and height bounds. The controlled inverse minors are in I5 and I6.
+
+## Amendment I5
+
+Keep $Λ_dγ_d<μq$ for $d=1,2,3$, with $γ_3=Γ_3$. Require $γ_1T_{\rm tr}<qgμ$, $4γ_2T_{\rm tr}^2<qg^2μ$ and $54Γ_3T_{\rm tr}^3<qg^3μ$. These compare the actual heights: the regularization bound $mh\le γ_d/g^d$ and $m\ge μ$ give $h\leγ_d/(g^dμ)$ for the applicable ranks one and two. Since $1!=1$, $2!\le4$ and $3!\le54$, the bound needed for the normalized minors in I6 is $h d!T_{\rm tr}^d<q$. The rank-three comparisons are retained as conservative guards. Require also $g^{-5}<μ$ and $2400000/q+5/g^5<μ$. These are the additional strict guards on the domain. The actual density of I2 already bounds the heavy-stack and normal rank by two; the former $480000g^4<q$ guard is only needed for the rank-four case. The view, extraction and reduction use three gradients and three probes.
+
+### Centered box sampler
+
+First draw independent length-$g$ boxes $u_i$, $1\le i\le N_*$, and $u_\diamond$ on $\{2,\ldots,g+1\}$. Set $u_0=A_0+u_\diamond-\lfloor\sum_i u_i/2\rfloor$, $A_0=\lceil N_*(g+1)/2\rceil$. Set $r=u$ modulo $q$ in the right factors. For each Boolean variant with homogeneous entry one use the integer $u^\top v$ for search. Write $\mathrm{wt}(v)=\sum_{i=1}^{N_*}v_i$. Its public center is $\lfloor A_0+(g+3)(1+{\rm wt}(v)-N_*/2)/2\rfloor$. Its centered error against the independent centered box sum is at most $3/2$ and its variance bound is $(g^2-1)(N_o+7)/48$, by the sum of squared coefficients (one diamond of coefficient one and $N_*$ coefficients $\pm1/2$). Its deterministic centered magnitude is at most $(N_o+5)(g-1)/4+3/2<B_{\rm search}/2$ for the admitted $N$, using the unchanged $B_{\rm search}=(N+1)(g+1)$. Tag differences remain bounded by $g$ and have the same distributions. The box dimension is $N+3$.
+
+### Heavy stacks
+
+The centered-sampler lemma in search_spread gives guessing probability at most $g^{-d}$ for rank $d$, using the independent diamond when the homogeneous column is a pivot. Since $θ>μ>g^{-3}$ by I2, every heavy stack has rank at most two. A homogeneous-zero row has the independent box law, so I6 applies.
+
+## Amendment I6
+
+The complete replacement predicate in the protected evaluator’s expression language is
+
+```text
+2*beta < q and beta >= beta_sis and R_tr == 18 and b == 49 and g >= 2**49 and g < 2**70 and 10000000*(N+3) <= g and g%4 == 0 and H2**16 < g**39 and 10000*eps_tr <= (theta-100*eps_tr) and 1000*g**4*(theta-100*eps_tr) >= 431 and cov2 >= 16001/1000 and is_int(beta_sis) and 1 <= beta_sis and 2*beta_sis < q and beta_sis**4 < q**3 and beta_sis*g**2*(theta-100*eps_tr) >= sqrt(N+3)*gamma1_inv and 200*beta_sis**2*g**2*(theta-100*eps_tr) >= 231*cov2*q and H1 < g**4 and beta_sis*g*(theta-100*eps_tr) >= 67000*cov2+200
+```
+
+Write $B_E={\rm beta\_sis}$, $C_2={\rm cov2}$, $e=ε_{\rm tr}$. The guards use $g^4μ\ge431/1000$, $C_2\ge16001/1000$.
+
+The inverse theorem for the actual sampler is proved next. The exact Euclidean bounds and lift appear in msis_bound. The still stronger protected bound on $β$ in P4 supports the same reduction-time and range hypotheses. Neither the admissibility comparison E nor the inverse argument changes the security target.
+
+### Joint inverse on the box coordinates
+
+Write $e=ε_{\rm tr}$. Let a nonzero modular row family on box coordinates have maximum joint fiber probability $p>θ$. Zero columns can be removed. In each active prefix let $p_i$ be the maximum modular fiber mass. Conditioning the new coordinate proves $p_i\ge p_{i+1}$. We construct a regular saturated lattice of rank $d\le2$ containing the prefix row family modulo $q$ and of mass at least $p_i-4e>μ$. At the first nonzero column, the prefix is contained in $\mathbb Z$ of mass $1/g$; $γ_1\ge1$ by I4.
+
+For an extension write each prefix row as $Bc'$ modulo $q$ in the current basis $B$ and append its last entry to obtain a coefficient vector $c$. Trim a densest longer modular fiber by the old lattice to get $F$ of mass at least $p_{i+1}-e$. Its image $\Phi=(B^\top r_I,r_{i+1})$ lies in the common affine equations for all the $c$, at least one of which is nonzero and defines an index-$q$ coset since an appended coefficient is nonzero. The projected count (a) of I3 and $Λ_d γ_d<qμ$ exclude affine dimension $d+1$.
+
+Let $Δ$ have columns formed by differences of image points from a fixed point and rank $k'\le d$. Choose a maximal pivot $B_J$ of determinant magnitude $h$ and normalize by $A^{-1}$ for $A={\rm diag}(B_J^\top,1)$. All entries of $A^{-1}Δ$ have magnitude at most $T_{\rm tr}$ by I2. Every minor of $A^{-1}$ multiplied by $h$ is integral by the complementary-minor identity, obtained by appending complementary standard columns and expanding after multiplication by $A$. Cauchy–Binet gives the same property for minors of $A^{-1}Δ$. A nonzero $k'$-minor times $h$ has magnitude below $q$ by I5, using $h d!T_{\rm tr}^d$. Since $q\nmid h$ and all $(k'+1)$ minors vanish, this proves rank $k'$ modulo $q$. The rank-zero case needs no minor. Apply the integer lifting fact of I3 to every $c$ to obtain integer annihilators of the image differences reducing to the chosen coefficients. Their pullbacks $(Bu_{[d]},u_{d+1})$ are normals to $F$ and lift all new prefix rows. This normal lattice has rank in $[1,2]$ by $g^{-3}<μ$ and the pivot mass bound, and mass at least $p_{i+1}-e>μ+3e$. Regularization in I3 loses at most $3e$ and yields the next invariant. All domains are subsets of the same $N_*$ coordinates.
+
+A form with zeroth coefficient zero and probability above $θ$ has exactly the pure-box law of this lift. The terminal normal lattice admits a short multiple of that line by the mass-covolume estimates and short-vector bounds in msis_bound, which use the lift and density. Its Euclidean radius $B_E$ is at most $β$, and the infinity norm is at most the Euclidean norm. Restore all zero coordinates, including coordinate zero, to obtain the amended inverse theorem. The covariance trimming estimate in I2 supplies the loss budget for every induction step.
+
+## Amendment Ncmp
+
+For the variable $u$ used by the bound $E$, set
+\[
+N_{{\rm cmp}}(u)=\frac{u(u+10)}8 .
+\]
+The remaining formula for $E$, the values of $u=2Q+2$ used by the proof, and the two tests in (P5) are as specified in the protected model. The new count applies to the bad events that can pay a $θ$ charge. The other pair and entry terms continue to pay for the full collection of possible coincidences.
+
+### Coupling and bad events
+
+Fix $M,Q$. By the symbolic-game coupling, replace the masked message by an independent uniform string through the first target query, before its answer. Sample the resulting formal-equality simulation with label images independently of coins and $r$. Receive the initial entries, give each guessed operand a fresh variable of its group and insert each result only if formally new. Each call adds at most three entries.
+
+Assign independent uniform exponents to guesses and evaluate. Couple with the real random-mask run until two formally distinct same-group entries coincide. Share fresh labels for new result values. For a guessed operand reuse its independent exponent unless previously assigned, in which case redraw uniformly among unused exponents. This is uniform on unused exponents as required by the injection law. Before a collision the transcripts agree by induction. Initial collisions have the initial mark. At a later good collision the difference is guess-free in the target group; the new entry cannot be a guessed operand introducing a fresh variable. The result receives the old label and the monitor marks a good difference. A redraw of a guessed operand is already a bad collision with its new variable, even if no mark is recorded then. A charged target query before a collision specifies an existing evaluated target entry with a bad expression (an unassigned entry gives the guess mark). Thus charged first marks are covered by bad noninitial collisions or bad target-value events.
+
+Use difference $D$ and $χ=0$ for a collision, entry $D$ and $χ=1$ for a target query. The source-group view bounds guess-free source differences by $ε_f$. With a guess variable, a nonzero guess-monomial coefficient is a constant or a formally nonzero source expression, since only pairing multiplies source terms. For every fixed $r$ the latter is nonzero on some valid coins by source coincidence and $ε_f<1$. After clearing $ϖ$, the event equation is a nonzero polynomial of degree at most $d_f+1$: one guess adds one degree to a source term, and pure products of two guesses have cleared degree at most eight. The independent field supports of size at least $q-D$ give probability at most $(d_f+1)/(q-D)\le ε_f$.
+
+For a guess-free target event, the view gives probability at most $ε_f$ at each $r$ without a formal identity $D=χ\kappa$. At an identity, formal distinctness (or the exclusion of a formal key) gives a nonzero stack, and all such $r$ lie in its fixed fiber. A bad stack is light, so this part costs at most $θ$.
+
+### Counting the light-stack charges
+
+Only guess-free target events incur $θ$. At call $j$ the later entry of such a collision is the result; a fresh operand introduces its own variable. The earlier entries include at most two received, $j-1$ results, and pure guessed variables. At most one of the latter can have a guess-free difference with the result, since the difference of two distinct guess variables is nonzero. Thus at most $j+2$ comparisons can cost $θ$. Target entries that are guess-free must be received or results, at most $Q+2$. Their total with comparisons is $\sum_{j=1}^Q(j+2)+Q+2=u(u+10)/8-1$.
+
+The full count for all other bad events is bounded by the number of pairs plus the number of entries in a table of at most $L+3Q$ entries, and hence by $\binom{L+3u}{2}+L+3u$. The pair count may overcount comparisons between different groups, which only increases the bound. Combining the union bounds establishes the amended charged-mark estimate
+\[
+ \Pr[\text{charged first mark}]
+ \le N_{{\rm cmp}}(u)(θ+ε_f)
+       +(\binom{L+3u}{2}+L+3u)ε_f .
+\]
+This bound holds for each $M$.
+
+### Generic ledger and scope of the amendment
+
+The generic ledger has the same implication from (P5). In the amended $E$, all coefficients as a polynomial in $u$ are nonnegative and its degree is two. Here $L\ge1$, $N_{{\rm free}}>0$ by (P2), and $\binom{L+3u}{2}$ expands with nonnegative constant, linear and quadratic coefficients. The new $N_{{\rm cmp}}$ has nonnegative coefficients. For real $Q$ on $[0,2^λ-1]$, the function $Q\mapsto E(2Q+2)-(Q+1)/2^λ$ is convex because its quadratic coefficient is nonnegative. At the first endpoint it is at most zero by the first P5 test. At the second it is $E(2^{λ+1})-1$, at most zero by adding the P5 tests. By convexity it is at most zero throughout. The threshold side conclusion of the generic ledger becomes $θ<2^{1-2λ}$ for $λ\ge1$. Indeed putting $U=2^{λ+1}$, we have $N_{{\rm cmp}}(U)-N_{{\rm cmp}}(2)=U^2/8+5U/4-3>2^{2λ-1}$. Every other term in $E(U)-E(2)$ is nonnegative, so the second P5 bound implies the stated strict threshold limit.
+
+The only admissibility use of this count is $E$ in P5, which still implies $ε_f<1$ via $E(2)\ge24ε_f$. Expression degrees, coins, oracle labels, and mark definitions are independent of the count. The factor-one-half lemma compares actual failure probabilities via uniform-mask coupling. The initial and guessed marks use received-expression comparisons and unassigned-label uniformity. The reduction uses degree, gradient distribution, rank and the short-vector guarantee. Their hypotheses and arguments are therefore unaffected. Targets combines these results with the proved charged-mark and generic bounds.
+
+The extractability-error corollary follows with its original statement from Targets and the factor-one-half lemma. For allowable budgets, in the combined bit experiment with uniform $b$, put $f_i=\Pr[\mathsf{Tgt}\wedge\mathsf{Fail}\mid b=i]$. The probability of both a correct bit and extraction failure is at most $1/2+(f_0+f_1)/4$. The target-query bound in Targets gives $f_i\le (Q+1)/2^λ+s_i$ for each $i$. Both reductions run in time bounded by $t_R=t+O(Q+d_R Q_H+μ)+{\rm poly}(D,\log q)$, including fixed description and advice, so each $s_i$ is bounded by ${\rm Adv}^{{\rm MSIS}}(t_R)$ by its defining maximum. Substitution gives extractability error at most $(Q+1)/2^{λ+1}+{\rm Adv}^{{\rm MSIS}}(t_R)$ at the same extractor time. Outside the stated budgets, the trivial probability upper bound 1 yields error $1/2$ as in the corollary. This accounts for every result in the background list of the bound block.
+
+## Amendment D
+
+Keep the external system $S$ on $N$ bits and extend it internally by three unconstrained Boolean tags. Its $N_*+1$ positions include the homogeneous coordinate. Every external witness has eight tag variants, and any internal satisfying assignment restricts to an external witness.
+
+Use $N_*+1$ distinct Booleanity points $d_0,\ldots,d_{N_*}$, a distinct key point $ρ$, and the same $n_c$ cosets of size $ν$ for the external constraints. Hence $D=N_o+5+ν n_c$. Use the protected subgroup placement in the finite scored algorithm with this $D$. The algebraic identities apply to every admissible set of points. At $d_0$ set $A=0,B=e_0$. At $d_i$, $i>0$, set $A=e_i-e_0,B=e_i$, including the tag Booleanity points. Fix a public primitive eighth root $\omega_8$ in the scalar field, which exists because $8\mid q-1$. Set $c_*=(\omega_8+\omega_8^{-1})^{-1}$; indeed $(\omega_8+\omega_8^{-1})^2=2$ since $\omega_8^2+\omega_8^{-2}=0$. At $ρ$ set $A=c_*(e_{\mathsf b_1}+e_{\mathsf b_2})$ and $B=c_*(e_{\mathsf b_1}+e_{\mathsf b_2}-e_0)$. On the constraint cosets keep the protected evaluations, extending those linear forms by zero at the tag entries. The coordinate polynomials are the unique interpolants of degree below $D$. Store their sparse point-value descriptions rather than a dense coordinate-by-degree table. Define $Z_0$ to vanish at all $d_i$ and $ρ$, $Z$ at every evaluation point except $ρ$, $Z_*=(X-ρ)Z$, and $L_ρ=Z/Z(ρ)$. Thus $Z_*=Z_0Z_{\mathcal K}$, where $Z_{\mathcal K}=\prod_t(X^ν-δ_t^ν)$ is the monic coset vanishing polynomial.
+
+Here is the QAP criterion under this setup. For a symmetric $W$, $P_W=A^\top W B$ takes values $0$ at $d_0$, $W_{ii}-W_{0i}$ at $d_i$ with $i>0$, and $c_*^2(W_{\mathsf b_1,\mathsf b_1}+W_{\mathsf b_2,\mathsf b_2}+2W_{\mathsf b_1,\mathsf b_2}-W_{0,\mathsf b_1}-W_{0,\mathsf b_2})$ at $ρ$. Once the Booleanity tests hold, this last expression equals $W_{\mathsf b_1,\mathsf b_2}$, using symmetry and $2c_*^2=1$. On each constraint coset $P_W/Z_0$ is the list of terms in that constraint's quadratic test. Let $R_W$ be the polynomial of degree below $ν n_c$ interpolating these coset values. The sum of $X^a$ on $δ_t\mathcal G$ is zero unless $ν\mid a$, in which case it is $νδ_t^a$. Among degrees below $ν n_c$, the multiples of $ν$ give an invertible Vandermonde matrix in the distinct $δ_t^ν$. Consequently all coset sums vanish if and only if $R_W$ omits all divisible powers. Under the Booleanity and constraint tests, $P_W-W_{\mathsf b_1,\mathsf b_2} L_ρ-Z_0 R_W$ vanishes at every evaluation point. It is therefore divisible by $Z_*$, with quotient degree below $D-1$ from $\deg P_W\le2D-2$. Equivalently $P_W-Z_0R_W$ is divisible by $Z$ with quotient degree below $D$. Conversely, either such identity with an allowed $R$ implies the Booleanity values and the coset sum tests by evaluation, and $R$ is the unique interpolated remainder. In the key identity, evaluation at $ρ$ gives exactly the specified corner $W_{\mathsf b_1,\mathsf b_2}$. For a witness vector $v$, these identities apply to $vv^\top$, with $P_v=A_v B_v$ and key corner $\mathsf b_1\mathsf b_2$.
+
+The new key evaluation has $A(ρ)=c_*(e_{\mathsf b_1}+e_{\mathsf b_2})$, which together with $A(d_i)=e_i-e_0$ for $i>0$ spans all form coordinates: the differences span the hyperplane of coordinate sum zero and $A(ρ)$ has coordinate sum $2c_*\ne0$. The vectors $B(d_i)=e_i$ are still a basis. These properties, the QAP criterion and the updated $D$ are the only changes in the generic comparison and coincidence arguments, explicitly used in C7. The point descriptions consist of the nonzero input terms and $O(D)$ point data. For evaluation of all coordinate polynomials at a scalar off the point set, tabulate the $D$ Lagrange weights there and accumulate the listed nonzero coordinate entries times their weights. For a witness, accumulate the point values of the two scalar witness polynomials and interpolate only those two polynomials, not the coordinate table. The same subgroup interpolation and vanishing-polynomial algorithms therefore give $O(|S|+D\log D+\log q)$ setup and the claimed scalar polynomial work with these point sets. The extra Booleanity evaluations and the key evaluation add only a constant number of nonzero coefficients. The score still uses the fixed original nonzero-coefficient charge.
+
+## Amendment ell
+
+Set $p=17$, $s_p={\rm short\_columns}$ and $ℓ=\lceil(N_o+2s_p)/p\rceil+3$. Use $s_p$ blocks of fifteen ordinary coordinates, allowed by $15s_p\le N_o$, then blocks of seventeen for the remaining $N_o-15s_p$, padding unused positions with zeros. There are $s_p+\lceil(N_o-15s_p)/17\rceil=\lceil(N_o+2s_p)/17\rceil$ ordinary columns. Put each tag in the constant position of its separate following column and use the independent homogeneous column zero. Every matrix entry is sampled independently uniformly, including those corresponding to zero witness positions.
+
+The placement is injective, preserves coefficient Euclidean norm, and commutes with reduction and field scaling. The leading slot is $v_0$, the matrix slots are those in n, and all other slots are zero. A form-kernel vector has $v_0=0$ and $A\hat v=0$. Thus the short multiple used by the reduction packs to a nonzero solution of the same norm to the uniform Module-SIS problem with dimensions $kd_R,ℓ d_R$. For any fixed tag variant of an external witness, condition on all columns except column zero. Since its homogeneous coordinate is one, the independent uniform column zero adds a uniform coefficient vector to the remaining fixed vector. Consequently each form value is uniform on the affine space where the constant is one and every padding slot is zero. This distribution is sufficient for both the exact key-weight bound and the expected fallback bound.
+
+## Amendment C6
+
+The complete replacement predicate in the protected evaluator’s expression language is
+
+```text
+n >= 18 and n%2 == 0 and seed_mode == 1 and n <= 4800 and is_int(seed_degree) and 2 <= seed_degree and seed_degree <= 128 and n%(2*seed_degree) == 0 and (((((q%(n/seed_degree))**seed_degree)%(n/seed_degree))-1)**28)%(n/seed_degree) == 0 and 2*n <= D and Delta >= n+3 and (2*(15/100+(2*(N+3)+2)/2**49)<31/100 and (1+31/100)/4<431/1000 and max(15619/36288+2*(8/5)**9/362880,5/12,151/360+2*(3/5)**6/1440)+18/2**49<431/1000 and max(13/20,3/4,5/6,151/180+2*(3/10)**6*2**6/720)+(4*(N+3)+20)/2**49<431/500 and max(15619/40320+82903/2580480+16/2**49,275083/645120+14/2**49,101/240+12/2**49)<431/1000 and (1+16/2**49)**8/40320<1/40000)
+```
+
+Require $18\le n\le4800$, $n$ even, ${\rm seed\_mode}=1$, $s_0={\rm seed\_degree}$ integral with $2\le s_0\le128$, $2s_0\mid n$, $2n\le D$, and $Δ\ge n+3$. Put $r_H=n/s_0$, an even integer. Require $r_H\mid(q^{s_0}-1)^{28}$. This is the C6 residue test. It ensures that every prime divisor of $r_H$ divides $q^{s_0}-1$. The one-variable field below has degree $n=kd_R+{\rm form\_pad}$, with coefficient positions supplied by Amendment n. The even degree supplies the half-turn and the needed rank of the key-weight quadratic. Set $e=1$, $F_0=\mathbb F_q$, and $Q=q^{s_0}$.
+
+The scored branch fixes $s_0=91$ and $r_H=36$. For fixed tables, test monic $F$ of degree $s_0$ by $X^{q^{s_0}}=X\bmod F$ and $\gcd(F,X^{q^{s_0/l}}-X)=1$ for primes $l\mid s_0$. These force simple factors of degrees dividing $s_0$ and exclude proper divisors. Take the first passing monic polynomial in residue order. Irreducibles exist because proper subfields of $\mathbb F_{q^{s_0}}$ contain at most $s_0 q^{s_0/2}<q^{s_0}$ elements in total.
+
+In $K=\mathbb F_q[X]/(F)$, $Q=q^{s_0}$, take the first passing nonzero representative for $c_H$. Require $c_H^{q^{s_0/l}}\nec_H$ for primes $l\mid s_0$ and $c_H^{(Q-1)/p}\ne1$ for primes $p\mid r_H$. By cyclicity the order tests pass for proportion $\prod_{p\mid r_H}(1-1/p)>1/4$ in this mode. Proper subfields exclude at most $s_0 q^{s_0/2}<(Q-1)/16$. Hence the selection terminates. Define $P_c$ by the conjugate linear factors of $c_H$ and $P_T(T)=P_c(T^{r_H})$. Both selections are public precomputation before Setup, and the proof uses only the tested properties.
+
+Let $t$ be a root of $T^{r_H}-c_H$ in the algebraic closure. If $o$ is the order of $c_H$ and $m$ the order of $t$, then $m/\gcd(m,r_H)=o$. The order tests give $v_p(o)=v_p(Q-1)>0$ at each prime of $r_H$. Thus $m=r_Ho$. For each prime $p\mid r_H$, the binomial expansion gives $v_p(Q^j-1)=v_p(Q-1)+v_p(j)$: raising $1+u$ with $p\mid u$ to $p$ increases $v_p(u)$ by exactly one, since $pu$ is the unique term of lowest valuation. At two this uses $4\mid Q-1$. Raising to an exponent prime to $p$ preserves the valuation by the factorization as $u$ times a geometric sum congruent to that exponent. Iterating proves the identity for every positive $j$. For a positive $j$, the condition $m\mid Q^j-1$ is therefore equivalent to $r_H\mid j$. Thus $t$ has degree $r_H$ over $K$. As it generates $c_H=t^{r_H}$, it also generates $K=\mathbb F_q(c_H)$ over $\mathbb F_q$. Its degree over $\mathbb F_q$ is $s_0r_H=n$. The monic polynomial $P_T(T)=P_c(T^{r_H})$ of degree $n$ vanishes at $t$, proving irreducibility.
+
+At $j=r_H/2$, the same valuations show $m/2\mid Q^j-1$ and $m\nmid Q^j-1$. Consequently $t^{q^{n/2}}=-t$, since $Q^{r_H/2}=q^{n/2}$ and $-1$ is the unique element of order two. Use the monomial basis through degree $n-1$ in the same form slots as above. The field identities for the linear weight and its Frobenius conjugate are in C7. The same coefficient-kernel relation follows from the form map of n.
+
+For exponent $j$ of Frobenius put $b_j=q^j\bmod r_H(Q-1)$. For each basis monomial $T^a$, its reduced representative is obtained from
+\[
+ c_H^{\lfloor a b_j/r_H\rfloor}T^{a b_j\bmod r_H}
+\]
+by expanding the coefficient in the basis $1,c_H,\ldots,c_H^{s_0-1}$ and replacing $c_H$ by $T^{r_H}$. The modulus for $b_j$ suffices because the order of $c_H$ divides $Q-1$. This produces at most $s_0$ powers of degree below $n$, all congruent to $a b_j$ modulo $r_H$. For increasing $a$, the quotient increments by $\lfloor b_j/r_H\rfloor$ or by one more. Compute these two step powers with $O(\log q)$ field operations and tabulate the representatives in $O(n)$ operations using the bounded degree. Evaluate the table in $O(n)$ operations given the evaluation point's powers. The resulting coefficients are used in the same ring transpose circuit and assigned to the same coefficient slots. 
+
+The additional rational guards further restrict the domain of this fixed-shape construction.
+
+## Amendment C7
+
+Require the base degree, left and right base flags and relative scalar flag to be one, $K_1=91$, $K_2=36$, $K_1K_2=n$, $\mathrm{mask\_stride}=36$, $q\equiv1\pmod {36}$ and $C_{\rm mask}=21237$. Put $N_{\rm pub}=N$ for the direct coordinate publication. Use a single grid of $K_1K_2=n$ cells. The key cell is $(0,0)$. Its weight and every other cell's weight are linear in the form.
+
+### Linear weights in the product basis
+
+In the field of C6 write $r_H=36$, $s_0=91$, and $U_0=T^{r_H}$. The base field $K$ has power basis through degree 90 in $U_0$. Put $L_a=T^{r_H a}$, $0\le a<K_1$. The form-field Frobenius $\sigma$ preserves each residue modulo $r_H$ because $q\equiv1\pmod {36}$. For $0\le j<K_2$ write $\sigma(T^j)=T^j a_j$ with $a_j\in K^*$. The subspace of degree-at-most-45 base polynomials has dimension 46. Its intersection with the inverse image of the same subspace under $x\mapsto a_j\sigma(x)$ has dimension at least $92-91=1$. Choose its first nonzero echelon vector $r_j$, taking $r_0=1$. Set $R_j=T^j r_j$ and denote reduced conjugates of a digit or a form by a superscript $+$.
+
+For each residue $j$, the products $L_aR_j$ form a basis because multiplication by $r_j$ is invertible on $K$. Across all residues they give a basis of the full field. Define $\xi_{aj}(v)$ by expanding $z(v)$ in this basis. This is a field-linear change of scalar coordinates. At residue zero the right digit is one, so $\xi_{00}(v)=v_0$. The weight of the form value one is one at the key cell and zero elsewhere. Each base residue can be converted by multiplying by $r_j^{-1}$ modulo the fixed degree-91 modulus. The three fixed polynomial products, for the inverse digit product and division, cost at most $3\cdot181$ scalar multiplications per residue by the fixed-node circuit of n1. The ordinary and conjugated left degrees are at most $36\cdot90=3240$ and the ordinary and conjugated right degrees at most $36\cdot45+35=1655$. Thus any product of these two legs has degree at most $P_0=4895$ before reduction.
+
+### Factor masks and published inputs
+
+Use the centered sampler and evaluation points of I5 and D, a uniform $\tau$ outside the QAP points, independent nonzero $\upsilon,\pi,s,\eta,\zeta_0,\zeta_1,\zeta'',\Omega_{22},\alpha$, and independent uniform $y_i,\Omega_{12}$. Draw $\varepsilon$ independently excluding zero and minus one. The following polynomials and linear form vectors are evaluated at $\upsilon$ unless an indeterminate is shown:
+\[
+ \pi_a=\pi(L_a+\varepsilon L_a^+),\qquad
+ s_j=sR_j,\qquad
+ \gamma_{aj}=\pi_a s_j,\qquad
+ \vartheta_j=\eta(R_jz^+-\varepsilon^{-1}R_j^+z),\qquad
+ \kappa=\gamma_{00}L_\rho(\tau).
+\]
+The nonzero key scale follows from $L_0=L_0^+=R_0=1$ and the exclusion of minus one. Some other leg evaluations can vanish and need no inversion. For each coordinate publish the two components of $\pi_a(y_i,A_i(\tau))\Omega$ in G1 and $\Omega^{-1}(s_j(r_i+A_i(\tau))+\vartheta_{j,i},s_j(B_i(\tau)-y_i))^\top$ in G2, where $\Omega$ has rows $(1,\Omega_{12})$ and $(0,\Omega_{22})$. Publish the one G1 column $[\zeta''y_i]_1$, and the $K_2$ G2 search bases $[s_j]_2$. There is only the plain sector. The sparse and regular correction inputs and the tag directions are listed in n1. Publish the seed, $[\alpha\kappa]_T$, and the message masked with the key oracle at $[\kappa]_T$. Each group slot uses one fixed-base generator multiplication.
+
+In a stack write $W^{i j}=\sum_{a,b} W_{ab} L_a^{(i)}R_b^{(j)}$ for $i,j\in\{0,1\}$, using ordinary digits at zero and reduced conjugates at one. The index $b$ is the right leg and $W_{ab}$ its cell with $a$. Then $W^{11}\bmod P_T=\sigma(W^{00}\bmod P_T)$. The three Laurent coefficients of the matched mask terms after factoring $\pi\eta$ are
+\[
+ M_{-1}=-W^{01}z,\qquad M_0=W^{00}z^+-W^{11}z,\qquad M_1=W^{10}z^+ .
+\]
+Here products are polynomials with matrix and vector coefficients. For an honest $v$, set $W_{ab}=\xi_{ab}(v)vv^\top$. Reducing and contracting the middle coefficient gives the difference $z(v)\sigma(z(v))-\sigma(z(v))z(v)=0$ times $v$. The same polynomial vanishes after taking the scalar honest mask and hence is exactly divisible by $P_T$. The sole new field tie is $W\sigma(z)=\sigma(W)z$ for $W=W^{00}\bmod P_T$.
+
+Each Laurent numerator has degree at most $P_0+n-1$. Transmit consecutive G2 powers with exponents $(\pi\eta/\zeta'')\varepsilon^e\upsilon^l$ at grades $e=-1,0,1$, multiplied by $P_T(\upsilon)$ at grade zero. For grade zero use the quotient of the honest contracted numerator and at the other grades the entire contracted numerator. The lengths are $P_0+n=8171$, $P_0=4895$, and $P_0+n=8171$, totaling 21237. For decryption the signed MSM of these coefficients paired with the witness-summed Y column subtracts the entire mask. A generic neutral-grade cancellation contribution is a multiple of $P_T$; the precise comparison is below. Thus the same correction algorithm removes the formal mask with three published arrays and one cancellation pairing.
+
+### Scored encryption arithmetic
+
+Let $m=k(\ell+1)d_R$. The two form coefficient vectors needed at $\upsilon$ are $A=\eta z^+$ and $B=-\eta\varepsilon^{-1}z$. The unscaled evaluation row of $z$ uses the powers of $\upsilon$. Applying the conjugate-evaluation table uses 36 blocks of side 91. For each block pair 90 inputs with the identity below, sharing 45 input pair products and using at most 46 products per output. Thus the conjugate table requires at most $36(45+91\cdot46)=152316$ products. Apply the scalar factors $\eta,-\eta\varepsilon^{-1}$ to the row weights. The application of the two evaluation rows to the seeded forms uses the native degree-32 evaluation representation of C5. In each root coordinate, for a pair of row weights $a_u,a_v$ and input entries $b_u,b_v$ use
+\[
+ (a_u+b_v)(a_v+b_u)-a_ua_v-b_ub_v=a_ub_u+a_vb_v.
+\]
+The row corrections for both functionals cost $2\lfloor k/2\rfloor$ per root. Each pair consumes one product per output and one common column correction, and an unpaired row two products. The transpose maps for the two row vectors and accumulated columns give the term $2(81k+80(\ell+1))$ by C5. Together these are exactly $W$ in the scalar guard. Homogeneous form entries and fixed zero slots supply only known contributions. This computes both mask-form arrays at the required coordinates.
+
+The QAP cofactor calculation uses the $N+5+n_{\mathsf c}$ singleton and coset factors and the dyadic coset recursion: take eleven squarings of $\tau$, prefix and suffix products and exterior complements at the top, and multiply each child's complement by the sibling vanishing value along the tree. At the top at most $3(N+5+n_{\mathsf c})-5$ products suffice, and the internal coset nodes take $2(\nu-1)n_{\mathsf c}$ more. The result is at most $2D+N+n_{\mathsf c}+11$ and supplies $Z_*(\tau)/(\tau-p)$ at every evaluation point $p$. The value for $p=\rho$ gives $Z(\tau)$ and the singleton prefix gives $Z_0(\tau)$. Each public nonzero coefficient is stored with $1/Z_*'(p)$ and uses one product with that complement. Those products are the protected system coefficient term. The fixed Boolean and tag/key adjustments fit the remaining 2088 products in the $2D+N+n_{\mathsf c}+2099$ allowance.
+
+For G1 compute $\Omega_{12}y_i+\Omega_{22}A_i$ in two products, use two per left leg and one for the Y scale, totaling $(2K_1+3)(N+4)$. For G2 set $U_i=B_i-y_i$, $V_i=r_i+A_i-(\Omega_{12}/\Omega_{22})U_i$, and $A'_i=sV_i+A_i^{\rm mask}$, where $A^{\rm mask}$ is the first evaluated mask vector above. These steps take two products per coordinate. Precompute $A'_iB_i^{\rm mask}$ once per coordinate and $R_jR_j^+$ once per leg. The first right coordinate is $R_j A'_i+R_j^+B_i^{\rm mask}$, computed by the same paired product identity with one product after those corrections. The second uses $(s_j/\Omega_{22})U_i$ in one product. Thus the right work is $(2K_2+3)(N+4)+K_2$. The shared scale ratios are covered below.
+
+The scaled sparse and regular powers of n1 take at most $\Delta-\Delta/\nu+2S_0+16$ multiplications: start from $\zeta_0$, advance in steps $\tau^\nu$, take each one-step copy by multiplying by $\tau$, and walk the regular powers with gaps one or two. The $J+3$ QAP right lists of length $n$ each use one product per input after caching the common starts and strides, and the cancellation arrays take one product per slot after preparing their grade factors. Each common-direction G1 exponent is obtained by multiplying the corresponding numerator by the shared scale $\zeta_0/U(\tau)$, at $N+1$ products. The five fixed tag numerators, scales and one-step copies take at most 100 products. These denominators are nonzero because $\tau$ avoids the QAP points.
+
+The fixed tables fit $80(n+J+1)$ products beyond the conjugate table. Generate the initial $\upsilon$ powers in at most $3n$ products. Each of the two $R$ digit tables costs at most $K_2(45+1)$ and the $L^+$ values are included in the conjugate table. Allow $4n$ for scaling the two evaluation rows and incorporating the homogeneous coordinate, $10(2K_1+2K_2+n)$ for the leg, cell and cached ratios, and at most $n$ for evaluating $P_T(\upsilon)$. The step $(\tau^\nu)^{\Delta/\nu}$ costs at most 508 products by binary powering. Building the regular constants from this step, the sparse constants, the two direction constants and the three cancellation factors costs at most $2J+600$ including the powering and at most 30 further products for the key and reused scale factors. The sum of these allowances is below $80(n+J+1)$ for the admitted shape. At most ten inversions with cached ratios fit 10000 products. Both target exponentiations share a six-product table of powers two through seven. Each of the 85 padded groups of three bits per exponent uses at most four target products, so the total is at most $6+2\cdot85\cdot4=686$ target products. The 276-product base-field bound in search_spread gives 189336. The combined scalar ledger is $W+V$ of C5 plus the separately protected system coefficient and source multiplications.
+
+### Algebraic classification at rank two
+
+The new density condition implies $\theta>\mu>g^{-3}$, so every heavy stack has rank at most two. Consider a symmetric passing stack of rank $d\le2$ with no nonzero form-kernel vector. If $d=0$ all cells vanish. Let the columns of $U_*$ be a scalar-field basis of its row space, let $u_i^\top$ be its rows, and let $h_s=U_*^\top\sigma^s(z)$ for $s=0,1$. The entries of $h_0$ are independent over $\mathbb F_q$ by the no-kernel condition. Consecutive Frobenius columns of a tuple with $d$ independent entries span: a nonzero relation among the first $d$ columns would give a polynomial $\sum_{i<d}a_i X^{q^i}$ of degree at most $q^{d-1}$ vanishing on the $q^d$-point scalar span of those entries. Thus $h_0,h_1$ span the extension of the row space in coefficient coordinates for $d\le2$.
+
+Write $W_0=W$ and $W_1=\sigma(W)$. Because each is symmetric and supported on the same row space, write $W_s=U_*X_sU_*^\top$ by applying a left inverse of $U_*$ on both sides. The $X_s$ are symmetric and $X_1=\sigma(X_0)$. The field tie is $X_0h_1=X_1h_0$. If $\sum_s a_s h_s=0$, the same tie gives $(\sum_s a_s X_s)h_t=0$ for both $t$ and hence $\sum_s a_sX_s=0$. Thus $X(h_s)=X_s$ defines an extension-linear map on the span. The trilinear form $C(h,u,v)=u^\top X(h)v$ is symmetric: symmetry in $u,v$ is matrix symmetry, and symmetry in the first and third slots follows from the tie on the spanning pair and linearity. Every Booleanity test gives $C(h,u_i,u_i-u_0)=0$ for all $h$, by testing it on $h_0,h_1$. If $u_0=0$, use a basis from the other rows. Every coordinate of the cubic form on this basis has a repeated index since $d\le2$, and symmetry and the tests make each such value zero. This forces a zero stack.
+
+If $u_0\ne0$, choose a basis of rows starting with $l_0=u_0$. At $d=1$ use one coefficient vector $p$ with $l_0^\top p=1$. At $d=2$ let $p_0,p_1$ have respective basis evaluations $(1,0)$ and $(1,1)$. The Booleanity identity for the second basis row replaces a repeated second index by one occurrence of the zeroth index in $C$. Thus its values on basis triples depend only on whether the second index appears. The cubes of the indicated basis evaluations span all these values (one cube if $d=1$, the basis $(1,0),(1,1)$ of these two descriptions if $d=2$). It follows that
+\[
+ X(h)=\sum_\delta c_\delta(h^\top p_\delta)p_\delta p_\delta^\top .
+\]
+The $p_\delta$ are linearly independent and so are their squares, by applying dual basis rows. Put $w_\delta=U_*p_\delta$. The elements $h_s^\top p_\delta=\sigma^s(z(w_\delta))$ are nonzero by the no-kernel condition. Comparing coefficients in $X_1=\sigma(X_0)$ therefore gives $\sigma(c_\delta)=c_\delta$, hence $c_\delta\in\mathbb F_q$. The scalar-cell stack is $\sum_\delta c_\delta\,\xi_{ab}(w_\delta)w_\delta w_\delta^\top$ by uniqueness of the product-basis expansion.
+
+For any linear test $f$ on matrices that vanishes on every cell, the equation $f(W_s)=0$ gives
+\[
+ h_s^\top\sum_\delta c_\delta f(w_\delta w_\delta^\top)p_\delta=0\qquad(s=0,1).
+\]
+Spanning and independence of the $p_\delta$ imply $f(w_\delta w_\delta^\top)=0$ for each nonzero coefficient. In particular all Booleanity and external constraint tests hold, and the unit coordinate is one by construction. A nonzero passing stack in this case has a witness in its row space. Conversely any honest representation on this row space uses these same normalized basis evaluations. This proves the classification for the rank domain of the construction. In the kernel case I6 and msis_bound, using the retained form kernel, give the same short-vector and packing statements independently of the linear weight choice.
+
+### Abstract quadratic-tie classification and the protocol's rank domain
+
+The original abstract classification concerns stacks satisfying the three quadratic ties and includes rank three. Its statement is independent of which arrays are published. Retain it for the auxiliary quadratic stacks, with honest stack $\mathbf H_{\rm quad}(w)$ formed from the auxiliary product coefficients times $ww^\top$. The proof below gives both original classification clauses for that abstract family in the present field. The actual encrypted grid instead has the linear weights and one tie proved above. For the actual grid the amended classification has the same two conclusions at ranks at most two, including every usable heavy mark by I2 and I5. A rank-three stack can have mass at most $g^{-3}<\mu<\theta$ and so cannot reach the usable heavy branch of extraction.
+
+For the original abstract quadratic-tie classification with this form field, let the auxiliary weights be the coefficients of $z(w)\sigma^{n/2-1}(z(w))$ and of $z(w)\sigma^{n/2}(z(w))$, the latter in even powers by half-turn invariance. Let $W_U,W_V$ be the two analogous auxiliary matrix polynomials. For $z_-=\sigma^{n/2-1}(z)$, $z_\circ=\sigma^{n/2}(z)$ and $z_+=\sigma^{n/2+1}(z)$, assume $W_Uz_\circ=W_Vz_-$, $W_Uz_+=\sigma^{n/2+1}(W_U)z_-$, and $W_Vz_+=\sigma^{n/2+1}(W_U)z_\circ$. Let $W_c$ be symmetric, pass the Booleanity tests, and satisfy the original three ties, with row space $\mathcal V$ of dimension $d\le3$ containing no kernel vector. The zero-dimensional case has zero stack. Let the columns of $U_*$ over $\mathbb F_q$ be a basis of $\mathcal V$, with rows $u_i^\top$. These rows span $\mathbb F_q^d$. For $s$ in $\mathcal I_*=\{n/2-1,n/2,n/2+1\}$, put $h_s=U_*^\topσ^s(z)$, and put $h_0=U_*^\top z$. Injectivity of $z$ on $\mathcal V$ means the entries of $h_0$ are independent over $\mathbb F_q$. In particular $d\le n$, and the Moore property proved above gives that the three $h_s$ span over $\mathbb F_{q^n}$. Write $W_s$ for $W_U,W_V,σ^{n/2+1}(W_U)$ in the indicated order. Each $W_s$ has its rows and columns in the extension of $\mathcal V$, so $W_s=U_* X_s U_*^\top$ for a unique symmetric $X_s$. Indeed a left inverse $L_*$ of $U_*$ exists, and $X_s=L_*W_sL_*^\top$; projections back to $\mathcal V$ act identically on the columns and rows. The ties give $X_s h_{s'}=X_{s'}h_s$. If $\sum_s a_sh_s=0$, then $(\sum_s a_sX_s)h_{s'}=0$ for every $s'$, and spanning gives $\sum_s a_sX_s=0$. Thus there is a linear map $X$ with $X(h_s)=X_s$. The trilinear form $C(h,u,v)=u^\top X(h)v$ is symmetric in the last two slots and in the first and last slots by the ties, initially on spanning $h_s$ and then on all vectors by linearity. It is therefore fully symmetric. Each Booleanity test gives $C(h,u_i,u_i-u_0)=0$ on the spanning $h_s$, hence on all $h$. The identities $X_s=σ^s(X_{n-s})$ for $s=n/2-1,n/2$ follow from the relation between the first and third matrices and because $W_V$ has even $T$-degrees and $σ^{n/2}$ fixes the scalar coefficients, as $U_*$ and $L_*$ have field entries fixed by $σ$.
+
+First suppose $u_0\ne0$. Extend $l_0=u_0$ to a basis $l_0,\ldots,l_{d-1}$ chosen from the rows. For each $δ\in\{0,1\}^{d-1}$, let $p_δ$ satisfy $l_0^\top p_δ=1$, $l_j^\top p_δ=δ_j$ for $j>0$, and set $w_δ=U_*p_δ$. Symmetry lets any repeated positive index in $C(l_i,l_j,l_k)$ be reduced via the test replacing one occurrence by $0$. Hence those values depend only on the set of positive indices present. Conversely the cube of the linear functional $p_δ$ takes the value $\prod_{i\in A}δ_i$ for this set $A$, and all sets occur since $d-1\le2$. The matrix of these values indexed by $A,δ$ is invertible: indexing $δ$ by its support gives the subset-incidence matrix, triangular with diagonal 1 in any inclusion-compatible ordering. Therefore
+\[
+ X(h)=\sum_δ c_δ(h^\top p_δ)p_δ p_δ^\top
+\]
+for coefficients in the extension field. The squares $p_δ p_δ^\top$ are independent by the same evaluation matrix, now on pairs of basis vectors since $d-1\le2$. Write $z_δ=z(w_δ)=h_0^\top p_δ\ne0$. Comparing coefficients of the squares in $X_s=σ^s(X_{n-s})$ gives $c_δσ^s(z_δ)=σ^s(c_δ)z_δ$ for the two consecutive $s$. Hence $c_δ/z_δ$ is fixed by $σ$ and belongs to $\mathbb F_q$, as the fixed points of $x\mapsto x^q$ are exactly this field. Write it as $χ_δ$. Returning from the matrix restriction gives $W_s=\sum_δχ_δ z_δσ^s(z_δ)w_δ w_δ^\top$. In particular the first two polynomial representatives give the stack $\sum_δχ_δ\mathbf H_{\rm quad}(w_δ)$.
+
+Let $f$ be any field-linear test that vanishes on the cells. It vanishes on the $W_s$. Put $Q_*=\sum_δχ_δ f(w_δ w_δ^\top)p_δ p_δ^\top$, a matrix over $\mathbb F_q$. The vanishing gives $h_0^\top Q_* h_s=0$ for all three $s$, hence $h_0^\top Q_*=0$. Independence of the entries of $h_0$ over $\mathbb F_q$ implies $Q_*=0$, so independence of the squares implies $χ_δ f(w_δ w_δ^\top)=0$ for every $δ$. Apply this to all Booleanity tests to deduce that any nonzero coefficient is on a Boolean assignment. If every external constraint test passes, apply the same argument to them to see that each supported assignment is a witness. In any representation by auxiliary honest stacks of Boolean assignments in $\mathcal V$, the assignments equal some $w_δ$ because their evaluations on the chosen basis fix their $p_δ$. Hence the same test argument applies to any such representation.
+
+If $u_0=0$, take any basis $l_1,\ldots,l_d$ from the other rows. Booleanity implies $C(h,l_i,l_i)=0$, so by symmetry every coordinate of the trilinear form with a repeated index vanishes. This gives zero if $d<3$. For $d=3$ its only possible value on distinct indices is a shared scalar $c$. Evaluating $X_s=σ^s(X_{n-s})$ on pairs of different basis vectors gives $c  h_s=σ^s(c)h_0$ in the basis $l_1,l_2,l_3$, since $h_s$ is obtained from $h_0$ by Frobenius and the basis is over $\mathbb F_q$. If $c\ne0$, the first two consecutive vectors $h_s$ would both be proportional to $h_0$, impossible by the Moore independence of the three vectors in dimension three. So again $X=0$, and the stack vanishes. This proves the classification clauses, including that a nonzero usable stack in the stated case has a witness in its row space.
+
+The rank and inverse clauses of ${\rm lem:heavy}$ are proved in Amendment msis_bound. For the packing clause, write $x\bmod q=a v$, $a\ne0$, for the kernel vector $v$. In either shortness convention $x_0=0$ since $v_0=0$ and $|x_0|<q$. Packing copies each of the $N_*$ coordinates once and inserts zeros. It commutes with reduction, so $A\hat x=aA\hat v=0\bmod q$. For every infinity-short $x$ this gives $0<\|\hat x\|_\infty=\|x\|_\infty\leβ$. For every Euclidean-short $x$ it gives $0<\|\hat x\|_2=\|x\|_2\le B_E$. Only the second problem is costed.
+
+### Efficiency, setup and Corollary 5.8
+
+Use the C5–C7 fixed public tables before instance setup. In setup scan and encode the system in $O(|S|+D\log D+\log q)$ in the D and n1 layout, with no field search or added data. Each entry uses one seed query shared across tag variants, and each algorithm at most one key query. C5 uses $O(k(ℓ+1)d_R\log(2d_R))$ per form. The residue conversion and sparse reduction have bounded base degree at most 128, the products use the fixed radix transforms of n1, and n1 uses $O(D\log D+|S|)$ QAP work. The remaining counts are in their amendments. Use this branch at the scored shape and the original branch elsewhere. For $N\ge\lambda^2$ and linear-size systems, divide the uniform finite bounds at the fixed $(\lambda,N)$ by the positive original scales $\lambda N$, $\lambda^2N/\log\lambda$, $\lambda N\log\lambda$, $2^{\lambda/4}N^{1/4}$ and take maxima with the original constants.
+
+
+### Degree, view and recovery gradients
+
+Fix the seeded matrix and hence the form coefficients. For source exponents $a$ in G1 and $b$ in G2 include their generators. A guess-free target expression is
+\[
+ \mathsf E=\sum_{a,b}D_{ab} a b+D_Kα\kappa .
+\]
+The coefficients are fixed scalars. Source exponents omit $α$. The factor $ϖ=Ω_{22}ζ_0ζ_1ζ''ε$ clears all denominators in every paired product. For the degree count, the left scale has degree at most $n+1$ including its scalar factors $\pi,\varepsilon$, and a QAP coefficient has degree at most $D-1$ while the hidden basis adds one. Thus all G1 exponents have degree at most $D+n+2$. The cell scale has degree at most $n+1655+2$. A sparse multiplier has degree at most $D+2$ including either tag direction, so the cleared sparse G2 degree is at most $D+n+1655+8$. For a regular right list C5 bounds $(J-1)\Delta+N_o+5+1655\le2D-2$. With the cell scale and the four remaining clearing factors its degree is at most $2D+n+4$. The raw right factor terms have degrees at most $D+1655+6$ after clearing. The mask terms have degree at most $1655+n-1$ in $\upsilon$ and bounded scalar factors $\eta$ and possibly an inverse $\varepsilon$, so cleared degree at most $2n+7$. Each cancellation power including any $P_T$ factor has $\upsilon$ degree at most $P_0+n-1<3n-3$. Together with $\pi\eta\varepsilon^{e}/\zeta''$ and clearing this is below $3n+8$. The search bases have cleared degree at most $n+5$ and the cleared target input at most $D+8$. Since $1655<n$ and $2n\le D$, every cleared G2 exponent fits $d_2=2D+n+6$. Thus the product bound $3D+2n+8$ and one extra degree for a guessed operand fit the protected $d_f=3D+2n+2K_1+7$. Every separate degree fits $(q-D)\varepsilon_f$. Search coordinates enter only linearly.
+
+For any fixed $r$, the valid scalar coin sets are independent with sizes at least $q-D$, including the two exclusions on $ε$ and the $D$ exclusions on $τ$. The clearing factor is nonzero there. The product-set bound proved in Targets shows that an identity holding on all valid coins is a polynomial identity after clearing, because $d_f<q-D$ by P5 and $ε_f=(d_f+60)/(q-D)$. A nonidentity has coincidence probability at most $d_f/(q-D)\leε_f$. At an identity $\mathsf E=χ\kappa$ the coefficient of $α$ gives $D_K=0$, since $\kappa$ is a nonzero polynomial. All stack comparisons henceforth use only the plain factor sector.
+
+Write the two transformed left exponents as $F_1^{a,i}=π_a y_i$ and $F_2^{a,i}=π_a(Ω_{12}y_i+Ω_{22}A_i)$. The right exponents are
+\[
+ H_1^{{\rm leg},j}=ℓ_{{\rm leg},j}
+       -(Ω_{12}/Ω_{22})s_{\rm leg}(B_j-y_j),\qquad
+ H_2^{{\rm leg},j}=s_{\rm leg}(B_j-y_j)/Ω_{22},
+\]
+where $ℓ_{{\rm leg},j}=s_{\rm leg}(r_j+A_j)+\vartheta_{{\rm leg},j}$ is independent of the hidden basis. No other G2 input contains a hidden-basis variable. For any G1 input $a$ denote its evaluation at $Ω_{22}=0$ by $\widetilde a$; for $F_2^{a,i}$ this is $Ω_{12}F_1^{a,i}$. Take the part of the Laurent identity with $Ω_{22}^{-1}$ and positive degree in $Ω_{12}$. Cancel its common factor $-Ω_{12}/Ω_{22}$. The resulting identity is
+\[
+ \sum_{a,{\rm leg},j}δ_{a,{\rm leg},j} \widetilde a s_{\rm leg}(B_j-y_j)=0,
+\]
+where $δ_{a,{\rm leg},j}$ is the coefficient of the pair with $H_1^{{\rm leg},j}$, subtracting the matched coefficient of $F_2^{a,i},H_2^{{\rm leg},j}$ if its G1 input is $F_1^{a,i}$. This follows because only a second left coordinate produces a positive $Ω_{12}$-degree when paired with $H_2$. Substitute $y_i=B_i(τ)+z_i$ with independent indeterminates $z_i$. Then $B_j-y_j=-z_j$, so the coefficient of $z_{j_0}$ is $-\sum_{a,{\rm leg}}δ_{a,{\rm leg},j_0}s_{\rm leg}\widetilde a(B)$ and is zero. Any $z_i$ term of $\widetilde a(B+z)$ contributes degree two, hence cannot enter. The fixed index is $j_0$; no factor $B_{j_0}$ remains.
+
+The left-input types in the sum are $1,\zeta_0p(\tau),\zeta_1\tau^v,\zeta''B_i,\pi_aB_i,\Omega_{12}\pi_a B_i$, separated by degrees in $\zeta_0,\zeta_1,\zeta'',\pi,\Omega_{12}$. The polynomials $p$ include the sparse powers, fixed tag quotients and common-direction polynomials. For the first four types the independent polynomials $R_j$, obtained from their basis residues, distinguish each right leg after dividing out $s$. The $\zeta_1$ powers are distinct and the $B_i$ are independent by their $d_i$ values. The $\zeta_0$ polynomials need not be independent: for each leg and right coordinate the aggregate polynomial prefactor is zero, so its aggregate first-right pairing cancels identically at every $r$. For the last two types take the constant term in $\varepsilon$; the products $L_a R_j$ are independent as polynomials since their residue classes form a basis modulo $P_T$. For each cell, evaluate the remaining $B_i$ relation at the points $d_i$ to isolate the coefficient of each $B_i$. Thus the coefficients of the two matched table pairs agree, and all unmatched first-right contributions vanish identically. This is enough for both the class comparison and the derivative.
+
+In the multidegree with one $π$ and zero degrees in $ζ_0,ζ_1,ζ''$ and net hidden-basis degree, the pairs are the matched factor products, first-left pairs with the search bases and generator, the correction lists in two matching inverse-scale classes, and the Y column with cancellation bases. This enumeration follows by checking the degrees of the published exponents: the left first factors have one $π$, the left second also has one hidden-basis degree, and the three other nonconstant left types carry only one of the three scales. The right factor scales and correction types above are their only complementary types. The left-generator pair with any published right exponent of degree one in $π$ has an inverse scale and cannot enter this class. Define $W_c$ by matched factor coefficients, and $u_c$ by minus the first-left search-pair coefficients. The class identity is
+\[
+ \sum_cγ_c b_c+\Phi_*=χ\kappa,\qquad
+ b_c=y^\top(W_cr-u_c)+y^\top(W_c-W_c^\top)A(τ)
+              +(P_{W_c}+Z_c h_c+Z_0 R_c)(τ).
+\]
+Here the two correction types produce $Z_ch_c+Z_0R_c$ with allowed $R_c$ by the residue-preserving division in n1. The term $\Phi_*$ collects the masks from the matched pairs, the cancellation products with Y and the first-left generator pairs. These are independent of $s$. Take degree one in $s$ and coefficient zero in $\varepsilon$: independence of $L_aR_j$ forces $b_c=0$ outside the key cell and $b_{00}=\chi L_\rho$, since the key product is one. Substitution then gives $\Phi_*=0$ as well.
+
+For each $c$, the linear coefficient in $y$ at $d_0$ gives $W_c r=u_c$. The same comparison at $ρ,d_i$ shows $W_c-W_c^\top$ vanishes on the spanning vectors in Amendment D, hence $W_c$ is symmetric. The constant coefficient gives $\deg Z_c h_c\le2D-2$ since the $P_{W_c},Z_0R_c,L_ρ$ terms have that bound. Thus $\deg h_c<D$ for a non-key cell or $<D-1$ in the key cell. The QAP identities in Amendment D give all Booleanity and constraint tests, with the ordinary or keyed vanishing factor as applicable. In particular the Booleanity tests follow first by checking the $d_i$, where the key polynomial is zero. In the key cell evaluate then at $ρ$ where the two vanishing factors are zero. The Booleanity equalities reduce $P_{W_c}(ρ)$ to $(W_c)_{\mathsf b_1,\mathsf b_2}$ in the new key evaluation. Therefore $(W_c)_{\mathsf b_1,\mathsf b_2}=χ$. The coefficient of $\eta\varepsilon^0$ in $\Phi_*/\pi$ has mask part $y^\top(W^{00}z^+-W^{11}z)(\upsilon)$. The only other terms of this grade come from Y paired with the neutral cancellation powers and are multiples of $P_T(\upsilon)$. The generator pairs have no $\eta$ and the other cancellation grades have nonzero $\varepsilon$ exponents. Comparing each $y_i$ coefficient and reducing modulo $P_T$ therefore yields $W\sigma(z)=\sigma(W)z$. The rank-two classification above now applies to this passing stack.
+
+If $r'$ replaces $r$, the coefficient-matching result shows the difference in the target value is $\sum_cγ_c y^\top W_c(r'-r)$, because no other exponents depend on $r$. Thus the identity remains valid throughout its prescribed locus. If all stacks are zero, it holds formally at every $r'$ and the key corner forces $χ=0$. If an identity is formal for all $r$, its equations $W_c r=u_c$ for every $r$ force all $W_c=0$ and again $χ=0$. A difference of source expressions pairs with the other source generator to an expression of zero stack. If it vanishes identically at any fixed $r$, this argument says it is formally zero, so formally different source expressions have the stated coincidence bound. This proves the view clauses with the new corner and one actual sector.
+
+The formal derivative of the target expression with respect to the search coordinates, for a marked identity, is the vector $\sum_cγ_c W_c^\top y$. To compute it use the private evaluation and reverse accumulation of the reduction. At each recovery point project a G1 input by setting $\Omega_{12}=\Omega_{22}=0$ and retaining its part linear in $\pi$. The surviving inputs are exactly the first left coordinate leaves. This linear map respects formal equality. A G2 first-right coordinate at index $i$ has derivative $s_j e_i$ in the ordinary coordinate basis, with its leg index $j$, and every other G2 leaf has zero derivative. The matched first-left and first-right coefficients are $W_c$, so the projected combination gives the displayed gradient. Formally equal targets have the same gradients by the zero-stack result. Formally equal G2 expressions also give the same derivative records: pairing their difference with any first-left entry forces the respective first-right coefficients of its formal difference to vanish. These projected gradients lie in the marked row space. A functional nonzero on that row space, applied to the gradient divided by $\pi$, is a nonzero polynomial, because its degree-zero coefficient in $\varepsilon$ uses the products $s L_a R_j y_i$ independent across cells and coordinates. Its degree is at most $P_0+2\le2n+1$. This is the gradient comparison used in Targets.
+
+The running time with the revised exponent lists has the bound
+\[
+ t+148Q+(d_R+5)Q_H+C_R+2T_{\rm LIFT},\qquad
+ C_R=8I+3L+2C_{\rm post}+C_{\rm set}+C_{\rm desc},
+\]
+Here $I$ is one initial exponent computation, $C_{\rm post}$ one trial's postprocessing, $C_{\rm set}$ transcript initialization, and $C_{\rm desc}$ the description.
+
+Index group assignments by label and exponent, marking excluded strings. Records store private values and the first recipe or zero. An unclassified operand takes at most eight operations: lookup, conditional sampling and comparison against the unused count, unused-exponent sample, two insertions and two count updates. Rejection marks exclusion and updates the denominator. At most two further writes attach zero recipes. The result allowance is 24: two lookups, six arithmetic operations, four for lookup, allocation and insertions, two count updates, six log writes and four for comparison, difference recording, advancement and name eligibility. Repeated assignments retain their first record. A first eligible name request runs this routine on the negative output, allocating at most one opposite label. Later requests reuse that name. Ineligible requests are rejected.
+
+At each of the six recovery points perform a forward pass for a projected scalar $a^\flat$ at every G1 node. At leaves substitute $Ω_{12}=Ω_{22}=0$ and retain only the part linear in $π$: the first left-coordinate leaves retain their prepared values and every other G1 leaf, including a guessed leaf, has projected value zero. This is the formal projection, evaluated at the recovery coins after applying it. Each G1 linear operation computes the same linear combination of the projected predecessor values, taking at most two products and one addition. These are the only G1 operations. Do not evaluate unprojected group values in this forward pass. The two actual values used to detect a mark belong to the real run and the separate private test point already counted in the simulation. At a pairing node the scalar needed for recovery is its stored $a^\flat$, not its actual first operand.
+
+For a trial place adjoints $+1,-1$ on the result and old root for a difference, or $+1$ on the target record for a key. Traverse target and G2 nodes in reverse. Propagate through a linear operation by multiplying by the known coefficients and accumulating. Propagate a name output adjoint by its negative to its operand. For a pairing with first operand $a$ and second operand $b$, accumulate the incoming adjoint times $a^\flat$ into the adjoint for $b$. The G2 first-coordinate leaf at retained coordinate $j$ contributes its adjoint times the prepared $s_{\rm leg}$ to coordinate $j$; other leaves, including guesses, contribute zero. No forward G2 or target values are needed for these linear adjoint operations. This is the chain rule for the formal expression formed by replacing the first operand of every pairing by its projected expression and then setting guessed leaves to zero. The preceding coefficient comparison identifies its derivative with the marked stack gradient. All operands use their stored first recipe, and the mark's new recipe remains a distinct root even when its output label is old.
+
+Each forward pass costs at most three operations per call. In a reverse pass, at most two predecessor edges or leaf accesses per call cost at most three operations each, including a product and an accumulation for each projected pairing edge or nonzero derivative leaf. An additional operation per call covers zero initialization. The two trials thereby cost at most $3+2(6+1)=17$ per recovery point per call. Thus $24+2\cdot8+2+2+6\cdot17=146\le148$. The key oracle needs lookup, sample and insertion, and the seed oracle uses $d_R$ coordinate samples instead of one, giving $(d_R+5)Q_H$.
+
+For each of at most eight points, evaluate $O(N_*)$ degree-below-$D$ polynomials, advance $O(D+n)$ powers, and form $O(nD)$ QAP scalars and $O(nN_*)$ factors. Naive ring masks take $O(nd_R+nN_*)$. On a trial apply the form map to at most three recovered gradients and solve the fixed-width kernel system. These and the fixed mask, oracle table, label and advice costs give $C_R=O((N_*+n)D+μ)$, since $d_R,n,N_*\le D$. Each trial uses at most one LIFT. This proves the displayed bound and $t+O(Q+d_RQ_H+μ)+{\rm poly}(D,\log q)$. Extractor sketches use the same coefficient arrays regardless of form packing.
+
+## Amendment P1
+
+Require $Δ\le D$, $J=\lceil((D-1)+νn_c)/Δ\rceil$, $J'=1$, $ν\midΔ$ and $n\le D$. This covers the non-sparse merged interval of n1. Since $(J-1)Δ<U_*=(D-1)+νn_c$ and the shifts preserve residues modulo $ν$, the degree bound for each multiplier $Z_0X^{jΔ}$ is below $2D-1$. The monic division and view proof of n1 handle the actual remainder.
+
+## Amendment n1
+
+There are
+\[
+ n_1=(2K_1+1)(N_{\rm pub}+4)+2\lceil(D-1)/ν\rceil+Δ-Δ/ν+(N_{\rm pub}+1)+10
+\]
+transmitted G1 elements. Use the single factor sector, field mask bases and Y column of C7. Let $S_0=\lceil(D-1)/ν\rceil$ and
+\[
+ I_0=\{0\le a<D-1:ν\mid a\},\qquad
+ I_0^*=I_0\cup\{a+1:a\in I_0\},\qquad
+ I_1=\{0\le a<Δ:ν\nmid a\}.
+\]
+Send $P_a^0=[ζ_0τ^a]_1$ for $a\in I_0^*$, and $P_a^1=[ζ_1τ^a]_1$ for $a\in I_1$. There are $2S_0$ sparse entries because $ν\ge2$, and $Δ-Δ/ν$ non-sparse ones by alignment. Use $Z_c=Z_*$ in the key cell and $Z_c=Z$ elsewhere. Send one $B_c^0=[γ_c Z_c(τ)/ζ_0]_2$ per cell and $J$ bases $B_{c,j}^1=[γ_c Z_0(τ)τ^{jΔ}/ζ_1]_2$, $0\le j<J$. The factor arrays, search bases and cancellation arrays are those of C7, each once. Apply optional G2 generator padding by scalar one. Send the seed, the one element $[α\kappa]_T$, and the masked message. There is exactly one fixed-base generator multiplication per transmitted group slot and one more in GT for the key. All scalar exponents use the displayed fixed factors and tabulated powers, with constant work per exponent.
+
+### One common left array for the internal tag directions
+
+Let $d'_i,L_i$ be the three tag points and their Lagrange polynomials. The tag coordinate polynomials are $A_i=B_i=L_i+c_*L_ρ$ for $i=1,2$ and $A_3=B_3=L_3$. Put $S_j=A_j^{\rm o}+B_j^{\rm o}$ on ordinary coordinates, and
+\[
+ U=(X-d'_1)(X-d'_2)(X-ρ),\quad G_j=(S_j+\mathbf1_{j=0}(L_1+L_2+c_*L_ρ))/U .
+\]
+The values of $S$ at these roots are $-e_0,-e_0,-c_*e_0$, so $G_j$ is polynomial of degree at most $D-4$. Also $U A_i$ has degree at most $D+2$ and vanishes at all QAP points for $i=1,2$. Define
+\[
+ F_i=-A_i L_{3-i}/Z_*\ (i=1,2),\quad
+ F_{ii'}=(2A_i A_{i'}-\mathbf1_{\{i,i'\}=\{1,2\}}L_ρ)/Z_*\ (i<i').
+\]
+The first numerator vanishes since its factors have disjoint evaluation supports. Of the mixed products only the first two tags overlap at $ρ$, where $2c_*^2=1$. Thus these five quotients are exact and have degree at most $D-2$.
+
+Send the $N_{\rm pub}+1$ ordinary exponent entries of $(ζ_0G_j(τ))_j$ and for each of the five $F$ send $[ζ_0F(τ)]_1,[ζ_0(τ-ρ)F(τ)]_1$. Send $B_c^{(i)}=[γ_cU(τ)A_i(τ)/ζ_0]_2$ for $i=1,2$ in each cell, with the scalar schedule of C7.
+
+For fixed $t$, let $v_0=(w,0,0,t)$ and $v=(w,b_1,b_2,t)$. Set $G_w=\sum_{j=0}^{N} w_jG_j$ and
+\[
+ F_v=b_1F_1+b_2F_2+b_1b_2F_{12}+tb_1F_{13}+tb_2F_{23}.
+\]
+Both variants use the same remainder $R_w$. Expanding the A and B products, the terms linear in each bit after $b_i^2=b_i$ contribute $b_i A_i(S_w+A_i)=b_i(UA_iG_w-A_iL_{3-i})$, with $S_w=\sum_{j=0}^{N}w_jS_j$ and $w_0=1$. The mixed terms give the remaining quotients, so $P_v-P_{v_0}-d_v L_ρ=U(b_1A_1+b_2A_2)G_w+Z_*F_v$, $d_v=b_1b_2$.
+
+Compute $[ζ_0G_w(τ)]_1$ once. Each present bit requires one weighted MSM of length $n$ in the corresponding $B^{(i)}$ list. Add both outputs if both bits are present and pair with the common left operand. Add the fixed sums for $F_v$ and $(τ-ρ)F_v$ to the sparse key and non-key left operands respectively. Their pairs supply $γ_cZ_*F_v$ because $Z_*=(X-ρ)Z$. The separate $d_vP_0^0/Z(ρ)$ on the non-key side restores $d_vL_ρ$ there. Thus the full corrections subtract $P_v-d_vL_ρ$ in the key cell and $P_v$ elsewhere.
+
+The added left inputs are of the existing $ζ_0$ type and have degrees at most $D$. The right inputs of scale $ζ_0^{-1}$ carry $γ_c$ times multiples of $Z_*$, with their degree bounded in C7. Their pairs with $ζ_0$ inputs contribute only multiples of $Z_*$, while old sparse right inputs paired with new left inputs contribute multiples of $Z_c$. C7 absorbs these into $Z_c h_c$ and bounds the degree by its constant comparison. This leaves the other residue classes and the coin laws unchanged.
+
+### A single combination at any tag
+
+At $v_0=(w,0,0,t)$ the key corner is zero. By D the exact quotient $G_{\rm base}=P_{v_0}/Z_0$ is $Z_{\mathcal K}h_{\rm key}^{v_0}+R_w$. Divide its multiples-of-$ν$ part by $Z_{\mathcal K}$ in $X^ν$ to obtain $h^0$. Its complementary part $T_0=G_{\rm base}-Z_{\mathcal K}h^0$ has degree below $U_*$ and only nonzero residues modulo $ν$. For monic division reverse the divisor to constant one and double inverse precision with $u\leftarrow u(2-fu)$, whose error is $(1-fu)^2$. C3 subgroup products use a bounded number of blocks of half the subgroup order per precision, summing to $O(D\log D)$. Interpolate only witness polynomials; the sparse division has length $O(D/ν)$.
+
+Once compute
+\[
+ H^0=\sum_{a\in I_0}[X^a]h^0 P_a^0,\qquad
+ H_{\rm oth}^0=\sum_{a\in I_0}[X^a]h^0 P_{a+1}^0-ρ H^0,\qquad
+ H_j^1=\sum_{\substack{a\in I_1\\jΔ+a<U_*}}[X^{jΔ+a}]T_0 P_a^1 .
+\]
+For each full combination adjust the first operand by the fixed key-tag terms and pair with $ξ_{\rm key}(v)B^0_{\rm key}$. Adjust the second by the shifted fixed tag terms and $d_vP_0^0/Z(ρ)$ before pairing with the weighted non-key $B^0_c$, and pair each $H_j^1$ with the $v$-weighted $B^1_{c,j}$ sum. Also subtract the shared direction pairing when a first or second tag bit is present, as above. The polynomial argument in the preceding subsection shows these subtractions remove exactly the $P_v-d_vL_ρ$ and $P_v$ terms for the key and other cells, respectively.
+
+For each right leg, form the two weighted left operands by summing $ξ_c(v)$ times the witness-summed G1 factor of its left leg over the cells at this right leg. Pair them with the two witness-summed right coordinates. In the resulting sum the hidden basis cancels, the two antisymmetric terms $y(v)A_v-A_v y(v)$ cancel, and the masks are subtracted with the C7 cancellation operand paired against the witness-summed Y. The earlier polynomial subtractions remove all $P_v$ terms except the stated key corner. The first weighted left operand alone is the sum of the left first coordinates; pairing it separately with the search base $s_{\rm leg}$ at each right leg and summing gives
+\[
+ \Psi_v=[\psi_v]_T,\ \psi_v=y(v)\sum_cγ_cξ_c(v).
+\]
+The full corrected sum is
+\[
+ Λ_v=[d_vξ_{\rm key}(v)\kappa+r(v)\psi_v]_T .
+\]
+To evaluate just $\Psi_v$ there is no use of the second factor coordinate, QAP correction or cancellation.
+
+### Finite work of the scalar baseline
+
+For the scored subgroup placement put $M=2^{22}$, $L=2M$, and choose a public scalar $c$ of order $2L$. Then $c\mathcal H_L$ and $\mathcal H_M$ are disjoint. The public system representation can include the fixed interpolation scalars and tables used below. They depend only on the selected points and field and are determined when the system is encoded. They add no group element or field value to the ciphertext.
+
+For each of $F=A_{(w,0,0,0)},B_{(w,0,0,0)}$, partial fractions at the QAP points $p\in\mathcal P\subset\mathcal H_M$ give
+\[
+ F(X)=\frac{Z_*(X)}{X^M-1}\sum_{j=0}^{M-1}X^j\sum_{p\in\mathcal P}F(p)p^{-1-j}/Z_*'(p).
+\]
+Indeed $F/Z_*$ has residues $F(p)/Z_*'(p)$ and $(X^M-1)/(X-p)$ supplies the geometric sum. Encode public point coefficients with $1/Z_*'(p)$ and add selected coordinates, then multiply each accumulated entry by $p^{-1}$ for the transform weights. Both arrays need at most $2D$ products. The encryption cofactor computation uses the same encoding.
+
+For each array use one length-$M$ transform for these coefficients and two more for evaluation on the cosets of $\mathcal H_M$ in $c\mathcal H_L$, scaling by the fixed coset powers. This is six transforms and at most $4M$ scalings total. For tag three set to one, add the public tables $F_{\rm tag,3}(x)(x^M-1)/Z_*(x)$ on those shifted points. They can be prepared at setup with the same transforms in $O(D\log D)$ work. Multiply the two evaluated numerators and the fixed quotient factor $Z_*^2/(LZ_0(X^M-1)^2)$ there. All denominators are nonzero on this disjoint domain. One unnormalized length-$L$ inverse and at most $U_*$ scalings by powers of $c^{-1}$ recover the exact quotient coefficients, since its degree is below $U_*<L$. For a transform of length $B$, the butterfly count is $T(B)=B\log_2B/2-(B-1)$ non-unit twiddles, subtracting one unit twiddle per block. At other point placements use direct interpolation and exact division as above.
+
+The merged sparse division uses a fixed reversed reciprocal through $S_0=1884$ entries, so the forward and inverse length-4096 transforms and their per-slot multiplications cost at most $2T(4096)+8192=49154$. The baseline and this division together take at most $2D+6T(M)+4M+2L+T(L)+U_*+49154=388378174<390000000$. The forward transforms, point evaluations, reciprocal multiplication and inverse scalings give exactly these charges under the nonunit-twiddle count just stated.
+
+### Finite linear weights and mask arithmetic
+
+For a selected ordinary witness, sum the available evaluation tuples in each row and each of the $p=17$ coefficient positions whose input bit is one. Multiply each position sum by its fixed tuple of evaluation points to that exponent and take one inverse transform after summing positions. The transform identity of C5 then gives the matrix coefficients of the ordinary witness plus its homogeneous column, with the tags still zero. Convert the three tag columns individually. There are at most $kpd+4k\cdot81=88536$ products for $k=102,d=32$. Each variant's form polynomial is the ordinary form plus the selected tag directions, an addition of already converted coefficients.
+
+For a fixed-product residue conversion use the 181 integer nodes $a=-90,\ldots,90$. With fixed $K$ and variable $U$ of degree at most 90, let $G(X)=\prod_a(X-a)$. At each node evaluate $U(a)$ with repeated additions and multiply by the one cached factor $K(a)/G'(a)$. Add that field value times the integer-coefficient polynomial $G(X)/(X-a)$ to the output coefficient array (fixed signed integer additions). This produces the polynomial of degree at most 180 with node values $U(a)K(a)$, hence the exact product. For division by the degree-91 monic base modulus, reverse the high coefficients and multiply by the fixed inverse of the reversed modulus, retaining 90 entries. The reversed division identity modulo $X^{90}$ proves these are the quotient entries after reversal. Multiply by the fixed lower part of the modulus and subtract its product from the input product's low coefficients. Together with the fixed inverse-digit product there are exactly three calls to the fixed-product circuit per residue. The 36 residues therefore take at most $36\cdot3\cdot181=19548$ products per conversion. The conjugate of the form uses at most $s_0n=298116$ products by the 36 blocks in C6. Computing the weights and one conjugate for up to eight variants and their matrix preparation takes fewer than three million field products, since $8(19548+298116)+88536=2629848$.
+
+For one full combination use the four scalar weighted digit polynomials whose matrix analogues in C7 are $W^{00},W^{01},W^{10},W^{11}$. Their cached products contain at most 46 terms per cell for each ordinary-left list, and 136 terms per cell for each conjugated-left list, since the base degree of $L_a^+$ is at most 90 and that of each right digit and its conjugate is at most 45. Weight and sum all four polynomials in at most $364n=1192464$ products. The numerator operations are the four products with $z(v)$ or its conjugate displayed in C7. Use six forward transforms at length 16384, four spectral coordinatewise products, add the two neutral-grade spectra with signs, and use at most three inverse transforms with scaling. The length covers the entire degree since $P_0+n-1=8170<16384$, and divides $q-1$. With $T(B)=B\log_2B/2-B+1$, the charged transforms and scalings cost at most $9T(16384)+7\cdot16384=999433$. Then divide the exact neutral numerator by $P_T$: a descending loop removes at most $P_0=4895$ leading coefficients and at each step subtracts at most 91 products with the lower terms of the sparse modulus. This adds at most 445445 products. Thus one full cancellation operand costs at most 2637342 products. Four such operands cost below eleven million. The quotient coefficients at grade zero and full coefficients at the other grades give exactly the signed MSM weights in C7.
+
+The combined baseline and residue-zero division cost shown above is below 390 million products. Add the matrix, form and cancellation costs just proved and at most 1018 for scalar denominator work (one inverse and two products suffice for the direct fallback). The total is below $390000000+3000000+11000000+1018<632000000+m$. All remaining steps either are the separately priced group operations and searches or use scalar additions, copies and signs.
+
+### Tag choice and key recovery
+
+For any external witness, let $w$ denote its ordinary coordinates and $t\in\{0,1\}$. Set $a_t=(w,1,0,t)$, $b_t=(w,0,1,t)$, $c_t=(w,0,0,t)$, and $v^{(t)}=(w,1,1,t)$, all with homogeneous coordinate one. The three ordinary corners have zero key corner and $a_t+b_t-c_t=v^{(t)}$ as integer vectors. The target has key corner one.
+
+First test $\Psi_{v^{(0)}}$ and directly normalize with $\Lambda_{v^{(0)}}$ if it is zero. If all three primary zero-corner bases are nonzero, search on that triple. Otherwise test the secondary target base and normalize directly with its full combination if zero. If it is nonzero and all three secondary zero-corner bases are nonzero, search on that triple, and in the remaining case use the exact evaluation-point fallback. There are at most eight base tests and four full combinations. All full combinations use the same third tag. These tests depend on $y$ and the scalar scales and are independent of the search coordinates. As the key weight is one, direct normalization returns $\Lambda_v=[\kappa]_T$ whenever the target base is zero.
+
+For the selected triple, use $v_0'=c,v_1'=a,v_2'=b$ and let $c_0,c_1,c_2$ denote the rounded centers of the anchor and differences. Before starting line [full-search], form
+\[
+ Q_0=Λ_c-c_0\Psi_c,\qquad
+ Q_1=Λ_a-(c_0+c_1)\Psi_a,\qquad
+ Q_2=Λ_b-(c_0+c_2)\Psi_b .
+\]
+The line solves $Q_0=t_0\Psi_c$, then solves $Q_1-t_0\Psi_a=t_1\Psi_a$ and $Q_2-t_0\Psi_b=t_2\Psi_b$. The two multiplications by the already recovered $t_0$ use signed binary arithmetic on $|t_0|$, with sign handled by the fixed Frobenius inversion. These are the only group products that translate targets within the search. The output is the three centered logarithms in the record below. The later key computation forms $r(v_*)=c_0+c_1+c_2+t_0+t_1+t_2$, subtracts $r(v_*)\Psi_{v_*}$. This gives $[\kappa]_T$. One key-oracle query unmasks the message. At most eight $\Psi$ values and four full $Λ$ values are needed, and the triple choice is independent of the search vector.
+
+### Exact fallback when no ordinary triple is available
+
+This fallback runs when both target bases are nonzero and neither triple is available. The sparse G1 list contains $P_0^0$ and $P_1^0$ because $0\in I_0$ and $1\in I_0^*$. Before entering the unified search line, pair each one with the published key-cell operand $B^0_{\rm key}$. The results are
+\[
+ E_0=[γ_{\rm key} Z_*(τ)]_T,\qquad
+ E_1=[γ_{\rm key} Z_*(τ)τ/c_{\rm q}]_T ,
+\]
+where $c_{\rm q}=1$ for unscaled powers. The exponent of $E_0$ is nonzero because the key scale is nonzero and $τ$ is outside the QAP points. The public polynomials satisfy $Z_*=(X-ρ)Z$ and $L_ρ=Z/Z(ρ)$. The fallback computes the unique discrete logarithm $j\in\{0,\ldots,q-1\}$ with $jE_0=E_1$, by the following direct-key procedure. At stage $h\ge0$, let $w=2^h$. Tabulate $iE_0$ for $0\le i<w$, starting at the identity. Beginning at $E_1$, check the $w$ giant residuals obtained by successive steps of $-wE_0$. A match at giant index $k$ and baby index $i$ gives $j=kw+i$. Accept only $j<q$. Each stage thus covers all nonnegative integers below $w^2$ that lie in the index range, and distinct accepted indices cannot have equal group value. The first stage with $w^2>j$ is sufficient. For the stride, invert $E_0$ by the fixed Frobenius map of Amendment search_spread once, then double $h$ times per stage. Equality of polynomial-basis target elements suffices for lookups. After finding $j$, compute
+\[
+ K=\frac{1}{(c_{\rm q}j-ρ)Z(ρ)} E_0
+\]
+and use its key-oracle value to recover the message. Because $E_0\ne0$, its order is $q$ and $j$ is exactly $τ/c_{\rm q}$ in the field. The denominator is nonzero and $K=[\kappa]_T$, including when $j=0$. The traversal is the evaluation-point mode of line [full-search]. It returns the index as the fourth component, and the arithmetic after the line computes the displayed key group element.
+
+The fallback uses two pairings of operands already present in the ciphertext. It publishes no new value. In the generic security experiment these pairings remain ordinary formal expressions of the same exponents analyzed in C7. The proof of extraction treats every adversarial sequence of calls within the stipulated adversary budget. That quantifier is independent of the cost of the honest evaluation-point traversal.
+
+**One search line and its actual result.** The revised line [full-search] receives the selected mode and the corresponding group operands. On the ordinary mode for the chosen triple, the public centers $c_0,c_1,c_2$ are the rounded centers of the anchor and the two increments. The line returns
+\[
+ T=(r(c)-c_0,\ r(a)-r(c)-c_1,\ r(b)-r(c)-c_2,\ 0).
+\]
+On the direct-key mode, the same line instead traverses the evaluation-point logarithm search above and returns $T=(0,0,0,j)$. The index $j$ is the nonnegative solution in $[0,q-1]$ to the displayed group equation, and the other three coordinates are zero. The divisor for key normalization is applied afterward using this fourth returned component. On a bypass branch no logarithm is computed and $T=0$. The line also returns the signed component $t$ of largest magnitude with the smallest index breaking ties. This designated scalar result is an actual recovered logarithm, with $|t|=\|T\|_\infty$. The witness-sampler range $[-B,B]$ is used for the first three coordinates. The separate input-domain range $[0,q-1]$ for the fourth comes from the order of its nonzero base. The RMS and pointwise bounds below cover this entire record, including its fourth component. Reconstruction and group normalization follow the line on either path.
+
+### View of the correction polynomials
+
+The sparse right class uses inverse scale $\zeta_0^{-1}$ and the merged regular class uses $\zeta_1^{-1}$. In the corresponding degree-neutral class, the sparse products are multiples of $Z_c$ (including the tag direction inputs), and the regular products are $Z_0$ times a polynomial in nonzero residues. Monic division by $Z_{\mathcal K}$ preserves these residues. Its quotient can be absorbed in the $Z_ch_c$ part because $Z_0Z_{\mathcal K}=Z_*$ and $Z_c$ divides $Z_*$. Its remainder is within the allowed degree and residue range. This proves the correction form invoked by the C7 view.
+
+## Amendment n2
+
+The single right grid transmits $2K_2(N+4)$ coordinate entries and $K_2$ fixed search bases. The QAP sparse, regular and two common-direction right lists give $(J+3)n$ entries. The three cancellation lists have $C_{\rm mask}$ entries. Pad to an even number by a generator if needed, giving exactly
+\[
+ n_2=\left\lceil (2K_2(N+4)+K_2+(J+3)n+C_{\rm mask})/2\right\rceil.
+\]
+Together with the left count in n1 and the fixed target, seed and message overhead this yields the protected size formula and one fixed-base multiplication per group slot.
+
+## Amendment dec_sum_g1
+
+Compute the ordinary witness sums of the two left coordinates per leg and the Y column at at most $(N+1)/2$ additions per array. At most eight variants add at most three tags to an array. The common-direction left sum takes at most $(N+1)/2$ additions. Each of at most four full variants adds at most five fixed sparse entries on each side and one extra non-key multiple; one baseline subtraction is also needed. These 45 additions fit the 64 reserve. Thus the total is at most $(2K_1+1)((N+1)/2+24)+(N+1)/2+64$.
+
+## Amendment dec_sum_g2
+
+There are $2K_2$ right coordinate arrays. Each ordinary sum uses at most $(N+1)/2$ additions, with at most twelve tag additions for four full variants. Summing direction operands requires at most one more addition per variant, covered by eight. The bound is $2K_2((N+1)/2+12)+8$.
+
+## Amendment dec_msm_g1
+
+The eight first left MSMs for base tests and the four second left MSMs use at most $12n$ points. The key and non-key baseline sparse MSMs use $S_0$ and $S_0+1$ points respectively. The reused non-key fixed multiple $P_0^0/Z(\rho)$ costs one point; the regular coefficient list omits its $S_0+n_c$ indices divisible by $\nu$. Hence the total bound is $12n+D-1+S_0+2+(\nu-1)n_c$.
+
+## Amendment dec_msm_g2
+
+A full combination uses weighted right operands from $J$ regular lists, a sparse key weight and the non-key weights totaling $n$ points, and at most two directions using at most $2n$ points. It also uses the one cancellation MSM of length $C_{\rm mask}$. The four full combinations thus need at most $4((J+3)n+C_{\rm mask})$ points. A search base test uses only the fixed right search inputs.
+
+## Amendment dec_pairings
+
+Each of the at most eight base tests uses $K_2$ pairings. Each of at most four full combinations pairs the $2K_2$ factor components, $J$ regular operands, two sparse operands, at most one shared direction operand and one cancellation operand. Hence the full bound is $8K_2+4(2K_2+J+4)=16K_2+4J+16$. The fallback uses only the base tests and two more pairings of existing sparse operands. Both bounds fit the 1100 reserve in search_spread.
+
+## Amendment search_spread
+
+### Guessing probability for the centered sampler
+
+This gives the amended stack definition and replaces Lemma 4.5 in full. On internal coordinates let $W$ be the vertical concatenation of the matrices of any stack. Its rank $d$ is the dimension of its row space. It passes when each matrix is symmetric and passes the internal Booleanity and constraint tests in D. For the centered sampler define $\operatorname{gp}(W)=\max_y\Pr[Wr=y]$; heavy means above $θ$ and light means at most $θ$.
+
+For every stack, $\operatorname{gp}(W)\le g^{-d}$. To prove it, fix any target $y$. Pick $d$ independent pivot columns of $W$. After the nonpivot coordinates of $u$ are fixed, the equation $Wu=y$ specifies at most one full pivot tuple, since the pivot submatrix is injective. If the zero column vanishes, choose $d$ ordinary pivots and fix the other ordinary coordinates. Their specified tuple has probability at most $g^{-d}$ by independence. If the zero column is nonzero, choose a pivot set containing it by extending it to a column-space basis. Fix the ordinary nonpivots. The specified tuple requires $d-1$ independent ordinary box values, with probability at most $g^{-(d-1)}$. After fixing them, $u_0$ is uniform on $g$ distinct residues through the independent diamond, so its specified value has conditional probability at most $1/g$. Rank zero has probability one. Since $r=u$ in the scalar field, this proves the bound.
+
+For the row space spanned by unit vectors at indices $I\subseteq\{1,\ldots,N_*\}$, a fiber is exactly an independent tuple $u_I$, of mass $g^{-|I|}$. Hence the bound is attained there.
+
+For any $v$ in the row space of $W$, one has $v^\top=b^\top W$ for a row of coefficients $b^\top$. A maximizing joint fiber $Wr=y$ lies in the scalar fiber $v^\top r=b^\top y$. Hence $\operatorname{gp}(v^\top)\ge\operatorname{gp}(W)$.
+
+For search write $r_i,r_\diamond$ for the box samples $u_i,u_\diamond$ of I5.
+
+Let $σ^+=g\sqrt{(N_o+7)/48}$, $R_0=σ^++3/2$, and $M_1=g/4+1/2$.
+The amended spread is
+\[
+ \max\left\{ R_0,\ R_T,\ 
+   (\frac{20}{37}((10001/10000)((82867/50000)\sqrt{σ^+}+(47/18+1/5000000)\sqrt{g/2})+800000))^2\right\},
+ \ R_T=g\sqrt{(N_o+23)/48}+14 .
+\]
+The cost uses the concurrent-anchor bound below and $M_1$ bounds an increment in the first triple. Branch choice is independent of the search vector. The terms $R_0,R_T$ bound the RMS of the recombined centered integer and the search record.
+
+For the ordinary search record, the exactly centered variables have second moments bounded by $(g^2-1)(N_o+7)/48$ for the anchor and $2(g^2-1)/12$ for each increment, since each increment involves at most two independent uniform box samples with opposite coefficients. The square of the Euclidean norm is a sum of squares regardless of their correlations. The vector of rounding errors has Euclidean norm below $2$, since the anchor error is at most $3/2$ and each increment error at most $1/2$. The triangle inequality in square mean bounds the ordinary part of the record by $g\sqrt{(N_o+23)/48}+2$. The fourth component is zero except on the direct-key fallback whose probability is at most $135/q^2$ by Targets. Since $0\le j<q$, its root mean square is at most $\sqrt{135}<12$, even with arbitrary dependence between the branch and $j$. Summing these square-mean bounds gives $(\mathbb E\|T\|_2^2)^{1/2}\le R_T$, which also bounds the RMS of the signed greatest component. The first three coordinates meet the range bound from Bsearch and the stated width of any two box samples, and the evaluation-point coordinate meets its stated range.
+
+### Expected absolute anchor
+
+Before the rounding error of at most $3/2$ in I5, the center removes the mean, leaving the sum of independent symmetric variables
+\[
+ S=X_\diamond+\sum_{i=1}^{N_o+3}(v_i-1/2)X_i ,
+ \ X_i=r_i-(g+3)/2 .
+\]
+Its standard deviation is $σ_S=\sqrt{(g^2-1)(N_o+7)/48}>0$. Let $Y_i$ be its summands divided by $σ_S$, using one more index for the independent diamond term. Set $v_i'=\mathbb E Y_i^2$ and $v_{\max}=\max_i v_i'$. The ordinary summands have $v_i'=1/(N_o+7)$, the diamond summand has $v_i'=4/(N_o+7)$, and $\sum_i v_i'=1$. Each $|Y_i|^2\le3v_i'$ because the square of the largest deviation of an integer uniform sample of width $g$ is $(g-1)^2/4$ before scaling, and the variance is $(g^2-1)/12$. It follows that $\mathbb E Y_i^4\le3(v_i')^2$.
+
+Write $\phi_i(t)=\mathbb E\cos(tY_i)$, $\psi_i(t)=\exp(-v_i't^2/2)$. For $0\le t\le300$ and $N_o\ge359994$, put $w_i=v_i't^2\le1$. Both $\phi_i(t)$ and $\psi_i(t)$ belong to $[1-w_i/2,1-w_i/2+w_i^2/8]$. For cosine the lower bound follows from $1-\cos x\le x^2/2$, and the upper bound follows from Taylor's theorem to degree three with fourth derivative at most one and the fourth-moment estimate above. For the exponential use Taylor's theorem with its second derivative at most one on the nonnegative half-axis for $\exp(-x)$. Both functions are nonnegative on this interval and at most $1-3w_i/8\le \exp(-w_i/3)$. Symmetry and independence make $\phi=\prod_i\phi_i$ the characteristic function of $S/σ_S$. The product $\psi=\prod_i\psi_i$ is the characteristic function of a standard normal. Telescoping the products, using one difference $|\phi_i-\psi_i|\le w_i^2/8$ and bounding each other factor by its exponential, yields
+\[
+ |\phi(t)-\psi(t)|
+ \le \frac{t^4}{8}\sum_i(v_i')^2
+          \exp(-(1-v_{\max})t^2/3)
+ \le \frac{t^4}{720000}\exp(-t^2/4).
+\]
+The last inequality uses $v_{\max}\le1/90000$, $\sum_i(v_i')^2\le v_{\max}$, and $1-v_{\max}\ge3/4$.
+
+For real $x$ the absolute-value integral is
+\[
+ |x|=\frac2π\int_0^\infty\frac{1-\cos(tx)}{t^2}\,dt .
+\]
+Scale by $|x|$ and integrate by parts. The sine integral is $π/2$: damping by $e^{-at}$ gives $\arctan(1/a)$ by differentiation and the limit at infinity. Integration by parts bounds the tail uniformly by $2/T$, allowing $a\downarrow0$. Tonelli and the characteristic-function comparison give the corresponding bound for expected absolute values.
+
+For the scored range $359994\le N_o\le479993$ and $g\ge10^{12}$, the cosine bound can be continued beyond frequency 300. Each of the $N_o+3$ ordinary summands has spacing $1/(2σ_S)$ after normalization, up to sign, with distribution symmetric about zero. The finite geometric sum yields its characteristic function
+\[
+ \frac{\sin(gu)}{g\sin u},\ u=\frac{t}{4σ_S}.
+\]
+Here $σ_S/g\le100$ by $N_o+7\le480000$. Also $σ_S\ge g$ since $g\ge2$ and $N_o+7\ge360000$. Thus $300\le t\le10^6$ gives $gu\ge3/4$ and $0<u<1/100$. The function $\sin v/v$ decreases from 1 on $[0,π]$: the derivative numerator $v\cos v-\sin v$ is zero at zero and has derivative $-v\sin v\le0$ there. For $v\geπ$, its absolute value is at most $1/π$. Taylor's bound on $\sin(3/4)/(3/4)$ and the lower bound $\sin u\ge u-u^3/6$ therefore give
+\[
+ \left|\frac{\sin(gu)}{g\sin u}\right|
+ \le \frac{1-(3/4)^2/6+(3/4)^4/120}{1-(1/100)^2/6}<\frac{91}{100}.
+\]
+Both Taylor bounds follow from the alternating power series on the given fixed intervals. Since $(91/100)^8<1/2$ and $N_o+3\ge320$, the product of the ordinary factors is bounded in absolute value by $2^{-40}$ on this frequency interval. The diamond factor has absolute value at most one and the normal factor is also at most $2^{-40}$ for $t\ge300$. Thus the middle integral contributes less than $2^{-40}$ after its $2/π$ normalization. The tail above $10^6$ contributes at most $4/(π10^6)$.
+
+For the numerical bounds below we use $π>314159/100000$. It follows from $π/4=4\arctan(1/5)-\arctan(1/239)$ by using the alternating series through $-x^7/7$ for the first arctangent and the upper bound $x$ for the second.
+ 
+### Relative searches and fallback work
+
+For a centered box of width $g$, summing the two arithmetic half-progressions bounds its absolute mean by $g/4$. Rounding gives $M_1=g/4+1/2$ for each first-triple increment. The later triples have two-input differences of RMS at most $M_Δ=g/\sqrt6+1/2$. They occur with probability at most $9/q$ by Targets. For absolute mean bound $M$ use babies $iP$ for $0\le i<b=\lceil\sqrt M\rceil+1$ and test residuals about centers $j(2b-1)P$, alternating signs of $j$ in outward order. The radius-$b-1$ signed cells partition the integers. The two progression states advance with one update each and the stride needs one doubling and one addition after the babies. The count is at most $b+2|x|/(2b-1)+12$, including initialization and validation. Bounded representatives are unique since $2B+1<q$. Thus the two later increments contribute below $(9/q)8\sqrt{M_Δ}<1$ expected extra primary steps since $g+1<q$ and $M_Δ$ is above $15^2$ on the admitted shape.
+
+The source sums, MSMs and pairings are charged in their count amendments. The complete six-product update, verification reserve and fixed work bound are proved below.
+
+**Proposition 5.7(d).** The adaptive traversals below take $O(\sqrt{\|T\|_\infty}+1)$ on their actual log record, with $O(\sqrt g N_o^{1/4})$ expected group work. In direct-key fallback, for width $w=2^h$ two tables and the stride take at most $4w$ operations including setup. The geometric sum through $w^2>j=\|T\|_\infty$ is less than twice the last width, which is at most $2\sqrt{j+1}$. The cap including normalization is $16\sqrt q+600$ products. By Targets its probability is at most $135/q^2$, so $276(135/q^2)(16\sqrt q+600)<1$ expected multiplication beyond its two counted pairings. Its scalar denominator adds below one.
+
+### Concurrent tables for the finite signed logs
+
+For the first triple put $xP=Q$, $A=g/2$, $a=\sqrt A$, and $b=\lfloor a\rfloor$. The single centered tag gives a uniform interval of $g$ integers in $[-A,A]$ with second moment at most $g^2/12+1/4$. Condition only on the independent branch choice.
+
+The baby entries are $iP$, $0\le i\le b+1$. The signed giant centers are $2bi$ and $-(2b+2)j$ for positive $i,j$, with zero used once. The giant entry at center $c$ is $Q-cP$. Visit zero, then alternate the positive and negative centers in outward order. Stop a direction when its next nearest-integer cell misses $[-g,g]$. Prepare the two distinct strides $(2b)P,-(2b+2)P$ using the two setup allowances. Each append uses one update. Alternate one baby and one giant until the baby list is complete and retain both tables during this part. Finish the longer list after the shorter one exhausts; discard the giant table once the baby list is full.
+
+Use the same sign classes and recovery of the signed indices as in the fixed-width traversal. A baby and giant match gives $x=c\pm i$. The retained cells cover $[-g,g]$.
+
+For either primary schedule, consider its deterministic insertion order continued without stopping on any match, with the same direction caps. Let $C_0(x)$ be the insertion count at which the selected nearest same-sign center and its absolute-residual baby have both arrived. All the ordinary expectations below bound $C_0$, which ignores earlier successful lookups. For a listed midpoint target, let $C_{\rm pair}(x)$ be the count when both specified giant entries have arrived. In the ranges claiming a saving this happens before the giant table is discarded. The actual number of primary insertions is at most $\min(C_0,C_{\rm pair})$ there and at most $C_0$ elsewhere. Interleaved auxiliary operations do not change the order of primary insertions, and auxiliary termination can only reduce their count. Thus the saving subtracted from $\mathbb E C_0$ is a lower bound on $(C_0-C_{\rm pair})_+$ for distinct target integers; it need not lower-bound the difference of two actual stopping rules.
+
+For the ordinary primary triple, condition only on the selection of that branch and the coins used to compute the weights and test the bases. These tests use no search coordinate by n1, so the tag increment is uniform on its original interval of $g$ consecutive integers (the center is public for the fixed variant). The selected center and its ordinal are deterministic functions of the increment. The complete-cell expectation is taken conditional on membership in the cell under this uniform law. In particular it is taken before any table probes, projected matches, or adaptive termination. The insertion schedule continued without stopping is the same prefix schedule used by the actual implementation, so its per-target upper bound applies without conditioning on survival to any probe.
+
+For $x\ge0$ select the nearest nonnegative center and for $x<0$ the nearest nonpositive one. Break midpoint ties consistently, so a complete cell has $2m$ integers with residuals $-m,\ldots,m-1$, where $m=b$ or $b+1$. Its giant ordinal $G$, starting at zero, satisfies $G\le |x|/b+2$. Let $I$ be the absolute residual. Put $D_b=b+2$. Before the baby list completes the ordinary hit uses at most $2\max(I,G)+2$ primary entries. If $G\ge D_b$, it uses at most $D_b+G+2$. On a complete cell with $G\le m$, averaging gives
+\[
+ 2\mathbb E\max(I,G)=2G+2\sum_{v=G+1}^m\frac{2(m-v)+1}{2m}=m+G^2/m.
+\]
+Here $G$ is an integer ordinal with $0\le G\le m$, and the sum of its last $m-G$ odd integers in reverse order is $(m-G)^2$. An interior selected-center interval is the consecutive set of $2m$ residuals with ties assigned to realize $[-m,m-1]$. Choosing a sign truncates at most one cell on each side of zero, and the endpoints of the uniform interval truncate at most one cell on each side of that interval. The cell law and incomplete-cell mass bound therefore apply to the stopped implementation through the deterministic upper bound above.
+
+For $G\le m\le D_b$ this is at most $D_b+G^2/D_b$ by monotonicity in the denominator variable. For $m<G<D_b$ use $2G\le D_b+G^2/D_b$, and for $G\ge D_b$ use $G\le G^2/D_b$. Thus the conditional bound is $D_b+G^2/D_b+2$. At most four cells are incomplete, at zero and the interval ends. On each the same bound overestimates the required conditional mean up to an added $2D_b$, by the pointwise counts. The expected addition is at most $2D_b\cdot4(2b+2)/g<17$.
+
+For each $x$, use $D_b\ge a$, $D_b\le a+2$, $b\ge a-1$, $|x|\le a^2$ and $a\ge1000$. Then $G^2/D_b\le x^2/a^3+11$, by expanding $(|x|/b+2)^2/D_b$. The extra quadratic part is at most $a((a/(a-1))^2-1)<4$, the linear part is at most $4a/(a-1)<6$, and the constant part is below one. Combining with the incomplete cells, fixed entries and second moment gives at most $(4/3)a+64$ expected ordinary primary candidates. Here $a\ge2^{24}$ by $g\ge2^{49}$.
+
+### Opposite signs in the retained giant table
+
+At each giant append, probe the earlier giants by the same sign-class name used for baby hits. Store the center and sign. Their centers have span at most $2(B+2b+2)<2^{92}<q$, so signed group points cannot repeat at distinct centers. Opposite signs give $2Q=(c+c')P$, hence the integer midpoint of the two even centers. Check the bound $[-B,B]$ as for an ordinary match. At the identity either sign works. Table lookup needs no field products.
+
+For odd $d\ge1$ and $j\ge1$, pair giant indices $(d+j,j)$ with opposite directions, and interchange them for the second target. The implied targets are $db-j$ and $-d(b+1)-j$. Write $d=2u+1$. The positive target lies between $2bu$ and $2b(u+1)$, below their midpoint by $j$, and has residual $b-j$ relative to the nearer one. The negative target lies between $-2(b+1)u$ and $-2(b+1)(u+1)$, below their midpoint by $j$, and has residual magnitude $b+1-j$ relative to the nearer one. Both calculations use $j<b/3$. The targets are distinct for the pairs below, since odd differences change a midpoint by at least $2b$ and offsets are less than $b/3$. When $S=(2b-4d-6j-6)_+>0$, both targets are in $(-g/2+1,g/2-1)$ and both progressions remain active until the late baby appears. Indeed $d+j<b/2$ and the traversals retain centers out to $g$. The uninterrupted alternating order cannot insert the designated baby before at least $2(b-j)-2$ updates, since neither giant direction truncates in this range. The latter of the designated giants occurs by zero-based ordinal $2(d+j)$, hence by $4(d+j)+4$ updates including the initial entries. These bound $C_0$ below and $C_{\rm pair}$ above. Thus it saves at least $S$ at each target. On the rectangle $[d-1,d+1)\times[j-1,j)$ the function $(2b-16-4u-6v)_+$ is at most $S$. The rectangles have area two and partition the nonnegative quadrant. Integrating first in $v$ then in $u$ gives $(2b-16)^3/144$. Divide by $g=2a^2$ to obtain at least $(a/36)(1-9/a)^3\ge(1/36-10^{-7})a$ since $a\ge2^{24}$. The increment bound is consequently $(47/36+10^{-7})a+128$.
+
+### Local anchor probability
+
+Set $K=\sum_{i=1}^{N_o+3}(2v_i-1)r_i$, with mean $\mu_K$ and variance $s_K^2=(N_o+3)(g^2-1)/12$. Thus $180<s_K/g<182$ and $1.99σ^+<s_K<2σ^+$ on the admitted shape. The rounded anchor is $X=A_0-c_v+r_\diamond+\lceil K/2\rceil$. Conditional on the diamond, the two $K$ integers corresponding to $X=x$ are within $2|x|+g+3$ of $\mu_K$, below $s_K/2$ when $|x|\le0.47σ^+$. This uses $σ^+/g>80$.
+
+For each integer $k$, $s_K\Pr(K=k)$ equals the Fourier integral of its normalized centered characteristic function with phase $e^{-it(k-\mu_K)/s_K}$ on $[-πs_K,πs_K]$, divided by $2π$. Integer-frequency orthogonality gives this formula. Compare the full-line Gaussian integral. The moment telescope above now has all variances $1/(N_o+3)$ and bounds the difference for $|t|\le300$ by $t^4 e^{-t^2/4}/(8(N_o+3))$, with positive-axis integral of $t^4e^{-t^2/4}$ equal to $12\sqrtπ$. Each uniform factor is $\sin(gu)/(g\sin u)$ with $u=t/(2s_K)$. For $300\le t\le1000$, $gu>4/5$, $u<3/g$, and the sine bounds above with $4/5$ give magnitude below $99/100$. For $1000\le t\leπs_K$, use $\sin u\ge2u/π$ and $s_K/g<182$ to get magnitude below $600/t$. Thus the integral error is below
+\[
+ π^{-1}(12\sqrtπ/(8(N_o+3))+700(99/100)^{N_o+3}+1000(3/5)^{N_o+3}/(N_o+2)+e^{-45000}/300)<10^{-4}.
+\]
+Here $(99/100)^{100}<1/2$ follows from Bernoulli on its inverse. The Gaussian on $[-1/2,1/2]$ is at least $(398941/10^6)(2711/3072)$ by the cubic lower bound for $e^{-1/8}$ and the height bound below. Since $398941\cdot2711>350100\cdot3072$, each preimage has probability at least $7/(20s_K)$. Averaging the two over the diamond gives $\Pr(X=x)\ge7/(20σ^+)$ in the indicated central interval.
+
+### Two-phase concurrent traversal for the anchor
+
+Keep the two different giant strides, baby indices from zero through $b+1$, and both lookup types used for increments. Here take $A_*=123/100$, $a=\sqrt{A_*\sigma^+}$ and $b=\lceil a\rceil+1$. Retain cells meeting $[-\lceil B/2\rceil,\lceil B/2\rceil]$, which contains the anchor by the sampler's deterministic bound $(N_o+5)(g-1)/4+3/2$. The center span is below $2B+1<q$ since $2b+2<B$, so the table and answer bounds above apply. Use the cumulative baby schedule
+\[
+ r_1=21/20,\quad r_2=8/5,\quad t_0=2/5,\quad h_0=r_1t_0,\quad t_1=61/80,
+ \qquad
+ h(u)=\begin{cases}
+ r_1 u&0\le u\le t_0,\\ h_0+r_2(u-t_0)&t_0\le u\le t_1,\\ 1&u\ge t_1 .
+ \end{cases}
+\]
+Use the inverse of $h$ on $[0,t_1]$. Schedule baby $i$ at time $h^{-1}(\min(i/b,1))$ and giant $j$ at time $j/b$. Include both extra baby indices at $t_1$ and prefer babies on ties. Compare the next indices over the rationals.
+
+For the ordinary hit use the nearest center on the sign of $X$, with residual magnitude $I$ and ordinal $J$. Put $x=\min(I/b,1)$, $u=J/b$, $v=\max(u,h^{-1}(x))$, and $H(x,u)=h(v)+v$. The two entries are present by $v$, so the primary count is at most $bH(x,u)+18$, including the extra baby entries. As a function of $x$, $H$ is constant up to $h(u)$ and then equals $x+h^{-1}(x)$, so it is increasing and 2-Lipschitz. For $u\ge t_1$ it equals $1+u$.
+
+Conditional on the other box variables, the diamond gives a uniform interval of $g$ integers. In a full cell the residual is uniform on $-m,\ldots,m-1$ with $m=b$ or $b+1$. Its absolute value is dominated by $mU+1$ for $U$ uniform on $[0,1]$: for $0\le y<m$ its distribution is $(2\lfloor y\rfloor+1)/(2m)\ge\max(0,(y-1)/m)$. Coupling the cumulative probabilities gives $x\le\min(1,U+2/b)$. Thus the full-cell bound is $bf(u)+22$, where
+\[
+ f(u)=\int_0^1 H(x,u)dx=h(u)(h(u)+u)+\int_{h(u)}^1(x+h^{-1}(x))dx.
+\]
+On the linear pieces $f'(u)=h(u)(1+h'(u))$. Hence $f$ is continuous, increasing and $13/5$-Lipschitz, below $2$ before $t_1$ and equal to $1+u$ thereafter. There are at most four incomplete cells, at zero and the two interval ends. Their probability is at most $4(2b+2)/g$. Before fill the pointwise count is at most $3b$ and after fill the whole-cell bound holds pointwise. The excess is at most $24b(b+1)/g<3000$, since $a^2/g<121$, $b\le a+2$ and $g>10^{12}$.
+
+The ordinary ordinal satisfies $J\le |X|/b+2$. Thus $bf(J/b)\le bf(|X|/a^2)+26/5$. Also $\mathbb E f(|X|/a^2)\le2+\mathbb E|X|/a^2<3$ from the RMS bound. Changing the exterior $b$ to $a$ costs at most six steps and replacing $X$ by the centered sum $S$ costs less than one since $|S-X|\le3/2$. This totals below 4096. 
+
+Put $Y=S/\sigma_S$ as above and let $G$ be standard normal. The established characteristic-function bound through frequency $10^6$ and the trivial bound beyond it give
+\[
+ \frac{2}{\pi}\int_0^\infty
+    \frac{|\phi_Y(t)-e^{-t^2/2}|}{t^2} dt
+ <\frac1{300000}+2^{-40}+\frac2{10^6}<\frac1{150000}.
+\]
+For every $v\ge0$ the expectations of $(|Y|-v)_+$ and $(|G|-v)_+$ differ by less than $1/150000$: use
+$(|y|-v)_+=(|y-v|+|y+v|)/2-v$ and the absolute-value integral above, in which the average of the shifts multiplies the characteristic function by $\cos(tv)$. Monotonicity gives $f(|S|/a^2)\le f(|Y|/A_*)$. To compare this last expectation to the normal one, write $f(u)=f(0)+\int_0^{t_1}(u-v)_+ d\mu(v)$, including any atoms at the endpoints. Here $d\mu$ is the measure of increments of $f'$. This identity follows by integrating the derivative, which starts at zero. Its derivative grows on the two pieces and jumps upward at $t_0$ to reach $1+r_2$ just before $t_1$, where it drops to one. The total variation of $\mu$ is $1+2r_2=21/5$. Therefore
+\[
+ \left|\mathbb E f(|Y|/A_*)-\mathbb E f(|G|/A_*)\right|
+ <\frac{21/5}{150000 A_*}.
+\]
+
+It remains to bound the normal expression at the two rational cutoffs $R_0=A_*t_0=123/250$ and $R_1=A_*t_1=7503/8000$. Let $F(v)=\Pr(|G|\le v)$ and $\varphi$ be the normal density. Direct integration of $f'$ gives
+\[
+ f(x/A_*)=
+ \begin{cases}
+ (7369/8000)+(861/800)(x/A_*)^2,& 0\le x\le R_0,\\
+ (39573/40000)-(286/615)x+(20800/15129)x^2,&R_0\le x\le R_1,\\
+ 1+x/A_*,&x\ge R_1.
+ \end{cases}
+\]
+In computing $f(0)$, the integral of $h^{-1}$ equals $r_1t_0^2/2+(1-h_0)t_0+(1-h_0)^2/(2r_2)$. For the normal integrals use
+$\mathbb E[|G|\mathbf1_{|G|\le v}]=2(\varphi(0)-\varphi(v))$ and
+$\mathbb E[G^2\mathbf1_{|G|\le v}]=F(v)-2v\varphi(v)$, by $\varphi'=-x\varphi$ and integration by parts. Substituting in the three pieces gives
+\[
+ \mathbb E f(|G|/A_*)=1
+  -\frac{55346489}{75645000}F(R_0)
+  +\frac{825539917}{605160000}F(R_1)
+  -\frac{341}{1230}\varphi(R_0)-\frac{14}{615}\varphi(R_1).
+\]
+For exact bounds on these four normal values, use $\varphi(0)=1/\sqrt{2\pi}$. The same Machin identity used above gives $\pi<314160/100000$: use the first arctangent's upper sum through $x^9/9$ at $1/5$ and the second arctangent's lower sum $x-x^3/3$ at $1/239$. With the proved lower bound $314159/100000$, squaring gives
+\[
+ 398941/10^6 < \varphi(0) < 398943/10^6 .
+\]
+Write $z_i=R_i^2/2$, and set $P_k(z)=\sum_{j=0}^k(-1)^jz^j/j!$ and
+$J_k(z)=\sum_{j=0}^k(-1)^jz^j/(j!(2j+1))$. The odd and even sums give lower and upper exponential bounds, including after integration. Thus lower-bound each $\varphi(R_i)$ by $(398941/10^6)P_9(z_i)$, lower-bound $F(R_0)$ by $2R_0(398941/10^6)J_9(z_0)$, and upper-bound $F(R_1)$ by $2R_1(398943/10^6)J_{10}(z_1)$. At $R_0=123/250,R_1=7503/8000$, the respective outward rationals for $F(R_0),F(R_1),\varphi(R_0),\varphi(R_1)$ in units of $10^{-9}$ are
+\[
+ 377279445,\quad651692524,\quad353463962,\quad256982702.
+\]
+At $z_i=R_i^2/2=A_i/B_i$ with $(A_i,B_i)=(15129,125000),(56295009,128000000)$, take $a_j=\lfloor10^{15}A_i^j/(B_i^j j!d_j)\rfloor$, with $d_j=2j+1$ for $F$ and one for $\varphi$. The signed sum $T=\sum(-1)^ja_j$ encloses $10^{15}$ times the relevant Taylor sum in $[T-5,T+6]$. The table gives $T$ and the outward integer after applying the prefactor and multiplying by $10^{12}$:
+\[
+\begin{array}{c|r|r}
+ &T&\text{integer bound}\\
+F(R_0)&961079635112363&377279445579\\
+F(R_1)&870877227067145&651692523277\\
+\varphi(R_0)&886005606959813&353463962846\\
+\varphi(R_1)&644162176367059&256982702802\\
+\end{array}
+\]
+The integer quotients $a_0,\ldots,a_k$, in the same row order:
+\[
+\begin{array}{c|l}
+F(R_0)&1000000000000000,40344000000000,1464874502400,42213497803,993452457,\\
+ &19675560,335834,5032,67,0\\
+F(R_1)&1000000000000000,146601585937500,19342822499451,2025491753519,173215176965,\\
+ &12465958738,773185482,42101509,2042254,89294,3553\\
+\varphi(R_0)&1000000000000000,121032000000000,7324372512000,295494484624,8941072115,\\
+ &216431168,4365849,75486,1142,15\\
+\varphi(R_1)&1000000000000000,439804757812500,96714112497255,14178442274635,1558936592688,\\
+ &137125546118,10051411266,631522642,34718332,1696587
+\end{array}
+\]
+The quotient verification inequalities are
+$a_j B_i^j j!d_j\le 10^{15}A_i^j<(a_j+1)B_i^j j!d_j$.
+Adding even-index entries and subtracting odd-index entries yields the four displayed signed sums.
+The last column respectively exceeds, is below, exceeds and exceeds $1000$ times the four earlier thresholds. Inserting them with the corresponding signs in the normal expression gives
+\[
+ \mathbb E f(|G|/A_*)
+ \le\frac{228316975354028917}{151290000000000000}.
+\]
+Add $(21/5)/(150000A_*)$ for the comparison with $Y$ and multiply by $11090537/10^7>\sqrt{123/100}$, which follows by squaring. This gives the exact upper coefficient
+\[
+ \frac{2532196058701373803058429}{1512900000000000000000000}<83687/50000.
+\]
+With the finite errors the anchor takes at most $(83687/50000)\sqrt{\sigma^+}+4096$ expected candidates before the extra lookups.
+
+### Early signed matches for the anchor
+
+Put $P(t)=h(t)+t$, an increasing $(13/5)$-Lipschitz function with $P(t_1)=141/80$. For odd $d\ge1$ and integer $j\ge1$ set
+\[
+ S=\big(141b/80-(13/8)j-bP(2(d+j)/b)-32\big)_+ .
+\]
+If $S>0$, $d+j<61b/160$, and $j<.3b$ since $P(.6)+(13/8)(.3)>141/80$. The opposite signed giant pairs with indices $(d+j,j)$ and $(j,d+j)$ give $db-j$ and $-d(b+1)-j$, as above. Distinct odd $d$ shift each same-sign midpoint by at least $2b$, so all associated targets are distinct. As $b\le a+2$, $a\ge2^{24}$ and $a^2=1.23σ^+$, we have $b^2<(1231/1000)σ^+$. Thus the two target magnitudes are bounded by $(61/160)(b^2+b)<.47σ^+$. Their giant centers have magnitude at most $(61/80)(b^2+b)<σ^+$, and both progressions are active out to $B/2>2σ^+$. The later giant has ordinal at most $2(d+j)+1$. Its time $t=(2(d+j)+1)/b$ is below $t_1$ because $P(t)\le P(2(d+j)/b)+13/(5b)<P(t_1)$.
+
+The designated nearest-center baby has index at least $b-j$, hence arrives at or after $v=h^{-1}(1-j/b)=2/5+(1-j/b-21/50)/(8/5)$ on the second segment. By then at least $b-j$ babies and $bv-2$ giants have arrived. The designated ordinary hit therefore takes at least $141b/80-(13/8)j-2$ insertions. The pair is ready by $t$, with at most $bP(t)+4$ insertions. Their difference is at least $S$ when $S>0$. Earlier hits can only reduce the actual insertion count.
+
+On $[d-1,d+1)\times[j-1,j)$ we have
+\[
+ b\big(7/4-(13/8)v/b-P(2(u+v)/b)\big)_+\le S.
+\]
+Indeed $u\ge d-1$, $v\ge j-1$ and the Lipschitz loss is at most $52/5$; together with $13/8$ and $32$ it is below $b/80$. The rectangles partition the quadrant and have area two, with two associated targets of probability at least $7/(20σ^+)$ when $S>0$. Hence the expected saving is at least $(7/(20σ^+)) b^3 I$, where with $w=(u+v)/b$ and $z=v/b$,
+\[
+ I=\int_0^\infty\int_0^w(7/4-(13/8)z-P(2w))_+\,dz\,dw .
+\]
+Write $k=13/8$, $R=197/100$, $r=26/5$, $u_1=394/1365$, $u_2=197/520$. Up to $w=1/5$ we have $P(2w)=(41/10)w$. The following piece has $P(2w)=rw-11/50$, so $R-rw=kw$ at $u_1$ and is zero at $u_2<t_1/2$. Beyond $u_2$ the integrand vanishes. Integrating in $z$ gives the three successive integrals
+\[
+ \left[\frac{7w^2}8-\frac{(41/10+k/2)w^3}3\right]_0^{1/5}
+ +\left[\frac{Rw^2}2-\frac{(r+k/2)w^3}3\right]_{1/5}^{u_1}
+ +\frac{(R-ru_1)^3}{6kr}.
+\]
+These are $219/10000$, $1517219/144471600$, $7645373/3756261600$, summing to $7333061/212940000$. Since $b^2\ge(123/100)σ^+$ and $\sqrt{123/100}>1109/1000$, the saving exceeds
+\[
+ \frac{300655501}{20280000000}\frac{1109}{1000}\sqrt{σ^+}
+ >\frac{82}{5000}\sqrt{σ^+}.
+\]
+These matches all use already charged pre-fill bucket tests. The resulting expected primary anchor count is at most $(82867/50000)\sqrt{σ^+}+4096$.
+
+### Six-product candidate streams
+
+In multiplicative notation let a stream consist of $X_j=X_0Z^j$ for a fixed stride $Z\ne1$. Form $C(T)=\prod_{r=0}^{11}(T-Z^{p^r})$, with $p$ the BN254 base prime. Its coefficients are in $\mathbb F_p$. Inversion permutes the roots because $p^6\equiv-1\bmod q$, so $C$ is reciprocal with leading and constant coefficients one. Both $Z$ and $Z^{-1}$ satisfy $C$, so the traces $X_j+X_j^{-1}$ satisfy its recurrence. In the fixed native power basis below, project a trace with coordinates $t_i$ to $\sum_{i=0}^{11}t_i a^i$ for private uniform 128-bit $a$. The scalar recurrence is
+\[
+ s_{j+12}=-s_j-c_6s_{j+6}-\sum_{i=1}^5c_i(s_{j+i}+s_{j+12-i}).
+\]
+It uses exactly six products per step. Retain each stream's twelve terms while other streams advance. In additive notation the strides are $P,-2bP,(2b+2)P$ for the concurrent traversals and $P,\pm(2b-1)P$ for fixed width. All stride coefficients are nonzero modulo $q$ from the bounded widths and $P\ne0$.
+
+Retain all indices in each scalar bucket. For each baby–giant projected match test both bounded answers $c\pm i$ by actual exponentiation. When appending a giant before the baby table fills, test $(c+c')/2$ for each earlier distinct-center giant in its bucket, when the midpoint is integral and bounded. Equal traces are equivalent to equality up to inversion because each group element and its inverse are the roots of the quadratic with that trace and constant one. Two equal group elements from different centers would contradict their span below $q$. Thus a true trace match at distinct centers represents inversion and yields the midpoint. A false collision cannot change the returned answer. Interleave the adaptive traversal between individual comparison attempts.
+
+The generic-group experiment uses the same schedule with exact inversion-class names and generic scalar-multiplication checks. The ciphertext retains its original 104-bit seed and 104-bit masked message, 13 bytes each, and its native target slot of 384 bytes. Independently of this ciphertext, at the start of decryption draw a uniform private 128-bit integer $a$ for the projection, by reading 128 independent bits. This does not change the transcript of the generic encryption and extraction games. It adds no ciphertext data or field multiplication and each proposed match is still verified exactly, so the returned integer and failure behavior are independent of this decoder randomness.
+
+Fix the ciphertext coins, witness and search draws and list the uninterrupted comparisons for each of at most sixteen traversal choices with branch tests removed. In the increment comparisons the verified anchor is the true log. The compared trace vectors are fixed under this conditioning. For unequal trace vectors their projected difference is a nonzero polynomial in $a$ of degree at most eleven, with at most eleven roots among the $2^{128}$ distinct field values. Each schedule has at most $(b+2)(2B/b+5)\le16B$ baby–giant pairs and fewer than $(b+2)^2<4B$ giant–giant pairs before fill, counting each pair once. Adaptive termination only discards comparisons, and a false collision cannot change the next primary candidate. The expected number of false comparisons is below $16\cdot20B\cdot11/2^{128}<1/4$, since $B=(N+1)(g+1)<2^{90}$ by $N+1<2^{19}$ and integer $g<2^{70}$. These bounds also give the distinct-center span $2(B+2b+2)<2^{92}<q$ used above.
+
+### Adaptive pointwise traversal
+
+At adaptive stage $j$ set $w=2^j$, tabulate $iP$ for $0\le i<w$ using full twelve-coordinate keys, and double $P$ in two runs of $j$ steps to form $wP,w^2P$. Cache the inverse of $P$ once by the $p^6$ Frobenius map (144 base products) and double it $j$ times for $-wP$. Test $2w+1$ residuals starting at $xP+w^2P$ with stride $-wP$. A baby $i$ at giant $j'$ gives $x=j'w+i-w^2$, covering $[-w^2,w^2+w-1]$. Accept only in $[-B,B]$, uniquely since $2B+1<q$. Each stage costs $O(w)$ at constant table access, and the widths sum to less than twice the last, giving $O(\sqrt{|x|}+1)$ operations.
+
+Execute one bounded adaptive group update or table action initially and per million primary units, stopping at the first valid return. A primary candidate or verified comparison attempt is one unit with bounded cost. Adaptive work of $T$ operations therefore needs at most $10^6(T+1)$ such units. All ordinary traversals retain $O(\sqrt{|t_i|}+1)$ pointwise work. The three public translations are precomputed before [full-search]. Each of the two in-line subtractions of $t_0\Psi$ uses at most $2\lceil\log_2(|t_0|+1)\rceil$ products and a Frobenius inverse, within $O(\sqrt{|t_0|}+1)$. Thus the ordinary line costs $O(\sqrt{\max_i|t_i|}+1)$, including bounded largest-component selection and key recombination. The expected additional verified comparison units are charged below.
+
+**Charged implementation.** For the auxiliary computations use the native degree-twelve target field with a fixed public power basis. Such a basis is obtained by choosing a generator of the cyclic nonzero group and taking its powers through exponent eleven. The basis-change matrices and Frobenius matrices are fixed, so any one map costs at most 144 base-field products. For a product in this basis compute the ordinary product by 144 coefficient products and reduce its top eleven coefficients in descending order using at most twelve products each. Thus at most 276 products suffice; charge 300. The unchanged pairing and shared final-exponentiation tariff remains the protected amount. We additionally charge this full upper bound for the changed target-side accumulations and operations in the traversal, without obtaining a saving in any protected operation. Set $A=147946756881789318990833708069417712966$, so the native BN254 base prime is $p=q+A$. Direct multiplication gives
+\[
+ A^4-A^2+1=q\cdot21888242871839275213430563804664787404649310511694458087810267520700626816493.
+\]
+Multiplication by $A^2+1$ shows $p^6\equiv-1\bmod q$, so target inversion uses the corresponding fixed Frobenius matrix.
+
+There are at most nine streams. For each, eleven fixed maps produce the twelve conjugate roots. Appending the monic linear factors uses at most $1+\cdots+12=78$ products. Eleven stride products generate the first twelve elements from the start. Form their traces with twelve inverse maps, then project with twelve base products per trace. With eleven base products for seed powers this is $9[300(78+11)+144(11+12)+144]+11<300000$.
+
+The scalar multiples are three center translations, two in-line multiples by $t_0$, two final key multiples, and at most six strides. A bypass uses just one of the final multiples. The verification of each of at most three true pairs and fewer than $1/4$ false pairs in expectation uses two multiples, so $13+2(3+1/4)<20$. Each uses at most $2\cdot254=508$ products by binary doubling and multiplication.
+
+Outside multiples, streams and accumulations, use one product for each of the three center, two in-line and one final subtractions, after inversion. Each finalized sum may use one extra product when starting from the identity or applying its sign. There are at most eight base, four full and two fallback sums. This is $3+2+1+14<400$. Negate signed source inputs before Miller evaluation. The additional accumulator reserve is one product per included pairing, at most 1100. Shared final exponentiation is charged by the protected pairing tariff.
+
+Use at most one map per pairing output, two per finalized sum for conversion around final exponentiation, and one each for the ciphertext target and the returned key. Charge one inverse map per signed multiple, six more for the subtractions, six for opposite strides, three stored adaptive inverses, and one for the fallback. Each adaptive stage reuses a stored inverse. Stream maps were charged above. Thus $1100+28+2+20+6+6+3+1=1166<1300$ in expectation. Remaining table and equality operations consume no field products. The scalar denominators use their separate ledger. The resulting reserve is
+\[
+ 300000+300(20\cdot508+400+1100)+144\cdot1300=3985200.
+\]
+
+For this schedule the primary total is at most $(82867/50000)\sqrt{\sigma^+}+(47/18+1/5000000)\sqrt{g/2}+4353$: the fixed contributions are 4096 for the anchor, 128 per ordinary increment and one for the rare later triple. The first-triple increments use the signed giant comparisons; later increments use the fixed-width rule. Adaptive termination can only decrease these counts.
+
+The direct fallback and its denominator add below two expected products by the bounds above. The adaptive traversal consumes at most one ordinary field operation or table action before primary traversal and after each million primary scheduling units, counting a candidate or verified comparison attempt as one unit. Charge up to two full target products per such action, including initialization effects that are also covered by the fixed allowance. The additional actions due to verified comparisons contribute less than 10000 products because their expected number is below four. The portion proportional to primary candidate work has relative charge at most $600/(6\cdot10^6)=1/10000$. Including the prior additive candidate allowance 4353, the total fixed charge is bounded by $800000$ six-product units, as $6(800000-(10001/10000)4353)>3995201$. No change to the protected six-product tariff is needed, since the changed primary progression explicitly uses exactly six products per update. Actual searches use integer index checks and exact exponentiation to verify any projected match.
+
+## Amendment n
+
+Use $n=kd_R+{\rm form\_pad}=3276$ and $kd_R=102\cdot32=3264$. The checked $3\le p_f\le32$ forces $p_f=12$. At position zero put $v_0$. Put the row-major coefficients of $M_0v_0+A\hat v$ in positions 3 through 3266 inclusive, where $M_0$ is seed column zero, $A$ uses columns $1,\ldots,\ell$, and $\hat v$ packs the ordinary and tag coordinates. Positions 1 and 2 and positions 3267 through 3275 are zero. Thus one homogeneous entry, 3264 matrix entries and eleven zeros give a full degree-below-3276 vector. The kernel is $v_0=0$ and $A\hat v=0$. For an honest variant $v_0=1$ and its independent column zero supplies uniform matrix coefficients, giving the affine form domain of codimension twelve.
+
+## Amendment msis_bound
+
+Set ${\rm msis\_bound}={\rm beta\_sis}=B_E$. An infinity-short multiple of $v\ne0$ is an integer $x\equiv a v\bmod q$, $a\ne0$, with $0<\|x\|_\infty\leβ$. For the amended Euclidean problem, a short multiple instead means such a congruence with $0<\|x\|_2\le B_E$. Preserve the original infinity theorem as a separate assertion.
+
+For every heavy stack the rank is at most two by I5. Each kernel vector's marginal guessing probability is at least the stack's, as a joint fiber is included in a fiber of the linear combination. A nonzero kernel vector has zeroth coordinate zero, so the inverse theorem of I6 yields an infinity-short multiple. For any kernel vector, every such short multiple packs to an infinity-SIS solution at $β$ by the kernel identity of n and injective coordinate packing of ell.
+
+The costed Euclidean instance has the same rank bound. The proof below gives every heavy-stack kernel direction a Euclidean-short multiple and recovers one deterministically. Every Euclidean-short multiple of a form-kernel vector packs to a solution at $B_E$ by the kernel identity and the isometry in msis_norm.
+
+### Joint fibers
+
+Amendment I6 lifts box-coordinate rows into a regular saturated normal of rank at most two and mass at least $μ$. The sampler itself has heavy-stack rank at most two by I5.
+
+### Mass times Euclidean covolume
+
+For a rank-$d$ lattice $Λ$ with integer basis $B$, write $c(Λ)=\sqrt{\det(B^\top B)}$ for its covolume in its real span. We prove that each rank-two regular output with $m\geμ$ has $mc(Λ)\le C_2/g^2$.
+
+Choose a largest minor of $B$ on $J$ and order these rows first. Set $h=|\det B_J|$ and $P=BB_J^{-1}$, so each entry of $P$ has absolute value at most one. For a prefix length $j\ge d$, write $G_j=P_{[j]}^\top P_{[j]}\succeq I_d$. The inequality follows because the rows on $J$ are unit axes. Let $Λ_j$ be the saturation of the prefix and $h_j$ its height. Its covolume is $h_j\sqrt{\det G_j}$. Indeed $B_{[j]}=YC$ with $Y$ a basis of $Λ_j$, and $|\det C|=h/h_j$ by the prefix proof of I3. Gram determinants then give the formula. The prefix image $B_{[j]}^\top\mathbb Z^j$ has index $h/h_j$ in $\mathbb Z^d$ by the same proof.
+
+Fix the target of a densest fiber of $B^\top r$. Let $s_i$ be the successive index multipliers after the prefix $j$, so $\prod_i s_i=h/h_j$, including factors one. The prefix before step $i$ has image $G^{\rm int}_{i-1}=B_{[i-1]}^\top\mathbb Z^{i-1}$, and $s_i$ is the order of the next row in the quotient by this image. Call a suffix integer tuple feasible if its projection subtracted from the target leaves a point in the prefix image and in the prefix region described below. If $j=d$, use the exact pivot box of side $g-1$, with $G_j=I_d$ and no trimming. If $j>d$, discard at most $e$ absolute probability using the prefix trimming event of I3. The normalized prefix value lies within $R_{\rm tr} g/\sqrt{12}$ of its mean in the norm $\|G_j^{-1/2}\cdot\|_2$, by changing from the saturated prefix basis to the normalized row matrix $P_{[j]}$. Write $e'=0$ in the first case and $e'=e$ in the second. For each feasible suffix, the conditional probability of the remaining required prefix value is at most $m_j$. All suffix points in the original box have the same probability. Thus if there are $M$ feasible suffix tuples, $m-e'\le m_j M/g^{N_*-j}$.
+
+For each feasible suffix tuple $y$, attach the axis-aligned rectangle centered at $y$ with widths $ℓ_i$ satisfying $1\leℓ_i\le s_i$. The interiors of these rectangles are disjoint. Indeed if two different feasible tuples have last differing index $k$, subtract their two congruences modulo the prefix image and then cancel all terms at indices below $k$ in the larger image $G^{\rm int}_{k-1}$. Their coordinate difference at $k$ is a nonzero multiple of $s_k$. The two intervals at that coordinate have disjoint interiors. Every rectangle has volume $\prod_iℓ_i$. It lies within the product of the enlarged suffix intervals of widths $w_i=g-1+ℓ_i$. The disjointness argument works with width equal to $s_i$; shared boundaries have zero Lebesgue measure.
+
+Write $S_ℓ=\sum_{i:s_i>1}ℓ_i$. Rows of $P$ have entries bounded by one, and their length in the normalized prefix metric is at most $\sqrt d$, because $G_j\succeq I_d$. From a rectangle center to any point in it, the change of the matched prefix value is therefore at most $(S_ℓ+N_*)/2$ in each pivot coordinate if $j=d$, and at most $\sqrt d(S_ℓ+N_*)/2$ in the metric norm otherwise. Here each step of order one uses width one. All attached rectangles thus map under the suffix projection into a fixed translate of $G_j^{1/2}[-w/2,w/2]^d$, where
+\[
+ w=\begin{cases}
+ g+S_ℓ+N_*,&j=d,\\
+ 2R_{\rm tr}g/\sqrt{12}+\sqrt d(S_ℓ+N_*),&j>d.
+ \end{cases}
+\]
+The metric ball and its enlargement fit the displayed cube in the second case. In both cases $w\ge g$.
+
+We use the following density inequality. If $A$ has row rank $d$ and $X$ has independent side-one uniform coordinates, then $AX$ has density at most $2^{d/2}/\sqrt{\det(AA^\top)}$. It suffices to prove it for $AA^\top=I_d$ by applying the invertible whitening map. Write the columns of this normalized $A$ as $\sqrt{c_i}u_i$, with $u_i$ unit, $0<c_i\le1$, and discard zero columns. Then $\sum_i c_i u_i u_i^\top=I_d$.
+
+If some $c_i>1/2$, project orthogonally off $u_i$. The other projected columns still sum to the identity as outer products on the orthogonal space. Condition on all other input coordinates and integrate the uniform $i$-th input along $u_i$. Its density there is at most $1/\sqrt{c_i}<\sqrt2$: for a test set, the conditional probability is bounded by this constant times the length of its section at the projected point. Fubini and the lower-dimensional density bound prove the claim in this case by induction, with counting mass one in dimension zero.
+
+If all $c_i\le1/2$, the characteristic function at frequency $2z$ is $\prod_i {\rm sinc}(\sqrt{c_i}u_i^\top z)$ up to phase, where ${\rm sinc}(x)=\sin(x)/x$ with value one at zero. For any nonnegative integrable continuous functions $f_i$, the tight-frame inequality is
+\[
+ \int_{\mathbb R^d}\prod_i f_i(u_i^\top z)^{c_i} dz
+ \ \le\ \prod_i(\int_{\mathbb R} f_i)^{c_i}.
+\]
+To prove it first take nonzero compactly supported $f_i$, smooth by the one-dimensional heat kernel $f_i(t,s)$, and put $F(t,z)=\prod_i f_i(t,u_i^\top z)^{c_i}$. With $v_i=\partial_s\log f_i(t,u_i^\top z)$, the heat equation and chain rule give
+\[
+ \partial_t F-Δ F
+   =F(\sum_i c_i v_i^2-\left\|\sum_i c_i v_i u_i\right\|_2^2)\ge0,
+\]
+because the matrix with columns $\sqrt{c_i}u_i$ has orthonormal rows. On compact positive time intervals the kernel and its derivatives have Gaussian decay times a polynomial: its first logarithmic derivative is $(-s+\mathbb E U)/(2t)$, the second is $-1/(2t)+{\rm Var}(U)/(4t^2)$, with the source $U$ supported where $f_i$ is supported. The tight-frame identity gives the Gaussian decay in $z$, so the integral of the Laplacian vanishes and the integral of $F$ is nondecreasing. Fatou as $t\downarrow0$ bounds the left side. As $t\to\infty$, rescale $z=\sqrt t z'$; the product and Jacobian give the standard Gaussian heat kernel on $\mathbb R^d$ times the right side. The limit is dominated by a constant times $\exp(-\|z'\|_2^2/8)$, using bounded source support and $(v-w)^2\ge v^2/2-w^2$. Continuous cutoffs increasing to one and monotone convergence give the asserted inequality for the unbounded supports.
+
+We need the univariate bound $I(p)=π^{-1}\int_{\mathbb R}|{\rm sinc}(x)|^pdx\le\sqrt{2/p}$ for $p\ge2$. Let $U$ be the uniform density on $[-1/2,1/2]$. Fourier inversion at zero, with frequency $2x$, gives $I(2)=1$, $I(4)=2/3$, and $π^{-1}\int{\rm sinc}(x)^3dx=3/4$. Indeed, $U*U$ is the tent $(1-|t|)_+$; convolving it with $U$ at zero gives $3/4$, and convolving it with itself at zero gives $2/3$. All these Fourier integrals converge absolutely, and inversion follows by first adding Gaussian smoothing and taking its variance to zero, using continuity of the convolutions.
+
+To bound the absolute cubic integral, write $S_-=(2/π)\int_{\{x>0:\sin x<0\}}|\sin x/x|^3dx$. Then $I(3)=3/4+2S_-$. For the first negative interval $[π,2π]$, split it into four equal parts. The integrals of $|\sin x|^3$ on them are $A,B,B,A$, where $A=2/3-5\sqrt2/12<78/1000$ and $B=5\sqrt2/12<590/1000$, from the antiderivative $-\cos x+\cos^3x/3$ on $[0,π]$. Use the left endpoint to bound $x^{-3}$ on each part. On later negative intervals the integrals of $|\sin x|^3$ are $4/3$, and their left endpoints are $(2j+1)π$ for $j\ge1$. The decreasing reciprocal cubes sum to at most $1/27+\int_1^\infty(2t+1)^{-3}dt=1/27+1/36$. It follows that
+\[
+ S_-\le\frac{2}{π^4}\left\{\frac{78}{1000}(1+(4/7)^3)
+           +\frac{590}{1000}((4/5)^3+(2/3)^3)
+           +\frac43(1/27+1/36)\right\}.
+\]
+Substituting $π>314159/100000$ gives $I(3)<777/1000<\exp(-1/4)$; the latter inequality follows from the alternating cubic lower bound. Hölder interpolation gives $I(p)\le\exp(-(p-2)/4)$ for $2\le p\le3$, and $\log(p/2)\le(p-2)/2$ proves $I(p)\le\sqrt{2/p}$ there. Between three and four the scaled endpoint values $I(p)\sqrt p$ are below $34/25$. The concavity gap of $\log p$ above its endpoint chord is at most $1/72$, by the second derivative bound $1/9$ on this unit interval. Hölder thus gives $I(p)\sqrt p\le(34/25)\exp(1/144)<7/5<\sqrt2$.
+
+For $0<x<π$, the difference $(1-x^2/3)\sin x-x\cos x$ has derivative $(x/3)(\sin x-x\cos x)\ge0$, since the parentheses have derivative $x\sin x\ge0$. Integrating $\cot x-1/x\le -x/3$ yields ${\rm sinc}(x)\le\exp(-x^2/6)$. For $x\geπ$, write $\sin^2x=(1-\cos 2x)/2$ and integrate the cosine term by parts to get $\int_π^\infty\sin^2x/x^2 dx\le1/(2π)+1/(4π^2)$. Thus for $p\ge4$,
+\[
+ I(p)\sqrt p\le\sqrt{6/π}
+       +\frac{2\sqrt p}{π}π^{2-p}(\frac1{2π}+\frac1{4π^2})<\sqrt2 .
+\]
+The tail factor decreases on this interval, and at four the upper bound is below $1407/1000$ by $π>314159/100000$. This completes the bound on all $p\ge2$.
+
+Apply the tight-frame inequality with $f_i(s)=|{\rm sinc}(\sqrt{c_i}s)|^{1/c_i}$. Each integral is at most $π\sqrt2$ by the preceding estimate after rescaling. Fourier inversion with frequency $2z$ bounds the density by $π^{-d}(π\sqrt2)^{\sum_i c_i}=2^{d/2}$. Equivalently, this inversion bound first holds after convolution with a small centered Gaussian by its Fourier integral, and the uniform bound on the smoothed laws passes to the limiting law when integrated against continuous compactly supported tests. The same Gaussian limit justifies the interval convolution inversion at $p=2$, since its transform is integrable and the convolution is continuous. This proves the density inequality, including its determinant factor before normalization.
+
+Take the independent uniform law on the enlarged suffix intervals of widths $w_i$. The union of attached rectangles has volume $M\prod_iℓ_i$, so its probability under this law is $M\prod_iℓ_i/\prod_iw_i$. It is bounded by the probability of the enlarged prefix cube for the projected suffix. As before that probability is the convolution density with the independent uniform on a centered cube of shape $G_j^{1/2}[-w/2,w/2]^d$, multiplied by $w^d\sqrt{\det G_j}$. For a pointwise bound at the translated center, enlarge the cube by an arbitrarily small positive width and move to a nearby center in the full-measure set satisfying the density bound. Then pass to the original width, as the original translated cube is contained in each of these enlarged cubes. The augmented Gram matrix dominates $g^2G_{\rm full}$ since $w_i\ge g$ and $w\ge g$. Thus the cube probability is at most
+\[
+ 2^{d/2}(w/g)^d\sqrt{\det G_j/\det G_{\rm full}} .
+\]
+Multiplying by the conditional prefix bound and the final covolume gives
+\[
+ (m-e')c(Λ)
+ \ \le\
+ 2^{d/2}(w/g)^d m_j c(Λ_j)
+ \prod_i(w_i/g)\prod_i(s_i/ℓ_i).
+\]
+All the products are over suffix coordinates. Choosing full widths $ℓ_i=s_i$ incurs no final ratio and satisfies $\prod_i(w_i/g)\le\prod_{s_i>1}(1+s_i/g)$.
+
+For rank two take $j=d=2$ and full widths. From mu_tr, $h/g<1$, and their nonunit sum is at most $h$. The exact enlarged suffix ratios satisfy $w_i/g=1+(s_i-1)/g$, so their product is at most $1+(h-1)/g<2$ by the product inequality of mu_tr. The pivot side satisfies $w/g\le1+(h+N_*)/g<2+10^{-9}$ using the checked shape and $g\ge2^{49}$. With no trimming of the pivot prefix and $m_2c(Λ_2)=g^{-2}$ the rectangle bound gives
+\[
+ mc(Λ)g^2<2(2+10^{-9})^2\cdot 2<16001/1000 .
+\]
+The final inequality is rational. This holds for the terminal rank-two outputs and all rank-two trimming precursors.
+
+### Rank-one Euclidean covolume
+
+Let $C_1=67000 C_2+200$. For a rank-one regular output of I3 of mass $m\geμ$, choose the pivot prefix $j=1$ or the first prefix after the last strict normal, as in the last-strict-index argument in I3. The suffix orders satisfy $s_i<g$ by the unit-vector argument, and their product is at most $h\le H_1<g^4$. Use widths $s_i$. Call $s_i\ge g^{4/5}$ large and write $L$ for their number, so $L\le4$. For $u>1$ the function $(u-1)/\log u$ is increasing by differentiation. Applying it to each small order with endpoint $g^{4/5}$ and using $\prod_i s_i<g^4$ bounds the small-order sum divided by $g$ below $1016/g+(5-L)g^{-1/5}<1/150$, since $g<q<2^{254}$ and $g\ge2^{49}$. Hence the padding is below $16e^{1/150}<17$, or $2e^{1/150}<203/100$ for $L\le1$. With $R_{\rm tr}\le20$ and $N_*/g\le1/1024$, the ratio $w/g$ is below six for a pivot prefix, below sixteen for a trimmed prefix and below thirteen for a trimmed prefix with $L\le1$.
+
+For $j=1$, $m_j c(Λ_j)=1/g$, so the rectangle estimate gives $m c(Λ)<200/g$. The preceding strict normal is contained in the regular trimming lattice of rank $r=2$, with mass $m_{\rm old}$ and covolume $c_{\rm old}$. Let $C=\operatorname{diag}(B_{\rm old},1)$ for the previous trimming basis $B_{\rm old}$. It is saturated because both summands are saturated. On the trimmed image $C^\top F_j$ the real annihilator corresponds to the original normals by pullback through $C$: each restriction to the previous coordinates belongs to the span of the preceding prefix lattice, which lies in the span of $B_{\rm old}$. Saturation converts this statement to integral coefficient normals, so the image has affine dimension two. Whiten the image by $(C^\top C)^{-1/2}$. The current image normal has one primitive integer column $V$. A basis of $\ker V^\top$ extended by an integer column $L_0$ with $V^\top L_0=1$ is unimodular. The last whitened column has normal projection of length $1/\sqrt{V^\top C^\top C V}$, so the difference lattice has covolume $δ=c(Λ_j)/c_{\rm old}$. The section lies in a ball of radius $g\sqrt{R_{\rm tr}^2/12+1/4}<6g$. Its $M\ge r+1$ image points have mass at most $m_{\rm old}/g$ each, and I3 gives $(M-r)δ\le r!$ times the section volume.
+
+For $r=2$, the disk and $M/(M-2)\le3$ give $Mδ<680g^2$. If $L\ge2$, the suffix inequalities give $m_j\ge(g^{4/5}/2)^2m$. The previous rank-two mass is at most $g^{-2}$ by its pivots. Thus $M\ge(999/1000)m_j g^3>(999/4000)g^{3/5}>2^{26}$, using $m\geμ>g^{-4}$, $g^{3/5}\ge2^{147/5}>2^{29}$ and $999/4000>1/8$. Now $M/(M-2)<1001/1000$ and squared radius at most $(324/12+1/4)g^2$ imply $Mδ<172g^2$. The two rank-two bounds give $(m_j-e)c(Λ_j)\le680 C_2/g$ or $172 C_2/g$.
+
+In the rectangle estimate each trimming ratio is at most $1000/999$ and the density factor below $99/70$. The coefficients on $C_2/g$ are at most $(1000/999)^2(99/70)(203/100)13\cdot680$ and $(1000/999)^2(99/70)17\cdot16\cdot172$, both below 67000. Hence $m c(Λ)\le C_1/g$ throughout, without imposing any passing test.
+
+### Euclidean multiples in every heavy stack
+
+Let $\mathcal V$ be the row space of a heavy stack with nonzero kernel vector $v$, with $v_0=0$. The stack fiber is that of any row-space basis. If some $w\in\mathcal V$ has $w_0\ne0$, then conditional on the independent box coordinates $w^\top r$ is uniform on $g$ distinct values through $r_\diamond$ since $g<q$ and $v^\top r$ is fixed. The guessing probability of $v^\top r$ is above $gθ$, so applying joint fibers to it on the box gives a normal lattice of density above $gμ$ since $gθ-3e>gμ$. If all of $\mathcal V$ has zeroth coordinate zero, apply joint fibers to its basis on the box. This gives a normal lattice of density above $μ$ containing $\mathcal V$ modulo $q$. Each lattice contains the line modulo $q$ and has rank at most two by $μ>g^{-3}$ and the pivot mass bound.
+
+In rank one its primitive generator has norm $c(Λ)\le C_1/(gμ)\le B_E$, and saturation gives a nonzero residue on the line. At rank two the covolume bound is $C_2/(g^2μ)$. The coefficient preimage of the line of $v$ has index $q^{d-1}$ in rank $d$, since a saturated basis has full rank modulo $q$. Its covolume is multiplied by that index. The shortest-vector inequalities below and the squared I6 guard give a nonzero vector of norm at most $B_E$. Its residue is nonzero since $2B_E<q$. Appending the zero homogeneous coordinate preserves norm. This proves a short multiple for every kernel vector of every heavy stack. Recovery selects a kernel vector by the form equations on the recovered basis, without constructing the normal lattice.
+
+For the Euclidean lift we use a sharper length bound at rank two. If $L$ has rank two, take a shortest nonzero $u$ of length $λ_1(L)$. It is primitive, so integer coordinate operations extend it to a basis $u,v$. Subtract a nearest integral multiple of $u$ from $v$. Then $|u^\top v|\le\|u\|^2/2$ and $\|v\|\ge\|u\|$, so $c(L)\ge(\sqrt3/2)λ_1(L)^2$.
+
+The rational overestimate $2/\sqrt3<231/200$ follows by squaring. This is an existence bound; the short-span algorithm below supplies a polynomial-time lift without needing the basis used in the existence proof.
+
+### Polynomial-time Euclidean lifting
+
+Discard the zero homogeneous coordinate of $v\ne0$ and order the rest with $v_1\ne0$. Let $L_i=\{x\in\mathbb Z^i:\bar x\in\mathbb F_q v_{[i]}\}$ and let $S_i$ span its vectors of length at most $B_E$. Four independent short vectors would give a nonzero four-row minor divisible by $q^3$: the residues lie on a line, so three rows can be made divisible by $q$ by subtracting multiples of a row with nonzero residue, or all four already are. Its absolute value is at most $B_E^4<q^3$ by Hadamard. Hence $\dim S_i\le3$.
+
+Store a basis of actual short vectors, starting with $1\in L_1$. Every short next-prefix vector projects into $S_i$. Form $U$ from the stored vectors extended by zero and the final unit vector. Choose invertible rows $J$ and write $UU_J^{-1}=A/c$ with integer $A$, $c=|\det U_J|$. These have $O(\log q)$ bits by fixed-size minors. The integer $J$-coordinates $y$ give exactly the allowed vectors $Ay/c$ through the congruences
+\[
+ A_jy=0\pmod c,\quad (v_1A_j-v_jA_1)y=0\pmod{cq}
+\]
+for each row $j$, using integer representatives. The first ensures integrality and allows division by $c$ in the second even if $q\mid c$.
+
+Starting from the identity basis for $y$, impose each congruence of modulus $b$ by column gcd operations reducing its row in the current basis to $(h,0,\ldots,0)$, then scale the first column by $b/\gcd(b,h)$ (skip zero rows). Normalize after each update by column gcd operations row by row on columns without pivots, then subtract multiples of pivot columns in row order to put entries left of each pivot in $[0,\text{pivot})$. Already reduced earlier rows are preserved by later columns. Pivot product equals index, at most the product of the processed moduli, so all normalized entries have $O(i\log q)$ bits. At most four gcd reductions and sixteen residue updates per normalization give polynomial bit time, including intermediate entries. Applying $A/c$ gives a basis of $L_{i+1}\cap(S_i\times\mathbb R)$ of rank at most four.
+
+Use the following basis reduction for rational lattices in rank $r\le4$, clearing denominators before reduction and restoring scale afterwards. With Gram–Schmidt vectors $b_i^*$ and coefficients $η_{ij}$, round off $η_{ij}$ by subtracting integer multiples of $b_j$ in descending $j<i$, leaving larger-index coefficients fixed. Swap neighboring columns if
+\[
+ \|b_{i+1}^*\|^2+η_{i+1,i}^2\|b_i^*\|^2<(3/4)\|b_i^*\|^2,
+\]
+then fully size reduce again. For the integer basis, the squared prefix volumes $H_j=\det(B_{[j]}^\top B_{[j]})$ are positive integers, with $H_0=1$. Size reduction preserves them, while a swap changes just $H_i$, by the ratio of the new to old squared length after projection off the first $i-1$ columns. The product decreases by a factor below $3/4$ on each swap, so Hadamard gives polynomially many swaps. At size-reduced stages, $\|b_i^*\|^2=H_i/H_{i-1}\le\prod_j H_j$ and $\|b_i\|^2\le r\prod_j H_j$. A swap preserves column norms and the ensuing at most six rational rounding updates therefore have polynomial-size intermediate data. The output satisfies $|η_{ij}|\le1/2$ and $\|b_{i+1}^*\|^2\ge\|b_i^*\|^2/2$. Recover original coordinates by exact rational solves.
+
+For exact closest vector, project the target into the span. Nearest-plane rounding descends from $r$ to $1$, subtracting the nearest multiple in the current Gram–Schmidt coordinate and preserving all later ones. Its distance bound is $\sqrt{\sum_i\|b_i^*\|^2}/2\le\sqrt{2^r-1}\|b_r^*\|/2<2\|b_r^*\|$. A closest vector has last coefficient within two of the target's last normalized coordinate. Try those at most five integers, subtract the candidate multiple of $b_r$, and solve in the reduced prefix after projection. Add the squared orthogonal residual to each squared distance and minimize. The depth is at most four, with exact rational comparisons and rank-zero output zero.
+
+In the prefix lattice $L$ find a new short vector outside the span $W$ of the already stored short vectors. In basis coordinates express $W$ as a kernel of at most four integer rows by clearing denominators. Apply successive column gcd operations to each row restricted to the current kernel columns, retaining the first transformed column as complement whenever the row is nonzero. The remaining columns are its exact integral kernel, and the whole basis stays unimodular. This gives $L\cap W$ and complementary columns, whose projections off $W$ form a rational lattice basis. If its rank is zero, report no new vector. Otherwise reduce the projected basis. If its first vector has length at most $B_E/2$, lift it via the complementary columns and round its $W$ part by nearest plane in the stored short basis. The latter has at most three Gram–Schmidt lengths at most $B_E$, so the resulting squared length is at most $3B_E^2/4+B_E^2/4$.
+
+Otherwise every projected Gram–Schmidt length is greater than $2^{-(r+1)/2}B_E$. Enumerate nonzero projected vectors of length at most $B_E$ by descending coordinates: for fixed later coordinates each new coordinate lies within six of its rational center by this length bound. For each exact norm-qualified projection, lift it and solve closest vector in $L\cap W$ to the negative of its $W$ component. Orthogonality makes the adjusted lift shortest for that projection. Return any within $B_E$, or certify none exists outside $W$. Branching and dimension are bounded, and all projection, basis and distance calculations use polynomial-bit rational arithmetic.
+
+At each prefix start $W=0$ and add each returned vector. With dimension at most three, at most four searches yield a spanning short list. The congruence updates and searches over all prefixes cost polynomial bit time $T_{\rm LIFT}$ in $N_*,\log q$. At the last prefix return a stored vector with coordinate order and the homogeneous zero restored, or $\bot$ for an empty list. The returned nonzero vector has nonzero residue because $B_E<q$, and the congruences put it on the prescribed line.
+
+## Amendment msis_norm
+
+Set ${\rm msis\_norm}=2$ in the concatenated integer coefficient basis of C5. For any kernel vector $v$ and any Euclidean-short multiple $x\equiv a v\bmod q$, $a\ne0$, the bound $2B_E<q$ forces $x_0=0$. Packing copies all other coordinates once, inserts zeros and commutes with reduction. Thus $A\hat x=aA\hat v=0\bmod q$ and $0<\|\hat x\|_2=\|x\|_2\le B_E$, which proves the universal Euclidean packing clause. The original infinity clause remains true at its own norm and radius, as shown in msis_bound. There the heavy-stack selection and lifting prove existence and recovery for the amended reduction. Neither the public seed law, ring matrix, ciphertext nor decryption operation counts use the solution norm. Targets proves extraction and the reduction cost.
+
+## Targets
+
+Fix any admitted parameters, system and evaluation points. Use C6–C7 for the fields and masks, n and n1 for the form and QAP arrays, and I2–I6 with mu_tr for admissibility and inversion. Ncmp proves the charged-mark bound. The statements below use the prescribed oracle budgets and recover only the external witness coordinates.
+
+### Correctness with error $2/q$
+
+For a fixed external witness, every tag extension satisfies the internal tests. Its key weight is $v_0=1$ by the linear product basis. The identity of n1 gives $\Lambda_v=[d_v\kappa+r(v)\psi_v]_T$. A zero target base therefore gives the key directly. Otherwise the verified ordinary logs and $a_t+b_t-c_t=v^{(t)}$ give the target's integer dot product, which isolates the key. If neither triple is available, the sparse fallback returns the key by exact division at the recovered evaluation point. Thus the failure event is empty and coincides with the event of zero key weight. In particular correctness error is at most $2/q$.
+
+Condition on all encryption scalar coins except $y$ and the seed matrix. For a fixed variant the scalar scale sum $S(z)=\sum_c\gamma_c\xi_c(z)$ is linear, and $S(1)=\gamma_{00}\ne0$. The uniform affine form domain contains one, so this linear function has zero probability at most $1/q$ on that domain (if its linear part is zero the event is empty). Independently $y(v)$ is uniform. Thus a specified base vanishes with probability at most $2/q$. For two distinct variants, a differing tag and the homogeneous column give a two-by-two evaluation matrix of determinant $1$ or $-1$ in each uniform form coefficient position. Their form values are therefore independent uniform on the affine domain. The corresponding $y$ values are independent by the same argument and independent of the forms. Two specified base zeros then have probability at most $4/q^2$. Fallback needs one zero ordinary base in each triple, so its probability is at most $36/q^2$. Secondary ordinary search needs a primary zero and has probability at most $6/q$. These are below the limits used by search_spread. The selector uses only these form and scalar coins, independently of the sampler. The private trace projections affect timing only, since every candidate answer is tested exactly.
+
+### Extraction and the reduction
+
+Let $\mathcal A$ have the budget $Q<2^λ$ of generic group calls and at most $2^λ$ queries to each oracle. Fix one bit $b$ and messages $m_0,m_1$, and run the extraction experiment with $m_b$. The extractor reads the answered generic transcript without any oracle calls. It uses the protected extractor sketches for the plain sector. The empty alpha sector can be represented by zero records. It samples three independent probe vectors for each cell, uses the linear combinations of source-group records and pairings to form sketches, tests the sketches of the result and the difference when there is an old record, checks Booleanity of the ordinary coordinates and tags, tests $S$ on coordinates $1,\ldots,N$, and returns those $N$ external witness bits. In rank at most three, there are at most four assignments with first coordinate 1 to test: row echelon pivot coordinates determine the vector, pivot 0 must be present, and at most two remaining pivot choices are bits. Output is therefore always $\bot$ or a witness. A record creation, result, or difference touches $O(K_1N_*+n)$ field elements, since a source-group record uses at most $K_1$ length-$(N_*+1)$ vectors or $6A_c$ values, and the pairings compute six such combined sketch vectors. For a pairing, forming the inner products in the G2 record or summing per left leg and combining the G1 vectors uses $O(K_1N_*+n)$ operations. A test uses $O(N_*)$ for elimination with at most three rows and $O(N_*+|S|)$ to generate and check the constant number of candidates. Initialization samples $6A_c(N_*+1)$ field values, enters the $L$ labels as records whose vectors are materialized on first use, and uses $O(nN+L)$ time. There are at most four tests per result. Thus the extractor uses $O((Q+1)(nN+|S|)+L)$ time because $K_1\le n$ and $N_*\ge1$.
+
+The reduction on input a uniform $A\in R_q^{k\timesℓ}$ samples the seed and programs the raw seed-oracle answers on columns $1,\ldots,ℓ$ as $E(A_{ij})$. It samples every other answer lazily as an independent uniform tuple, including column zero, and returns the same tuple on repeated queries. Thus each programmed conceptual coefficient entry is exactly $A_{ij}$, and the raw tuple law is the same as in encryption by invertibility of $E$. If the challenge is supplied in the coefficient representation, the reduction performs these forward transforms once during its initialization. This costs $O(k(ℓ+1)d_R^2)$ field operations, within $O(nD)$ for the fixed-degree scored branch because $kd_R\le n$, $ℓ+1\le N+4\le D$, and $d_R$ is guarded by C5. This term belongs to $C_R$. It samples encryption coins as specified, produces the ciphertext for $m_b$, and simulates all generic labels and names and random oracles by the protected lazy tables. It runs $\mathcal A$ once. The extraction steps use the answered generic transcript without its output or the random-oracle query transcript, while the lazy tables implement exactly the direct oracle law. Because the programmed entries are jointly independent uniform ring elements for uniform $A$, all oracle answers including entries at the selected seed have exactly the joint law of the experiment. Private evaluation points are sampled independently of the run.
+
+The reduction attempts recovery for the first target result with private value differing from its reused record, using their difference, and for the target-label record if present. For each attempt compute three gradients at independent recovery points, test their span for a kernel vector, and run the selection and LIFT of msis_bound. By n, a kernel vector has $v_0=0$ and $A\hat v=0$. The lift and norm-preserving packing of ell return a nonzero solution with $\|\hat x\|_2\le B_E$, for the precise uniform instance costed by M1. Otherwise return $\bot$. Let $s_b$ be this reduction's success probability. The proved C7 implementation costs $t+148Q+(d_R+5)Q_H+C_R+2T_{\rm LIFT}$ for the maximal per-oracle query count $Q_H$, with $C_R=O((N_*+n)D+μ)$. I6 gives the premises $2B_E<q$ and $B_E^4<q^3$ of the polynomial-time lift. Thus the cost is $t+O(Q+d_RQ_H+μ)+{\rm poly}(D,\log q)$.
+
+Here is how the first-mark bounds apply to these algorithms. The degree and view for the new field encoding and the needed gradient formula are derived above. The record invariant uses no inverse premise: setting all guesses to zero commutes with additions and pairings, and before the first mark every reused label comes from formally equal expressions. Formally equal target expressions have identical stacks by the fiber equations applied to their difference for every field search vector. Thus their records also have equal sketches. A good mark's stack is usable with the single Frobenius tie of Amendment C7 by the revised view. Its rank is at most three by the centered-sampler pivot bound in I5 and the strict density guard in I2. The full classification applies to every actual tied stack of dimension at most three, including zero-corner marks, because the three ties just derived are the original field identities. A kernel vector in its row space has coordinate 0 equal to zero, and its one-dimensional guessing probability is at least the stack's, by the replacement rank lemma in search_spread. The selection in Amendment msis_bound gives a short multiple at Euclidean radius $B_E$. The amended LIFT therefore succeeds on that selected kernel vector.
+
+At a first good difference mark its difference is formally nonzero, so the cleared polynomial is nonzero in the coins at some fixed search vector. This makes it a nonzero joint polynomial in coins and search coordinates. The private test uses independent uniform search coordinates and valid coins; the product-set bound gives failure probability at most $d_f/(q-D)$. Earlier formal equalities are equalities at every private point by the record invariant, so outside this failure the reduction picks exactly this difference. The degree bound and the uniform valid coin ranges give probability at most $ε_f$ for this failure. For a first good key mark the target record already has its expression by the record invariant and persists. Name negatives are target-group results and receive the same private and sketch tests. For a recognized good mark, the coefficient-vanishing and derivative calculation of the algebraic view subsection place each sector gradient in that sector row space. There is no nonzero alpha stack. For any proper subspace of the mark row space choose a linear form zero on the subspace and nonzero on the row space. Its value on one gradient, divided by $π$, is a polynomial of degree at most $n+2+R_{\rm leg}$, using the seed-mode bound in the C7 degree ledger. This polynomial is nonzero by isolating the constant term in $ε$ and the independent products $s_X L_a(υ)R_j(υ)y_i$. The valid values for the independent coin coordinates have sizes at least $q-D$, by the independent coin support argument. The polynomial root bound, with $q-D$ in place of $q$ in its proof, bounds the chance of failing to increase the span while it is proper. Three independent points and rank at most three give failure at most $3(n+2+R_{\rm leg})/(q-D)\leε_f$, by $2n\le D$ and $R_{\rm leg}<n$ and the formula for $ε_f$. Thus on a good first mark with a kernel vector, except for the two exceptional events just bounded, the reduction finds a kernel vector in the appropriate span, and produces the MSIS output. The unconditional probability of such a mark is at most $s_b+2ε_f$.
+
+For a good first mark with no kernel vector, the classification proved in Amendment C7 gives an extended witness in its row space. Its ordinary projection satisfies the external system. In that sector the linear map from a tuple of probes to $\sum_c W_cv_c$ has image the row space, as each matrix is symmetric and the sum of its images is the row space of the stack. Uniform independent probe tuples give three independent uniform vectors in this space, even conditional on the run. In dimension $a\le3$, the chance of failing to span is bounded by $\sum_{j=0}^{a-1}q^{j-3}<2/q$: equivalently the $a$ rows of the random $a$-by-3 coordinate matrix are independent uniform three-dimensional vectors and the next row falls in the span of $j$ independent previous rows with probability $q^{j-3}$. At a difference mark the extractor tests the record difference. If the old entry is a pure guess, a guess-free difference requires the result to contain that same guessed variable with coefficient one. The label has therefore been used in an answered call, possibly the current call, and has a zero record by the test. At a key mark it tests the record of the result that obtained the target label. An initially received record has zero stack and thus is no good mark. These facts from the record invariant show that if the sampled vectors span, the witness is among the assignments tested. So the probability of a good first mark with no kernel vector and with extractor failure is at most $2/q$.
+
+Let $u=2Q+2$. Every target query run has a first mark. The protected initial and guessed-mark estimates and the charged-mark estimate of Amendment Ncmp bound their three probabilities by
+\[
+(\binom{L_1}{2}+\binom{L_2}{2}+\binom{L_T}{2})ε_f,\quad
+N_{\rm cmp}(u)(θ+ε_f)
++(\binom{L+3u}{2}+L+3u)ε_f,\quad
+2^λ/N_{\rm free},
+\]
+respectively. These estimates concern the same sampler, oracle and record laws and use only the already checked view and degree properties, budget, and label counts. Together with the two good-mark cases they cover the event of a target key query and no witness. Their sum is at most $s_b+E(u)$: the good-mark excess is $2ε_f+2/q\le (8u+8)ε_f$, using $ε_f\ge1/q$; the remaining terms of $E$ are nonnegative and its guess term contains $2^λ/N_{\rm free}$. By (P5) and the generic-ledger implication of Amendment Ncmp $E(2Q+2)\le(Q+1)/2^λ$. Hence for each $b$ the target-query and no-witness probability is at most $(Q+1)/2^λ+s_b$, with exactly the stated oracle budgets and one MSIS instance. This proves Theorem 5.9 with its extraction time and soundness as above.
