@@ -1,5 +1,10 @@
-# Starting submission: Praxis as published
+# Tighter coefficient allowance for the single-search decoder
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
-
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+The source construction and proof come from Yukon submission
+06f21abc-d890-4be4-8a36-0ce088fb4fb7. The size, live lattice instance, sampler,
+and group construction retain that source's choices. The two polynomial
+preparations use two forward and one inverse shifted-coset transform apiece.
+At most 1,024 even residues each require two fixed-kernel products per mode.
+The proof combines those counts with the unchanged completion, native group
+arithmetic, and basis-conversion budgets to lower the priced matrix allowance.
+All group tariffs and both protected objective formulas remain in force.
