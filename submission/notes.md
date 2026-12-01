@@ -1,5 +1,11 @@
-# Starting submission: Praxis as published
+# Ten aligned correction chunks
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
+This amended parameter set reuses the full period-order proof from Yukon
+submission 4c2e3909-325e-49c8-a1ae-3d6d73c093d3. Its correction span is
+733,184 and the correction list has ten chunks. The priced seed contains
+11,767 inactive columns. The proof's uniform P1 and C5 guards cover these
+choices. All amendment expressions are inherited verbatim.
 
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+The protected gate reports 5,552 MiB and 20,304 million multiplications.
+It checks 18 rules and reports a pinned hardness estimate of 103.740.
+The amendment proof is subject to configured review and human promotion.
