@@ -1,0 +1,1135 @@
+# Praxis with consecutive completion and midpoint signed search
+
+Fix the protected field, the protected Boolean quadratic system \(S\), and the admissible parameters checked by the arithmetic model. Set \(N'=N+31776\) and \(L_0'=N'+1=N+31777\). The internal variables are the exterior variables, 31772 completion bits, and four Boolean tags. Index zero is the homogeneous unit. All proofs below use the protected generic bilinear group and random-oracle experiments. Brackets indicate group elements by exponent in a fixed generator.
+
+## Amendment D
+
+Put \(m_1=2^{19},\ m_2=2^{18},\ m_3=2^{15},\ m_4=2^{15}\) and \(M_s=m_1+m_2+m_3+m_4=851968\). Set
+\[
+ D=N+31778+\nu n_{\mathsf c}+2M_s
+   =N+31778+\nu n_{\mathsf c}+1703936=5592623 .
+\]
+Choose the \(N'+1\) distinct Booleanity points \(d_0,\ldots,d_{N'}\), a distinct key point \(\rho\), the \(n_{\mathsf c}\) exterior cosets of order \(\nu\), and four additional disjoint cosets \(\mathcal K_{s,i}\) of orders \(2m_i\). All locations are mutually disjoint. For the scored placement use the order-\(2^{23}\) subgroup, which exists since \(2^{28}\mid q-1\). Reserve the symmetry cosets by descending size. After reserving any larger coset, it is a disjoint union of cosets of the next size because all these orders divide one another. This permits choosing the next coset in the unused part since the full reserved size is less than \(2^{23}\). All four are unions of order-\(\nu\) cosets. Choose the small exterior cosets in the remaining part. Since total \(D<2^{23}\), enough distinct singleton points remain. The identities below hold for every placement with the stated disjointness conditions, including opposite selection-tag singleton points.
+
+Let \(Z_0,Z_e,Z_s\) be the monic vanishing polynomials of the singletons, exterior cosets, and the union \(\mathcal K_s=\bigcup_i\mathcal K_{s,i}\), respectively. Write \(Z_*=Z_0Z_eZ_s\). Both \(Z_e\) and \(Z_s\) lie in \(\mathbb F_q[X^\nu]\), since each symmetry factor has form \(X^{2m_i}-c_i\) and \(\nu\mid2m_i\). In particular \(Z_s\) is even. Let \(L_\rho\) be the Lagrange polynomial at the key point for the full domain. It is nonzero off the domain because all its numerator roots are the distinct domain points other than \(\rho\).
+
+At \(d_0\) put \(A=0,B=e_0\), and at \(d_i\) for \(i>0\) put \(A=c_i(e_i-e_0),B=e_i\). For the selection tags use \(c_{b_j}=G_{\mathrm{out}}'(d_{b_j})\), \(j=3,4\), where \(G_{\mathrm{out}}=Z_0Z_e\). These derivatives are nonzero because the roots of \(G_{\mathrm{out}}\) are distinct. Use \(c_i=1\) for every other coordinate. At \(\rho\) use \(A=e_{b_1},B=e_{b_2}\). The left vectors at \(d_i,i>0\), span the coordinate-sum-zero hyperplane, and the left key vector has sum one. The right Booleanity vectors span the whole space. Hence the polynomial coordinate lists \(A_i\) and \(B_i\) are separately linearly independent.
+
+An exterior constraint has \(F_t\) products \(a_{t,f}(v)b_{t,f}(v)\) and right-hand side \(v_0c_t(v)\), with the arbitrary linear coefficient vectors of the protected system, extended by zero on every completion bit and tag. Place one product at each of \(F_t\) distinct points \(p\) of its small coset by assigning \(A(p)=\nu Z_0(p)Z_s(p)a_{t,f}\), \(B(p)=b_{t,f}\). At one more point assign \(A(p)=-\nu Z_0(p)Z_s(p)e_0,B(p)=c_t\). This fits because \(F_t+1\le\nu\). At unused points set both vectors zero. The average of \(P_W/(Z_0 Z_s)\) on this coset, for \(P_W=A^\top W B\), is exactly the exterior constraint test on the ordered matrix \(W\).
+
+Partition the extra cosets into pairs \(p,-p\), using one fixed representative per pair. The squares in each coset have order \(m_i\) as a coset. Squares from distinct cosets cannot coincide, since any two square roots differ only by sign and all cosets are closed under negation. Thus there are \(M_s\) distinct squares. Give indices \(i=0,\ldots,N'\) to the coordinates. Put \(d_j=d_{b_j}\), \(j=3,4\), within this paragraph and the tag selection construction. At every nonselection index put \(f_i(x)=x^i\). For the two selection indices set
+\[
+ f_{b_3}(x)=\frac1{x-d_3^2},\qquad
+ f_{b_4}(x)=
+ \begin{cases}
+  1/(x-d_4^2),& d_3^2\ne d_4^2,\\
+  1/(x-d_3^2)^2,& d_3^2=d_4^2.
+ \end{cases}
+\]
+The definition depends only on the public placement. In the second case the distinct singletons are opposite, which is an allowed placement. Set \(U(x)_i=f_i(x)\) and \(V(x)_i=f_i'(x)\). None of the selected squares is a pole, because both of its square roots lie in the symmetry domain disjoint from the singleton points. For a pair \(p,-p\) with square \(x\), let \(R\) have rows \(U(x)^\top,V(x)^\top\), using rows to store the corresponding coefficient vectors. Its two selection-tag columns form a two-by-two matrix \(S\). The two rows on these columns are the pair of rational functions and their derivatives. For distinct squares, their determinant is \((d_3^2-d_4^2)/[(x-d_3^2)^2(x-d_4^2)^2]\), so it is nonzero. For coincident squares, put \(z=x-d_3^2\). The determinant is \(z^{-1}(-2z^{-3})-z^{-2}(-z^{-2})=-z^{-4}\ne0\). The denominators are nonzero at every symmetry square. Define
+\[
+ H_p=\begin{pmatrix}1/(p-d_3)&1/(p-d_4)\\
+                     1/(-p-d_3)&1/(-p-d_4)\end{pmatrix},
+ \quad M_p=H_p S^{-1},
+ \quad J_{\mathrm{skew}}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The determinant of \(H_p\) has nonzero numerator \(2p(d_4-d_3)\) over the product of its four indicated denominators. Hence \(M_p\) is invertible. Take the two left point rows before their point scale from \(M_pR\), and the two right point rows from \(M_p^{-\top}J_{\mathrm{skew}}R\). At \(p\) and \(-p\) multiply the corresponding left row by \(G_{\mathrm{out}}(p)\) or \(G_{\mathrm{out}}(-p)\), respectively. In the symmetry average these factors cancel. The sum of the two test values is the same as before this change of pair basis, since
+\[
+ (M_pR)^\top(M_p^{-\top}J_{\mathrm{skew}}R)=R^\top J_{\mathrm{skew}}R .
+\]
+In particular, the ordered test on \(W\) is \(U(x)^\top W V(x)-V(x)^\top W U(x)=0\). These assignments use every internal coordinate in the structured test. The moment-shift completion in Bsearch is used to compute an honest witness's canceled search masks. The Booleanity and exterior tests do not require that particular completion, so every passing Boolean input still projects to a witness of the exterior system.
+
+Interpolate the lists \(A_i,B_i\) to degree below \(D\). For any ordered matrix \(W\) put \(P_W=A^\top WB\). Its value at \(d_0\) is zero, the other Booleanity values are \(c_i(W_{ii}-W_{0i})\), and its key-point value is \(W_{b_1,b_2}\). For any stipulated key coefficient \(\chi\), passing at the singleton points with that key coefficient is equivalent to divisibility of \(P_W-\chi L_\rho\) by \(Z_0\). Let
+\[
+ G=(P_W-\chi L_\rho)/Z_0,\quad
+ U=D+\nu n_{\mathsf c}+2M_s-1,\quad U_e=U-2M_s.
+\]
+Then \(\deg G<U\), as \(\deg P_W\le2D-2\) and \(\deg Z_0=D-\nu n_{\mathsf c}-2M_s\). Decompose \(G=\sum_{r=0}^{\nu-1}G^{[r]}\), with \(G^{[r]}\) consisting of the monomials whose exponent is \(r\bmod\nu\). Denote the sum of its even residues by \(G^{\mathrm{ev}}\). The exterior constraints say \(Z_e\mid G^{[0]}\). To see this, on an exterior coset the average of \(P_W/(Z_0 Z_s)\) is the average of \(G/Z_s\) plus the average of \(\chi L_\rho/(Z_0 Z_s)\). The second term is zero: \(L_\rho\) vanishes on the coset. Since \(Z_s\) is a polynomial in \(X^\nu\) and is nonzero there, the first average is \(G^{[0]}(p)/Z_s(p)\) by the geometric sum over the roots of unity. Vanishing at each coset is equivalent to divisibility by \(Z_e\), which has exactly the exterior coset points as simple roots.
+
+The symmetry constraints say \(Z_s\mid G^{\mathrm{ev}}\). On each pair \(p,-p\) in the symmetry domain, the sum of \(P_W/(Z_0Z_e)\) is \(2 G^{\mathrm{ev}}(p)/Z_e(p)\), since \(L_\rho\) vanishes there and \(Z_e\) is even and nonzero. Vanishing over all pairs is equivalent to divisibility by \(Z_s\), since the even part vanishes at both signs. Each symmetry coset has order divisible by \(\nu\), so \(Z_s\) belongs to \(\mathbb F_q[X^\nu]\). Division by it preserves every residue class and in particular each even residue must separately be divisible by \(Z_s\): write the Euclidean division for each residue in \(X^\nu\), and use uniqueness of the resulting remainders in the disjoint residues. Hence passing all tests is equivalent to the decomposition
+\[
+ G=Z_eZ_s Q_0+Z_s T_e+T_o ,
+ \tag{1}
+\]
+where \(Q_0\) has exponents multiples of \(\nu\) and degree less than \(D\), \(T_e\) has only even, nonmultiple exponents and degree less than \(U_e\), and \(T_o\) has only odd exponents and degree less than \(U\). The residue-zero division uses coprimality of \(Z_e,Z_s\). The bounds follow by subtracting their respective monic degrees. Conversely each term in (1) satisfies the stated divisibility condition in its own residues, giving the two families of tests. Every operator in (1) is an ordinary polynomial operation independent of the evaluation scalar.
+
+The extra test at a square \(x\) is \(U(x)^\top W V(x)-V(x)^\top W U(x)=0\). It automatically holds for every symmetric matrix and in particular for every honest moment \(vv^\top\). For a nonzero rank-one passing matrix \(W=uv^\top\), the tested function is the rational Wronskian \(f_u f_v'-f_u'f_v\) with \(f_w(X)=\sum_i w_i f_i(X)\). The rational functions \(f_i\) are linearly independent. With distinct squares, multiply a relation by the corresponding linear factor and evaluate at each pole to force its coefficient to vanish. With equal squares, first multiply by the squared linear factor and evaluate at that pole, forcing the coefficient of the second-order pole to vanish. The first-order coefficient then vanishes by the linear-factor argument. The remaining independent monomials have zero coefficients. In both cases \(P(X)=(X-d_3^2)(X-d_4^2)\) clears every denominator, so the same degree bound below applies. Write \(P(X)=(X-d_3^2)(X-d_4^2)\), \(F_u=P f_u\), and \(F_v=P f_v\). The functions are nonzero because \(u,v\ne0\), and \(F_u,F_v\) are polynomials of degree at most \(N'+2\). The Wronskian is \((F_u F_v'-F_u'F_v)/P^2\). The numerator has degree at most \(2N'+3<M_s\). Its values vanish at \(M_s\) distinct squares whose denominators are nonzero. Thus the numerator is zero. Divide \(F_u,F_v\) by their greatest common divisor to obtain coprime nonzero \(a,b\). Their equation is \(ab'-a'b=0\). Coprimality gives \(a\mid a'\) and \(b\mid b'\), hence both derivatives vanish. Their degrees are below the prime characteristic, so both are constants. Thus \(u\) is a nonzero scalar multiple of \(v\), and \(W\) is symmetric. Its Booleanity equations then force \(v_0\ne0\): otherwise a nonzero scalar multiple of \(v_i^2\) would vanish for every coordinate, a contradiction. After normalizing \(w=v/v_0\), every coordinate is Boolean and all exterior tests say it is a witness. This proves the needed rank-one classification for the whole ordered test, with no restriction on the seed form.
+
+These tests do not add an exterior condition. The first group of singleton equations and the small-coset equations for honest moments are the ordinary witness tests and the key-tag product. The extra equations hold on all honest moments, so every exterior witness has all sixteen tag choices with the prescribed binary completion, and every passing Boolean completion projects to such a witness.
+
+### Admissible private evaluation points
+
+For each selection-tag index \(b_j\), the interpolation polynomial in the left list is exactly
+\[
+ A_{b_j}(X)=\frac{G_{\mathrm{out}}(X)}{X-d_j},\qquad j=3,4.
+\]
+Indeed at every singleton and exterior point the right side vanishes except at \(d_j\), where it equals the specified derivative. At the two symmetry points the tag columns in \(M_p R\) are those of \(H_p\). This gives the same two point values after multiplication by \(G_{\mathrm{out}}\). The right side has degree below \(D\), so interpolation proves the identity.
+
+Let \(\mathcal D\) be the full QAP domain. Sample \(\tau\) uniformly from \(\Omega=\mathbb F_q\setminus(\mathcal D\cup\{(d_3+d_4)/2\})\). The midpoint is public and need only be inserted into the list of forbidden residues if it is absent. An exact sampler draws a uniform allowed rank and skips the forbidden values in order, or uses cumulative interval lengths in a sorted table. This uses only integer comparisons and additions after preparation. Use the same law for each private evaluation by the reduction. Off the domain \(G_{\mathrm{out}}\), \(X-d_3\) and \(X-d_4\) are nonzero. The difference of the two rational tag values has nonzero numerator \(d_3-d_4\) after the common factor and denominators are removed. The sum has numerator \(2X-d_3-d_4\), which is nonzero at every point of \(\Omega\). Thus \(0,A_{b_3}(\tau),A_{b_4}(\tau),A_{b_3}(\tau)+A_{b_4}(\tau)\) are distinct for every allowed draw.
+
+The additional public preparation forms a constant number of fixed factors and entries per symmetry pair. Every denominator used in \(S^{-1}\), \(M_p^{-\top}\), the reciprocal basis and the row weights is nonzero as just proved. For a list of \(m\) nonzero field elements, store their prefixes, invert the last product, and walk the prefixes backwards to obtain all inverses using at most \(3m\) products plus one inversion. Thus all these small matrices, row weights and reciprocal evaluations use \(O(D+\log q)\) field operations in addition to the existing tables. The two singleton derivatives can be computed by multiplying all other point differences in \(G_{\mathrm{out}}\), in \(O(D)\) products. The midpoint adds one fixed field scaling. Public sorting of residue indices uses \(O(D\log D)\) comparisons of field representatives and does not involve an extra field inversion per point. The preprocessing therefore preserves the setup bound \(O(|S|+D\log D+\log q)\).
+
+For completeness, the public polynomial tables in this mode also fit this setup bound. Let \(M=2^{23}\), \(L=2M\), and place the domain as specified in the subgroup \(\mathcal H_M\). Here \(M<2D\). A generator of the needed power-of-two subgroups is obtained from the fixed nonsquare five by raising it to the odd part of \(q-1\), followed by squaring to the desired order. This takes \(O(\log q)\) products. For a subset \(S_0\) of the domain, a length-\(M\) Fourier transform of its indicator gives the power sums \(p_j=\sum_{s\in S_0}s^j\). Let \(B(Y)=\prod_{s\in S_0}(1-sY)\). The formal derivative rule gives
+\[
+ \log B(Y)=-\sum_{j=1}^{|S_0|} p_jY^j/j\pmod{Y^{|S_0|+1}} .
+\]
+All the denominators are nonzero and can be batch inverted. For clarity, from the known logarithm \(A\) and \(B_0=\exp(A)\) correct modulo \(Y^k\), update \(B_0\) to \(B_0(1+A-\log B_0)\) modulo \(Y^{2k}\). The error \(A-\log B_0\) has order at least \(k\), so all higher terms of its exponential vanish modulo \(Y^{2k}\). Compute the logarithm by integrating \(B_0'/B_0\) with constant zero. A series inverse doubles precision by \(C\mapsto C(2-B_0C)\), since the error is squared. In each routine the product cost at precision \(k\) is \(O(k\log(2k))\) by radix-two convolution. Summing the costs over doublings is \(O(D\log D)\) for each full series operation, including the inverse subroutines, since each inverse is bounded by its last precision times its logarithm. Reversing the resulting coefficients gives the monic vanishing polynomial. Using this for the constant number of root subsets produces \(Z_0,Z_e,Z_s,Z_*\). The same bounds apply to obtaining the needed reciprocal truncations. Evaluating these polynomials, their derivatives, and the fixed shifts of n1 uses a constant number of subgroup or shifted-subgroup transforms. Batch inversion produces the fixed reciprocal point values.
+
+For the two inverses of one remainder divisor modulo the other, write each in \(Y=X^\nu\). The roots of each reduced divisor are a subset of the subgroup of size \(M/\nu\), with no repeated roots. Evaluate the other divisor on those roots by a transform and batch invert. Interpolate the inverse values by the partial-fraction formula of n1 in \(Y\), using a transform of length \(M/\nu\), the corresponding root polynomial, and monic division with its reversed reciprocal. The result is the unique residue of degree below the divisor that has those inverse values. This supplies the fixed remainder kernels in \(O(D\log D)\) total preparation. The constant number of fixed tables and transforms uses \(O(D)\) field elements. Preparing the normalized first- and second-source exterior coefficient lists takes one fixed scaling per stored entry. Thus all of this work, together with the pair changes and the four tag scales, obeys the stated public setup complexity.
+
+## Amendment P1
+
+Require \(\Delta\le D\), \(\nu\mid\Delta\), \(J'=1\), \(n\le D\), and \(\mathrm{sparse\_span}=130\). Put \(L_s=\mathrm{sparse\_span}\) and use \(U,U_e\) from D. Define the regular counts and the required \(J\) by
+\[
+ J_o=\left\lceil\frac{U-1}{\Delta}\right\rceil,\qquad
+ J_e=\left\lceil\frac{U_e-2}{\Delta}\right\rceil,\qquad
+ J=J_o+J_e.
+\]
+Define
+\[
+ J_0=\left\lceil\frac{D}{\nu L_s}\right\rceil=22,\qquad
+ J_1=\left\lceil\frac{\lfloor U/\nu\rfloor}{L_s}\right\rceil=41 .
+\]
+Here \(D=5592623,\ U=10761774,\ U_e=9057838\), so these two sparse counts hold for every allowed span. The regular quotient for the even nonzero residues begins at offset 2 within each chunk, and the regular odd component begins at offset 1 within each chunk. They require exactly the indicated interval covers, and can omit every coefficient outside those degree caps. The sparse multiple-zero list covers \(\lceil D/\nu\rceil\) entries including zero, and the sparse list for residue \(\nu-1\) covers exactly \(\lfloor U/\nu\rfloor\) such entries. All chunk shifts used by the four scaling families are below their own polynomial length cap. The cases and operations in C7 and n1 prove how this produces the complete correcting polynomial and preserves the ordered view.
+
+
+## Amendment C5
+
+Require \(d_R=k=1\), the fixed \(N,\nu,n_{\mathsf c}\) of the parameter file, integral \(0\le{\rm unused\_cols}\le35000000000\), and \(m={\rm matrix\_coeffs}\ge6600000000\). The coefficient ring is \(\mathbb Z[Y]/(Y+1)=\mathbb Z\) in its unit basis, with scalar reduction. The live packing and exact uniform seed programming are in ell and msis_cols. The zero coordinates are included in the protected scalar allowance. Unused seed positions contribute no form coefficients. All seed responses are independent uniform scalars at new indices.
+
+For encryption at \(\tau\) form all \(D\) Lagrange weights by prefix and suffix products of the point factors and the stored reciprocal derivatives, at at most \(4D\) products. Their prefixes give \(Z_0,Z_e,Z_s,Z_*\) with a declared domain order that puts each block together, or with four more product trains. At external points the system data stores the normalized \(A(p),B(p)\) from D. Accumulate all their coefficient contributions with one multiplication per nonzero point coefficient, the \(S_{\rm nz}\) task priced by the protected \(2^{30}\) reference allowance. This is the same scheduled multiplication for an arbitrary allowed pair of linear forms as for a sparse form. The fixed normalizations are done in the system encoding before instance encryption. Singletons and the extra homogeneous right-hand-side coordinates incur \(O(D+N)\) further work. For every allowed external system, the coefficient contribution takes \(O(|S|)\), separate from the fixed-mode guarded cost for the reference input.
+
+For each symmetry coset, write its ordered square values as \(x_j=c\omega^j\), with \(\omega\) of order \(m_i\). For one side of the source combine the two Lagrange weights of each pair by the two-by-two fixed point matrix of D, including the left point factors for the left source. This yields one weight list for the \(U\) row and one for the \(V\) row. For ordinary monomial indices a \(U\)-list contributes coordinate sums \(\sum_j u_jx_j^l\). A \(V\)-list contributes derivative sums \(l\sum_j w_jx_j^{l-1}\). Compute each list with one length-\(m_i\) transform. For a coordinate \(l\), select the frequency \(l\bmod m_i\) or \((l-1)\bmod m_i\), then multiply by the stored \(c^l\) or \(lc^{l-1}\), with zero derivative for \(l=0\). The wraparound affects only the transform index, leaving the full coset factor intact. For the two selection tags use the explicit reciprocal and derivative evaluations stored at the squares. The four transform lists for both sides are sufficient. Composing the pair weights uses at most eight products per pair, and the tag evaluations and accumulations after composition use at most eight per pair. The monomial coordinate scalings use at most \(16(N'+1)\) products over the four cosets. With \(T_s=\sum_i m_i\log_2(m_i)/2\), the whole calculation uses at most \(4T_s+20M_s+16(N'+1)\) products.
+
+For each table, generate successive positive powers at each input index with one auxiliary modular multiplication per power, then assemble all fixed radix blocks with one multiplication per packed row entry beyond its first. Charge all of these at one protected product each. The exact bound for these operations across the tables is \(1764N+299\cdot27662+52\cdot3570+9\cdot470\). At encryption scale the \(140\) amplitudes once by \(Z_*(\tau)\). The multiplications applying the ordinary input coefficients and homogeneous offsets number at most \(119(N+1)+16(27662+1)+3(3570+1)+2(470+1)\). Each direction's independent completion coefficients are successive negative binary powers, realized by repeated doubling and additions. A coordinate receiving a binary contribution and a later input contribution receives their sum. The total shift calculation is at most \(1764N+299\cdot27662+52\cdot3570+9\cdot470+119(N+1)+16(27662+1)+3(3570+1)+2(470+1)+140\) products. Decryption needs the same power and radix assemblies to compute the block moments, then the shifts use fixed integer additions and binary encoding. Its completion uses less than \(700\cdot10^6\) products. All intermediate moment and packing integers have at most 270 bits, as the upper bit table and the input radix powers show.
+
+For the rest of the powers and corrections, individually powering each needed \(\tau\) exponent and each inverse scale uses at most \(508(2J+2\Delta+D/\nu+2J_0+2J_1+20)\) products. Allow 1016 ordinary target multiplications for the power and tag setup, at the \(1872\)-product extension bound proved in search_spread. All remaining linear arithmetic is bounded by \(20D+20(N+31777+J+\Delta)+4T_s+20M_s+16(N'+1)\) products. Substitution of the guarded \(D=5592623\), \(\Delta\le D\), \(J\le9678\), \(J_0+J_1=63\), and \(T_s=7831552\) puts the sum, including all public-code work, below \(8\cdot10^9<3m\). The external coefficient cost is the separately priced traversal of the given statement. The computation uses the actual numeric matrix coefficient allowance and the source arrays already counted in n1 and n2. Both the encryption and decryption make at most one oracle read per used index after caching within the original \(k(\ell+1)\)-index budget. Every actual source group point is formed by the specified fixed-base multiplication. The two key target powers have the stated native setup cost. The bounded-length integer operations take \(O(N)\) work for the fixed number of blocks and require no additional seed addresses.
+
+## Amendment ell
+
+Set \(\ell=N+31777+{\rm unused\_cols}\). Interpret the live coefficient input as one vector in \(\mathbb F_q^{N+31777}\) with each position copied exactly once, including its homogeneous coordinate. The remaining positions hold zero input. In index order starting at zero, the live indices are \(0,\ldots,N+31776\). Their responses \(a\) at the selected seed are independent uniform scalars at the original column-index interface. The packing commutes with modular reduction and preserves the Euclidean and maximum coefficient norms and nonzeroness by coordinate equality. The actual programmed challenge dimension is in msis_cols.
+
+## Amendment msis_cols
+
+The challenge width is \(N+31777\). It programs exactly the live block of \(H_{\mathsf{seed}}\) at the selected seed. All other answers at this seed and all answers at other seeds are independent lazy draws. Uniform challenge entries create the same oracle and seed law as encryption, including at repeated accesses. The reduction uses the same challenge for any norm and kernel test, with rank one because \(k=d_R=1\).
+
+## Amendment msis_bound
+
+Set the Euclidean search radius to \(2\). Write \(K=\mathbb F_q[T]/(T^2-5)\) and \(L=K[J]/(J^2-T)\), with both extensions justified in C6. The ordinary comparison matrices have scalar entries in \(\mathbb F_q\). For the field-stack interface extend their row spans to \(K\) and use the \(K\)-linear form \(Z(v)=J(v_0+T\langle a,v\rangle)\) on \(K^{N+31777}\). For this interface a kernel vector is a nonzero row-space vector over \(K\) with \(Z(v)=0\). If a nonzero integer vector \(x\) reduces to a nonzero \(K\)-scalar multiple of such a kernel vector, then \(x\bmod q\) is base-field valued and \(Z(x\bmod q)=0\). Its two base-field coefficients in \(1,T\), before multiplication by \(J\), give separately \(x_0=0\) and \(A x=0\bmod q\). Thus every short multiple gives the nonzero challenge solution with the same Euclidean and infinity norms. This is a statement about every kernel vector and every valid short multiple in the revised domain.
+
+For lifting an individual \(K\)-line, divide by one nonzero coordinate; the line has a nonzero \(\mathbb F_q\)-vector exactly when all normalized coordinates lie in the base field. Indeed a base-field representative would have these same coordinate ratios. In that case this normalized vector determines all base-field representatives, up to scalar in \(\mathbb F_q^*\), and one applies the radius-two procedure below. Otherwise the line has no integer short multiple. The ordinary row-space dimensions of matrices with base-field entries are unchanged by extension, because the nonzero minors are unchanged. The guessing fiber is still the original one over \(\mathbb F_q\); extension does not change the probability of any event.
+
+For polynomial-time Euclidean lifting at radius two, choose any nonzero residue coordinate \(j\) of the kernel vector. A possible solution has at that coordinate an integer in \(\{-2,-1,1,2\}\), since the solution is a nonzero modular scalar multiple and \(2<q/2\). For each of these four possibilities solve the scalar using the inverse coordinate, center every other residue in \((-q/2,q/2)\), and check the positive squared norm is at most four. This enumerates all valid possibilities, costs \(O(N)\) field operations plus a single inversion and bit arithmetic polynomial in \(\log q\), and returns the stated solution or failure.
+
+The replacement for the full heavy-stack statement uses the same Euclidean short-multiple definition in all three parts. As in the reference terminology, a stack is heavy exactly when its maximum fiber mass exceeds the named threshold \(\theta\). Here \(\theta=3/(4g)\). A short multiple in the amended model is an integer vector \(x\) whose reduction is a nonzero relative scalar multiple of the kernel vector, with \(0<\|x\|_2\le2\).
+
+**Rank and existence for every heavy stack.** Use \(\operatorname{gp}\) for the maximum fiber mass of the unshifted bounded search sampler \(r\) of Bsearch. The raw-heavy proof in that section shows that any nonzero ordinary space above \(\theta\) is a line with a short generator \(x\) supported on at most three exterior coordinates, with each nonzero entry \(+1\) or \(-1\). In particular \(x_0=0\) and \(0<\|x\|_2\le\sqrt3<2\). For a stack with arbitrary \(K\) entries, expand each row into two ordinary rows along \(1,T\). Since \(r\) is base-field valued, every relative fiber equals the corresponding fiber of the expanded ordinary stack. A heavy nonzero expanded space is therefore \(\mathbb F_q x\), and its original relative row space, if nonzero, is \(Kx\). For any nonzero kernel vector \(v\) on that line write \(v=c x\) with \(c\ne0\); the integer \(x\) then reduces to \(c^{-1}v\). Linearity gives \(Z(x)=0\), and the two base coefficients show that \(x\) is a nonzero Euclidean solution to the costed SIS challenge. The zero space has rank zero and no nonzero kernel vector. An effective ciphertext fiber has probability at most the unshifted one by averaging its translates, so these rank and lifting statements also hold for any effective fiber whose atom exceeds \(\theta\). This proves both parts of B.8 for the entire ordinary and relative domains and for every seed, without assuming a passing test.
+
+**Conversion for every short multiple.** For any ordinary or relative kernel vector and any Euclidean short multiple, the independent coefficients of \(Z\) give \(x_0=0\) and \(A x=0\bmod q\). The identity embedding preserves its exact squared Euclidean norm. It therefore solves the costed SIS instance. This completes the third part of B.8 without a rank, guessing, or passing restriction. In particular all three statements use radius two with one consistent norm, including their implication for the reduction. The four-coordinate-residue trial above gives the complete amended lifting step for the same norm. No reference inverse bound or hypothetical infinity-radius conversion is used to make a radius-two output. I1–I6 can retain the original one-vector reference statement, whose mathematical sampler and norm have no change; their hypothesis checks are independent of this direct proof for the actual mask law.
+
+## Amendment msis_norm
+
+Set \({\rm msis\_norm}=2\), Euclidean. The bound-two radius, exact identity packing, universal rank and lift existence, conversion for every Euclidean short and complete enumeration in msis_bound all concern the same norm and radius. Specifically for every raw-heavy nonzero relative kernel vector the signed generator \(x\) of support at most three is valid, and for every qualifying \(x\) the sum \(\sum_i x_i^2\) is unchanged by packing. The lower cutoff \(\theta_c=117063590/(100000000000g^2)\) used by the actual comparison monitor includes further passing marks. C7 proves that each such good mark has a Boolean row-space generator with homogeneous coordinate one, and hence has no kernel. Its target reduction proof uses no lifting premise for these extra marks.
+
+## Amendment C6
+
+Require \(n=2\) and \(n\mid(q^2-1)\). There are two relative field slots over \(K\) in \(L\). The scalar of the bilinear group and each physical ciphertext cell is still \(\mathbb F_q\). Since \(q\equiv2\pmod5\), quadratic reciprocity gives that 5 is a nonsquare in \(\mathbb F_q\). Since \(q\equiv1\pmod4\), \(-5\) is also a nonsquare. The norm of \(T\) from \(K\) is \(-5\), so \(T\) is a nonsquare in \(K\) and the second quadratic extension is a field. Its relative Frobenius \(\sigma(x)=x^{q^2}\) fixes \(K\), sends \(J\) to \(-J\), and has square the identity. The two coordinates in the basis \((1,J)\) of the form \(Z(v)\) are zero and \(v_0+T\langle a,v\rangle\). Its random scalar input still comes from the exact programmed seed row. The mask exponent uses the base-field coefficient \(\langle a,v\rangle\), while the kernel and tied classification use the relative row space. These are the actual components used below.
+
+For an assignment \(w\) take the relative honest U and V weights to be \(Z(w)^2\) and \(Z(w)\sigma(Z(w))=-Z(w)^2\). These lie in \(K\) and are nonzero because \(w_0=1\). Divide both by \(Z(w)^2\) when moving between the honest relative representation and the normalized ordinary stack in the implementation. This produces the honest normalized stack \((ww^\top,0,-ww^\top)\). The actual key weight is the scalar one, as verified in C7 and n1. The single field tower here is for the relative formal stack and kernel equations. The separately described BN254 target-field arithmetic in search_spread works over its native base prime \(p\).
+
+## Amendment C7
+
+Use \(\mathrm{ordered\_view}=1\) and \(\mathrm{right\_mask\_mode}=1\), with the independent right-source perturbation specified below. Require \(K_1=K_2=1,\ n=2,\ \lambda=100,\ 2^{93}<g\le2^{95},\ 2097152\mid g,\ \theta=3/(4g)\). The actual effective-mask comparison cutoff is \(\theta_c=117063590/(100000000000g^2)\). There is one ordinary bilinear cell, with emitted key weight one. The actual view below replaces the old symmetric stack by an ordered bilinear matrix and a coefficient row space from the centered search mask. The actual correctness weight and post-search normalization are given here and in Targets. The independent proof of the view covers all identities, not only those of high probability.
+
+### Source arrays and target
+
+Choose the protected uniform seed independently of all groups, statement variables, and private field draws. Obtain the live offsets by reading the seed-oracle indices in ell. The public power-moment code is fixed by the guarded shape and does not depend on the seed.
+
+Draw \(\pi,\delta,s,\zeta_0,\zeta_1\) independently uniformly nonzero, \(\alpha\) uniformly in the field, and \(\tau\) uniformly from the prepared admissible set \(\Omega\) in D. Independently draw the bounded centered integer search vector \(r\) of Bsearch and uniform seed offsets \(a\) as in ell. Independently draw \(\mu_0,\ldots,\mu_{139}\) uniformly in \(\mathbb F_q\). Define the additional right-source polynomial perturbation by
+\[
+ \widehat B_i(X)=B_i(X)+Z_*(X)\sum_{j=0}^{139}\mu_j h_{j,i},
+\]
+where the public directions \(h_j\) and the honest completion are specified in Bsearch. Thus \(\widehat B_i\) agrees with \(B_i\) at every QAP point. Publish \(L_i=\pi A_i(\tau)\) in G1, \(R_i=\delta(\widehat B_i(\tau)+s(r_i+a_i))\) in G2, and \(S=\delta s\) in G2. The polynomial perturbation is independent of \(r\) and is not part of the sampler, the search scalar or its public center. For every vector with its prescribed completion, \(\widehat B_v=B_v\) as polynomials because all \(h_j(v)=0\). In particular the honest identity below applies with the independent sampled \(r(v)\).
+
+For ciphertext comparison analysis only, put \(\xi_j=Z_*(\tau)\mu_j/s\) and \(t=r+\sum_j\xi_jh_j\bmod q\). At each fixed \(\tau,s\) from their allowed support, \(Z_*(\tau)/s\ne0\). Multiplication by it gives a bijection of the tuple of uniform \(\mu_j\) to the tuple of \(\xi_j\), whose joint law is uniform and independent of every other private coin, the seed and \(r\). Under this change of variables the exact same publication satisfies \(R_i=\delta(B_i(\tau)+s(t_i+a_i))\), with all other exponents identical. Thus we can analyze all formal comparisons using \(t\) while the actual algorithm samples and searches \(r\). In particular all fixed-effective-mask polynomial degree arguments below use the independent coordinates in this equivalent experiment. Send the following two lists of additional G1 exponents:
+\[
+ \zeta_0\tau^{\nu a}\quad(0\le a<L_s),\qquad
+ \zeta_1\tau^a\quad(0\le a<\Delta,\ a\text{ odd},\ a\not\equiv\nu-1\bmod\nu).
+\]
+For \(0\le j<J_0\) send in G2 the sparse residue-zero correction \(\pi\delta Z_*(\tau)\tau^{j\nu L_s}/\zeta_0\). For \(0\le j<J_1\) send the sparse odd correction \(\pi\delta Z_0(\tau)\tau^{j\nu L_s+\nu-1}/\zeta_0\). For \(0\le j<J_o\) send the regular odd correction \(\pi\delta Z_0(\tau)\tau^{j\Delta}/\zeta_1\). For \(0\le j<J_e\) send the regular even correction \(\pi\delta Z_0(\tau)Z_s(\tau)\tau^{j\Delta+1}/\zeta_1\). These are the matched correction types for the two G1 lists. The shift by one in the even correction changes each allowed odd residue to an even nonmultiple without using the evaluation point as a discrete logarithm.
+
+The key is \(\kappa=\pi\delta L_\rho(\tau)\ne0\). Publish one target element \([\alpha\kappa]_T\), the seed, and \(m_b\mathbin{\oplus}H_{\mathsf{key}}([\kappa]_T)\). For an honest Boolean corner \(v\), let \(d_v=v_{b_1}v_{b_2}\). Pair its ordinary source sums and subtract the correction polynomial \(Z_0(Z_eZ_sQ_0+Z_sT_e+T_o)\), evaluated at the private point \(\tau\) as in n1.
+The subtraction is at scale \(\pi\delta\) in the target group. The ordinary correction follows from the decomposition in D. The exponent remaining after subtraction is
+\[
+ d_v\kappa+\pi\delta A_v(\tau)
+       s(r(v)+a(v)).
+\]
+This proves the honest pairing identity with the actual constant key weight one. The form used for seed and comparison classification is independent of this emitted weight.
+
+### Full ordered view for the guarded construction
+
+The following theorem is the replacement of lem:view under the amended construction. Its hypotheses quantify over every guess-free target expression \(F\), every \(\chi\in\mathbb F_q\), and every pair \(t,t'\) of fixed effective vectors in the entire ordinary coordinate space. They have no rank, probability, completion, or witness hypothesis. A fixed-effective-mask identity means equality for every allowed tuple of the other private scalar coins in the equivalent publication experiment above, with the seed fixed. The tests in clause (a) are the ordered tests of Amendment D. Both the passing object and the fiber object are specified because encryption publishes an ordered bilinear cell.
+
+(a) **Passing and fiber certificate.** If \(F=\chi\kappa\) identically at \(t\), write \(W\) for the ordinary array pairing coefficient matrix, and let \(V\) be the coefficient row space of the G1 polynomial vector paired against the ordinary right array. Then \(W\) passes every ordered Booleanity, exterior, and symmetry-coset test of Amendment D, and \(W_{b_1,b_2}=\chi\). Put \(W_U=W,\ W_V=-W\), with second relative \(U\) slot and alpha sector zero. These component matrices satisfy all three relative field ties. The row space of every component is contained in \(V\). There is a fixed right-hand side \(b_F\) for the coefficient equations \(A_F t=b_F\), with \(A_F\) a row-basis matrix of \(V\), determined by the coefficients of \(F-\chi\kappa\).
+
+(b) **Exact locus and formal case.** If an identity exists at \(t\), the full set of fixed-vector identities is exactly \(A_F t'=b_F\). In particular, \(V=0\) then implies a formal identity for every vector, \(W=0\), and \(\chi=0\).
+
+(c) **Coincidence bound.** For each fixed vector at which this equality is not an identity, the coincidence probability over the valid private coin law is at most \(d_f/(q-D-1)<\varepsilon_f\), where \(d_f=3D+12\).
+
+(d) **No formal key.** No guess-free target expression is formally \(\chi\kappa\) for nonzero \(\chi\).
+
+(e) **Source groups.** For either source group a formally distinct pair has coincidence probability at most \(\varepsilon_f\) for every fixed effective vector.
+
+Additionally, at an identity with \(V\ne0\) and an effective atom above \(\theta_c\), \(W\) is a nonzero symmetric rank-one matrix with row space \(V\). Its normalization is a Boolean witness. The first-mark, extraction, and recovery interfaces below use this stronger conditional conclusion, while the ordered passing and exact locus clauses hold for every fixed-mask identity.
+
+### Degrees and the search-fiber view
+
+For a fixed seed and its live offsets, a guess-free target expression is a linear combination of bilinear source products, the target generator and the \(\alpha\kappa\) item. Source operations preserve linearity, target operations preserve this representation, and the inverse output of the name oracle negates the expression. For operand guesses include separate variables for all three groups. In particular a fresh authorized name result adds at most the inverse formal expression and no new algebraic operation besides a negation. All coefficients are fixed by the symbolic execution.
+
+Clear \(\zeta_0\zeta_1\) to get polynomial degree at most \(d_f=3D+12\). The left list has degree at most \(D+2\). The right noncorrection list has degree at most \(D+3\) even allowing search coordinates as variables. Each right correction numerator has degree at most \(2D+2\). The sparse residue-zero monomial times \(Z_*\) has degree below \(2D\) since its shift is below \(D\). For the odd corrections, regular and sparse, the shift is below \(U\), hence \(\deg Z_0\) plus the shift is at most \(2D-2\). For the regular even correction, \(j\Delta<U_e-2\); its shift \(j\Delta+1<U_e\), so adding \(\deg(Z_0 Z_s)\) gives at most \(2D-2\). In all these estimates the two independent scalar factors \(\pi\delta\) contribute at most two more degrees. The target item has degree \(D+2\). Clearing the two scale factors and allowing guessed variables leaves the stated bound, also for differences and comparisons to \(\chi\kappa\).
+
+For a nonzero polynomial under the actual coin law, the chance of zero is at most its total degree divided by \(q-D-1\), also at fixed effective masks and fixed seed and live offsets. To prove the required version of the root bound, order \(\tau\) first, followed by the independent scalar variables and any independent guesses. At each step the new scalar is uniform on a set of size at least \(q-D-1\) conditional on earlier variables. Expand in the last variable and let \(j\) be its degree. The leading coefficient is a nonzero polynomial in earlier variables of degree at most \(d-j\), and its chance of failure is bounded by induction. If it is nonzero at the earlier values, at most \(j\) values of the last variable yield zero. Adding the two probabilities proves the claimed bound for degree \(d\). This proves a bound \((3D+12)/(q-D-1)\) for every coincidence in this branch. It is smaller than the existing \(\varepsilon_f=(3D+73)/(q-D)\), since
+\[
+ (3D+73)(q-D-1)-(3D+12)(q-D)=61(q-D)-(3D+73)>0
+\]
+using \(D<2^{23}\), \(q>2^{253}\), and the guarded \(n=2,K_1=1\).
+
+For any guess-free formal expression \(F\), write \(f_i\) for the aggregate G1 coefficient polynomial paired with \(R_i\). It is a linear combination of G1 exponents independent of \(s,\delta,\alpha\) and the effective mask. All dependence of \(F-\chi\kappa\) on that vector is exactly \(\delta s\sum_i f_i t_i\). For each distinct monomial appearing in \(f=(f_i)\), take the vector of its coefficients. Let \(V\) be their span in \(\mathbb F_q^{N+31777}\). This is the ordinary recorded row space and the mark stack kernel space. Once one fixed-effective-mask identity holds, every replacement of the effective mask in the same affine fiber for these coefficient rows preserves it. Conversely any other fixed-effective-mask identity at the same target multiple must lie in that fiber by the displayed dependence. The step-generator and seed offsets are fixed in this comparison. When an identity exists at one effective mask, \(V=0\) if and only if it holds formally across all effective masks. This proves both directions of the amended locus statement.
+
+Let \(W\) be the coefficient matrix of \(L_i,R_j\) pairings. The \(\pi\) coefficient of \(f_j\) is \(A^\top W_{*,j}\), while the generator and the two scaled power lists have no \(\pi\). The spanning vectors of D then show that the row space of \(W\) lies in \(V\). In the neutral two-\(\zeta\) sector of \(\pi\delta\), set \(s=0\). The polynomial relation at these coefficients is
+\[
+ P_W+Z_0(Z_eZ_s Q_0+Z_s T_e+T_o)=\chi L_\rho .
+\]
+The sparse residue-zero products supply only multiples of \(Z_eZ_s\) with powers in residue zero. The sparse odd and regular odd products supply only odd powers. The regular even products supply \(Z_s\) times powers of even residue different from zero, because the first-source odd exponents omit residue \(\nu-1\) and the right corrections shift by one. A pairing at unmatched scales has a nonzero Laurent exponent in \(\zeta_0\) or \(\zeta_1\), so contributes nothing in this sector. The neutral formal polynomials may have degrees above the intended decoder intervals due to arbitrary choice of first-source index in the last chunk. This does not affect the implication: the correction terms still have the indicated residue supports and divisors for every coefficient that occurs. Hence at the singleton points the prescribed values must pass, and the resulting \(G\) satisfies both divisibility tests of D. This includes the symmetry-coset tests and \(W_{b_1,b_2}=\chi\). The independent \(\alpha\) coefficient cannot contribute to these terms or to the key. If \(V=0\), the spanning argument gives \(W=0\), and evaluating at \(\rho\) gives \(\chi=0\). Thus the key has no guess-free formal expression. These assertions give the QAP and coincidence components of the amended view jointly with the exact affine fiber.
+
+For source relations, G1 is search-independent. In G2 the \(\delta\) coefficient at \(s=0\) is a fixed scalar combination of the \(B_i(\tau)\); the correction scales carry \(\pi\) and inverse \(\zeta\) so cannot contribute to it. The linear independence of the \(B_i\) from the points \(d_i\) makes all \(R_i\) coefficients zero in any source identity at fixed effective masks. All remaining source terms are search-independent. This proves the source-coincidence assertion for every fixed effective mask. The target inputs (generator and \(\alpha\kappa\)) are also search-independent.
+
+For the fixed-effective-mask view use the relative ordered stack \((W,0,-W)\) over \(K\), with zero alpha stack. The polynomial identity from the mask still uses the base-field coefficient row, while the three field ties act on \(Z\). Since \(\sigma(Z)=-Z\) on the coordinate column of relative forms, \(\sigma^2(Z)=Z\), and \(W_U=W\), \(W_V=-W\), the exact relative ties are
+\[
+ W_U\sigma(Z)=W_VZ,\qquad
+ W_U\sigma^2(Z)=\sigma^2(W_U)Z,\qquad
+ W_V\sigma^2(Z)=\sigma^2(W_U)\sigma(Z).
+\]
+They hold on every fixed-effective-mask identity regardless of rank or mass. The amended B.4 view comprises both the ordinary coefficient space and the ordered cell matrix. The coefficient space specifies the affine search fiber. The ordered cell matrix specifies the passing tests and field ties. Its row space is contained in the coefficient space, with equality for the good marks proved below. The component matrices pass the same ordered tests with their signs by linearity, and preserve the same checked key corner in U0. The relative form uses the true single field action \(\sigma\) on \(L/K\); these equations do not require separate projected ties with unrelated signs. The simultaneous affine fiber and collision conclusions already proved are unchanged by this field-stack encoding.
+
+### Guessing probability and the amended classification
+
+At the raw-heavy threshold \(\theta=3/(4g)\), Bsearch and msis_bound prove the unconditional classification and Euclidean statements for every stack. For the actual comparisons use fibers of the effective mask \(t\), and the lower cutoff \(\theta_c=117063590/(100000000000g^2)\). The power-moment and weighted density argument in Bsearch bounds every rank at least two by that cutoff, including arbitrary nonpassing stacks. Rank zero cannot give a nonformal fixed-effective-mask identity by the source argument above. Thus a guess-free, formally different comparison that becomes an identity after fixing the effective ciphertext mask has a rank-one good mark when its coefficient space's maximum fiber mass exceeds \(\theta_c\). Here the rank test and atom use \(\operatorname{gp}_{\rm eff}\) as defined in Bsearch. The separate raw-heavy assertion uses \(\operatorname{gp}\). This includes the entire interval \((\theta_c,\theta]\) with the same passing classification below. Ncmp and Targets use the good-kernel deduction and charged comparison bounds for this monitor.
+
+For such a rank-one fixed-effective-mask identity write \(f_i=h\,v_i\) with \(v\ne0\) and \(h\) a polynomial, since every coefficient row is proportional to \(v\). Consider the \(\delta\) sector with \(\pi\)-degree zero and \(s=0\). Its terms paired with \(R_i\) come from the G1 generator or one of the three power scales. All corrections and the key terms contain \(\pi\), and the step-generator terms vanish at this specialization. Separately for each generator or power-scale degree, the equation is \(h_0(\tau)B(\tau)^\top v=0\). No other factors occur because there are no other G2 bases without \(\pi,s\) and with \(\delta\). The second factor is a nonzero polynomial by the independent \(B_i\) of D. Therefore every \(h_0\) is zero. Thus the aggregate \(f\) has only its \(\pi\) part from the \(L_i\). In particular \(W\ne0\), because otherwise this whole part would also vanish. Its row space is contained in the rank-one space \(V\), so \(W\) has rank one and has row space \(V\). The Wronskian part of D makes it symmetric and the remaining tests give a normalized Boolean witness spanning \(V\). This exhausts the good cases. In particular \(w_0=1\) implies \(Z(cw)\ne0\) for every nonzero relative scalar \(c\).
+
+For the full tied classification, consider any stack of \(K\)-matrices satisfying the three relative ties and the ordered Booleanity and Wronskian tests, whose row space \(\mathcal V\) over \(K\) has dimension at most three and no nonzero relative kernel vector. The restriction of \(Z\) is injective there, with image in the one-dimensional \(K\)-line \(JK\). Thus \(\dim_K\mathcal V\le1\), a consequence of the kernel condition for this form. Every dimension-two or dimension-three space has a kernel given by the usual linear dependence in that image, whether or not it has a base-field kernel. For example, for two independent vectors \(u,v\) their combination \((Z(v)/J)u-(Z(u)/J)v\) is a kernel vector when at least one image is nonzero. If both vanish, either vector is itself a kernel vector. In particular the original rank-two counterexample is classified on the kernel side in the actual relative row-space convention. The same dichotomy holds for ordinary base-field matrices extended to \(K\).
+
+In dimension one each nonzero component matrix has rank one and is symmetric by the Wronskian test. The Wronskian argument in D applies over \(K\) because the \(\mathbb F_q\) test points remain distinct roots, their number still exceeds the degree, and the characteristic is still \(q\). Thus the component matrices are scalar multiples of \(vv^\top\) for a row-space generator \(v\). Any nonzero component forces \(v_i^2=v_0v_i\) for all \(i\), so \(w=v/v_0\) is defined and has all coordinates in \(\{0,1\}\subset\mathbb F_q\), with \(w_0=1\). Write \(W_U=\xi ww^\top\), \(W_V=\xi'ww^\top\) with \(\xi\in L,\xi'\in K\). The first tie implies \(\xi'=-\xi\), since \(ww^\top Z=wZ(w)\ne0\) and \(\sigma(Z)=-Z\). In particular \(\xi\in K\) and U1 is zero. Dividing by the nonzero honest relative U weight gives the unique coefficient of the honest stack. In the normalized representation the coefficient is \(\xi\) itself. For the physical base-field matrices this coefficient belongs to \(\mathbb F_q\), because it is the homogeneous diagonal entry of \(W_U\), using \(w_0=1\). The auxiliary relative theorem allows arbitrary \(K\)-matrices and their coefficients in \(K\). Dimension zero gives the empty decomposition. If the exterior tests also pass, any nonzero cell forces them on the same assignment, so the only possible nonzero coefficient is on a witness. This proves the entire relative kernel-free classification for the required range of dimensions, without a usability restriction on passing rank. Usable here means passing and tied. Good marks separately have rank one by the sampler and have no relative kernel because the form is nonzero on the Boolean generator. The relative Moore assertion holds for \(d\le2\): a nonzero linearized polynomial even after shifting the Frobenius powers has degree at most \((q^2)^{d-1}\) in the shifted inputs and cannot vanish at all \((q^2)^d\) linear combinations of \(d\) independent entries over \(K\).
+
+### Use of the complete view in the dependent results
+
+The coefficient equations and test predicate in the theorem above replace the passing-stack clause for the new ciphertext, stated on the entire fixed-mask domain. The following verifies the view demands of the protected dependency graph.
+
+For lem:init, clause (e) holds at each fixed effective vector, so summing over its law keeps the same bound on each distinct received source pair. The two received target exponent expressions are independent of the effective vector and give the analogous comparison by clause (c). This establishes the initial ledger in Ncmp.
+
+For lem:charged, fix an arbitrary guess-free difference or potential key expression of the unstopped symbolic run. By clauses (a) and (b), the entire locus is one fiber of \(V\), including identities with ordered passing matrices of larger rank. If the expression is formally distinct from the target multiple, this \(V\) cannot be zero. If its fiber mass is at most \(\theta_c\), it is charged by that bound, and off the locus clause (c) gives the polynomial coincidence bound. If its mass is above \(\theta_c\), the rank-two estimate and the rank-one argument imply that \(W\) is symmetric, passing, tied, and spans \(V\). This proves the exact partition of all cases used in the charged-mark proof. Indexed name operations insert negatives of their expressions, preserving these formal identities and degrees.
+
+For lem:extractor, every good mark therefore has a symmetric passing tied stack. At a good mark the cell's row space equals \(V\) and has no kernel. Its normalized witness and the independent probe test are established in Targets. If two target expressions are formally equal, clause (b) applied to their difference at all vectors gives \(V=0\) and \(W=0\), so their cell sketches agree. The analogous source-invariance argument is in the source part of the view proof. These statements discharge the good-stack and formal-equality demands separately.
+
+For lem:reduction, a good mark again has the same usable symmetric tied stack. The recovery requirement supplied by the original hidden-basis coefficient matching is replaced by the exact gradient identity for the new ordinary arrays. At a good mark the entire coefficient vector is \(f=h v\), with row direction \(v\) spanning the cell row space. Its formal derivative in the effective vector equals \(\delta s h v\). The private evaluation and reverse pass in Targets recover this same row space at the stated error and time bounds. They operate on the assigned ordinary expressions and respect formal equality. The full class of private trials and the algebra used for every one are specified there. Thus the view supplies the usable-stack and recovery inputs to the reduction.
+
+The rank-one classification theorem in D remains a statement about every nonzero rank-one passing matrix. Its symmetry proof is unconditional at that rank. The tied classification in C7 covers the whole kernel-free relative domain specified there. At higher rank the universal view uses the amended ordered predicate and the full coefficient locus. The charged, recovery, and sketch proofs have been verified against those statements. The full view and each dependent result use the same monitored distribution and unchanged error bound at the theorem targets.
+
+### Algorithmic scope
+
+The fixed selected mode is dispatched on the protected field, external shape and security parameter, using the predicate of C5 and C7. On other domains and shapes the original selector and construction are used. The fixed-domain finite counts in the operation amendments and search_spread bound every operation in this branch. The usual asymptotic bounds for the selector follow by taking the maximum of the protected branch's constants and the finite ratios of the displayed operation bounds to the stated asymptotic scales at this guarded shape. The proof's actual extraction and correctness equations are proved for every admitted parameter tuple, independently of the dispatch. The extraction, reduction and ledger obligations using this view are proved in Ncmp and Targets below.
+
+
+## Amendment n1
+
+Set \(n_1=N+31777+L_s+\Delta/2-\Delta/\nu\). The ordinary first-source list has \(N+31777\) entries, and the sparse powers list has \(L_s\). The regular list includes the \(\Delta/2\) odd exponents below \(\Delta\), except one position of residue \(\nu-1\) per length-\(\nu\) chunk. This gives the declared \(n_1\) for every admissible parameter set. Each is a single fixed-base multiplication with exponent prepared in C5.
+
+### Combining a Boolean corner
+
+Given an exterior witness \(w\) and any four tags, fill the 31772 completion bits to obtain \(v\). Sum the selected ordinary G1 and G2 entries. For this Boolean \(v\) let \(d_v=v_{b_1}v_{b_2}\) and apply (1) to \(P_v=A_vB_v\) with \(\chi=d_v\), obtaining \(Q_0,T_e,T_o\). The source operands for corrections are the MSMs on the sparse or regular G1 lists, formed separately for each matched right entry:
+- For each residue-zero coefficient of \(Q_0\) at exponent \(j\nu L_s+\nu a\), use list index \(a\) with its sparse residue-zero correction. Their pairings give the \(Z_*\) multiple of \(Q_0\).
+- For each missing odd coefficient of \(T_o\) at exponent \(j\nu L_s+(\nu-1)+\nu a\), use list index \(a\) with its sparse odd correction. Their pairings supply that residue of \(Z_0T_o\).
+- For any other coefficient of \(T_o\) at exponent \(j\Delta+a\), use regular index \(a\) with its regular odd correction. Their pairings supply the remaining part of \(Z_0T_o\).
+- For a coefficient of \(T_e\) at exponent \(j\Delta+a'\), where \(a'\) is an even nonmultiple, use regular index \(a'-1\) with its regular even correction. This index is odd and not \(\nu-1\bmod\nu\). Their pairings supply \(Z_0 Z_s T_e\).
+
+All four families exactly partition the indicated coefficient intervals, with no need to pair a power outside a list. Pair the ordinary selected sums and subtract the four correcting contributions. Their sum at scale \(\pi\delta\) is precisely \(Z_0G\); the honest pairing identity in C7 gives the result. The independent perturbations cancel on this prescribed completion.
+
+
+### Uniformly valid search bases
+
+Form the first-source sum for the exterior witness, its prescribed completion and the homogeneous unit. For each of the four settings $(b_3,b_4)\in\{0,1\}^2$, test the first-source sums at the three key-zero corners $(b_1,b_2)=(0,0),(1,0),(0,1)$. The sums for any fixed key-tag corner as the selection tags vary have four distinct exponents, since $\pi\ne0$ and the four shifts listed in D are distinct at $\tau$. Each key-zero corner therefore forbids at most one of the four settings. At most three settings are forbidden in total. Choose the first setting in a public order for which all three sums are nonzero, and use this same setting in the key corner $(1,1)$. Checking every setting requires just group additions and identity tests. This choice uses no second-source data and depends solely on coins independent of the mask draws. It guarantees all three step bases have prime order on every honestly generated ciphertext. Every selected corner is an internal Boolean witness.
+
+There are three observations, one per selected key-zero corner, where \(d_v=0\). Use one step pairing \(P(v)=e([L(v)]_1,[S]_2)\) at each corner. As \(L(v),\delta,s\) are nonzero, each \(P(v)\) has prime order \(q\). In additive target notation remove the known power \(a(v)P(v)\) from \(E(v)\), and at corner \(00\) also subtract the public center power \(c_{v_{00}}P(v_{00})\). The search in search_spread reads back the unique centered anchor and hence \(u(v_{00})\). At corner \(10\), subtract the now-known \(u(v_{00})P(v_{10})\) together with the public center \(\lfloor(W+3)/2\rfloor\) of the first tag draw. Do the same at corner \(01\) with its own base and the public center of the other tag draw. Each search now recovers a centered single-coordinate increment. The total raw mask at \(11\) is \(u(v_{00})+u_{b_1}+u_{b_2}\). Add the known seed offset at the target corner, scale \([S]_2\) by this final scalar, pair it with the target-corner first-source sum, and subtract from its corrected \(E(v)\). The cell equation gives \([\kappa]_T\) even when the final first-source sum is zero. The key oracle then gives the message mask.
+
+### Scalar polynomial preparation
+
+On the scored domain let \(M=2^{23}\), \(L=2M\), and choose a scalar \(\gamma\) of order \(2L\). The domain points belong to \(\mathcal H_M\), and the shifted coset \(\gamma\mathcal H_L\) is disjoint from them. Precompute the reciprocals and FFT tables determined by those points. Such roots and cosets exist since \(2^{28}\mid q-1\).
+
+At ordinary points, the public vectors of D are given after fixed system normalization; take each Boolean witness dot product by adding exactly its selected entries. This handles arbitrary exterior linear factors, including the right-hand side. On symmetry coset \(\ell\), evaluate the monomial part of \(f_v=\sum_i v_i f_i\) and its derivative at the ordered squares \(c\omega^j\). Select \(v_i c^i\) and sum all monomial indices congruent modulo \(m_\ell\). For derivatives select \(v_i i c^{i-1}\) and sum at residue \(i-1\). Form both value lists by transforms of length \(m_\ell\). The public reciprocal values and derivatives at each square supply the two extra terms by Boolean selection and additions. For each pair combine these two completed lists by the fixed matrices of D for the two arms on each side, including the left point scales in those matrices. This uses at most eight products per pair. Thus the transforms and all point-side work use at most \(2T_s+20M_s\) products, allowing also scalar arrangements and normalizations. Apply the partial-fraction calculation below to the resulting point values.
+
+For \(F=A_v\) or \(B_v\) as a polynomial, interpolation gives
+\[
+ F(X)=\frac{Z_*(X)}{X^M-1}
+     \sum_{j=0}^{M-1}X^j\sum_p\frac{F(p)p^{-j-1}}{Z_*'(p)} .
+\]
+This follows by clearing \(Z_*\) in the partial fractions, checking the \(D\) point values, and replacing each \((X^M-1)/(X-p)\) by its geometric sum. The point-normalized lists store \(F(p)/(pZ_*'(p))\), with zeros outside the domain, in at most \(4D\) products. Two length-\(M\) DFTs recover the numerator coefficient arrays. Scale by the powers of \(\gamma\), zero-pad, and use two length-\(L\) DFTs for the evaluations of the numerators \(U_A,U_B\) on the shifted coset.
+
+At each shifted point compute \(U_AU_B\) times the stored factor \(Z_*^2/(Z_0(X^M-1)^2)\), then subtract the Boolean-selected \(d_vL_\rho/Z_0\). This gives \(G=(P_v-d_v L_\rho)/Z_0\) on the shifted coset. Invert the length-\(L\) transform of this array and unscale its coefficients. The polynomial degree is below \(2D<L\), so no coefficient wraps. The original bound \(2M+5L\) covers forward scalings, pointwise products and normalization. There are two forward length-\(L\) transforms and one inverse length-\(L\) transform.
+
+Separate the coefficients of \(G\) into residues modulo \(\nu\). In residue zero divide by the fixed monic \(Z_eZ_s\) in \(X^\nu\). In each nonzero even residue divide by the fixed monic \(Z_s\) in \(X^\nu\). The divisibilities proved in D make each remainder zero. The quotient is obtained by reversal and one truncated product by the stored inverse of the reversed monic polynomial. In the reversed identity the reversed remainder starts past the required coefficient intervals, so it does not affect their coefficients. Use one further fixed product and subtraction to check the remainder if desired. The odd coefficients are already \(T_o\). There are \(\nu/2\) even residue classes including zero, each with at most two fixed products. Thus there are at most \(\nu\) fixed products total per corner. The input lists have length at most \(\lceil2D/\nu\rceil=5462\), so each ordinary polynomial product fits into length 16384. This gives (1) for every completed witness.
+
+For a radix-two transform of length \(B\), splitting into even and odd coefficients and one twiddle per combined pair gives at most \(T(B)=B\log_2(B)/2\) products by recurrence from \(T(1)=0\). A fixed kernel product at length \(B\) thus costs at most \(2T(B)+2B\): the transform of its kernel is stored, and the two variable transforms, pointwise products and inverse normalization are charged. A full corner has scalar cost at most
+\[
+ 4D+2T_s+20M_s+2T(M)+3T(L)+2M+5L+
+       \nu(2T(16384)+32768).
+\]
+With \(D=5592623\), \(M_s=851968\), and \(T_s=7831552\), the eight terms are
+\[
+22370492,\quad15663104,\quad17039360,\quad192937984,\quad603979776,
+\quad16777216,\quad83886080,\quad536870912.
+\]
+One corner therefore takes at most \(1489524924\) products, or \(5958099696\) products for all four. The offset sums only add selected seed entries. Outside the scored subgroup layout, exact interpolation and monic division still give the correctness equations. The type of system input is unchanged, with either general linear coefficients or their sparse special cases.
+
+## Amendment n2
+
+Set \(n_2=\lceil(N+31777+1+J+J_0+J_1)/2\rceil\). The \(2n_2\) elements consist of the \(N+31777\) ordinary right coordinates, the one step generator, the \(J\) regular corrections, and the \(J_0+J_1\) sparse corrections. An odd count is padded by one copy of a correction. Compute the duplicate exponent as written by a fixed-base multiplication, and ignore it on decryption. It gives no independent formal expression.
+
+## Amendment dec_sum_g1
+
+Set \({\rm dec\_sum\_g1}=\lfloor N/2\rfloor+31800\). The common first-source sum includes at most \(\lfloor N/2\rfloor\) exterior witness ones, 31772 completion bits and the homogeneous coordinate. Form the sum of the two selection-tag entries once. Each of four settings then costs at most one addition to the common sum, and at most two further additions yield its other two key-zero sums. After choosing a setting two additions produce its full key corner. This is at most fifteen additions beyond the common sum, within the stated allowance.
+
+## Amendment dec_sum_g2
+
+Set \({\rm dec\_sum\_g2}=4(\lfloor N/2\rfloor+31777)+3000\). Each right-source sum selects at most the exterior witness ones, 31772 completion bits, four tags, and the homogeneous unit. The reconstructed mask needs one G2 scaling with a scalar reduced modulo \(q\). Binary square-and-multiply requires at most 508 group additions for a 254-bit scalar. Together with all extra sums and signs this is below the added 3,000. The search and the preceding offset powers use target products and are covered in search_spread.
+
+## Amendment dec_msm_g1
+
+Set \({\rm dec\_msm\_g1}=4(\lfloor U/2\rfloor+\lceil U_e/2\rceil-\lceil U_e/\nu\rceil+\lceil D/\nu\rceil)\). In one complete corner the \(T_o\) exponents are all odd positions below \(U\), partitioned into the regular and sparse intervals, and number at most \(\lfloor U/2\rfloor\). The even nonmultiple positions of \(T_e\) below \(U_e\) number \(\lceil U_e/2\rceil-\lceil U_e/\nu\rceil\). The \(Q_0\) coefficients use at most \(\lceil D/\nu\rceil\) positions in their residue. Four complete corners suffice. All other first-source operations are sums as in dec_sum_g1.
+
+## Amendment dec_msm_g2
+
+Set \({\rm dec\_msm\_g2}=0\). The right arrays are only used in witness-selected sums, a final individual scalar power of the step generator, and as direct operands of pairings for the stated correction values. The powers are included in the explicit addition bound of dec_sum_g2. There are no other variable coefficient right-source combinations.
+
+## Amendment dec_pairings
+
+Set \({\rm dec\_pairings}=4(J+J_0+J_1)+8\). Each of four corners uses one pairing of its ordinary witness-selected source sums, \(J_0+J_1\) sparse correction pairings and \(J\) regular correction pairings. The three search corners each need a step-base pairing, and the target corner needs one pairing to remove its final mask. Hence the total is \(4(J+J_0+J_1)+4+3+1\), as declared.
+
+## Amendment Bsearch
+
+Set \(H=B_{\rm search}=(N+120000)(g+1)\). The widths are
+\[
+ W=30647073g/1048576,\quad W_1=2560336g/1048576,\quad W_2=6082000g/1048576,\quad W_3=13138620g/1048576,\quad W_4=30647073g/1048576.
+\]
+The exterior draw width is \(g\). The completion draws by layer number are 27662 on width \(W_1\), 3570 on width \(W_2\), 470 on width \(W_3\), 70 on width \(W_4\), and each tag and the independent diamond has width \(W\). All widths are even integers because C7 makes \(g\) a multiple of twice the common ratio denominator. Draw each nonhomogeneous \(u_i\) and the diamond \(u_\diamond\) independently from \(\{2,\ldots,w_i+1\}\) and \(\{2,\ldots,W+1\}\) respectively. Set
+\[
+ A_0=\left\lceil\tfrac12\sum_{i>0}(w_i+1)\right\rceil,qquad
+ u_0=A_0+u_\diamond-\left\lfloor\tfrac12\sum_{i>0}u_i\right\rfloor .
+\]
+This is an integer and is positive, since the floor is at most \(A_0\) and the diamond is positive.
+
+### Deterministic completion layers
+
+Each table takes the full completion block immediately preceding it as inputs, with the exterior variables serving as the first inputs. Within each table its inputs are numbered from one to \(m_i\). The table parameters, including the number \(s_i\) of powers counting degree zero, are as follows:
+\[
+\begin{array}{c|r|r|r|r|l|r}
+i&m_i&p_i&s_i&B_i&\text{pack lengths, counted with multiplicity}&\text{base rows}\\\hline
+0&391693&391739&942&368625459&3\text{ of length }7, 115\text{ of length }8&119\\
+1&27662&27767&158&4359263&4\text{ of length }9, 11\text{ of length }11&16\\
+2&3570&3623&28&97795&1\text{ of length }12, 1\text{ of length }15&3\\
+3&470&479&6&2391&1\text{ of length }5&2\\
+\end{array}
+\]
+Here \(B_i=(s_i-1)(p_i-1)+1\). Each auxiliary prime has the form \(p_i=2r_i+1\) with \(r_i\) an odd prime greater than its largest positive exponent. Here are order certificates for each needed modulus greater than 61. For each row the listed base has power \(m-1\) equal to one modulo \(m\). The last column gives powers at \((m-1)/\ell\) for the distinct prime divisors \(\ell\) of \(m-1\) in increasing order.
+\[
+\begin{array}{r|r|l|l}
+m&\text{base}&m-1&\text{proper residues}\\\hline
+391739&2&2\cdot195869&391738,4\\
+195869&2&2^{2}\cdot23\cdot2129&195868,76924,132215\\
+27767&5&2\cdot13883&27766,25\\
+13883&2&2\cdot11\cdot631&13882,11932,1638\\
+3623&5&2\cdot1811&3622,25\\
+2129&3&2^{4}\cdot7\cdot19&2128,1789,947\\
+1811&6&2\cdot5\cdot181&1810,1040,508\\
+631&3&2\cdot3^{2}\cdot5\cdot7&630,587,242,269\\
+479&13&2\cdot239&478,169\\
+239&7&2\cdot7\cdot17&238,24,211\\
+181&2&2^{2}\cdot3^{2}\cdot5&180,48,59\\
+\end{array}
+\]
+The following are complete arithmetic traces for the table. In a modular step \(a:b\) means that the input product is \(am+b\), with \(0\le b<m\). The squares start at the listed base and take consecutive squares, recording each quotient and remainder. For an exponent line start the accumulator at one and use, in increasing bit order, the powers at the set bits of that exponent. An entry records the quotient and remainder of the product with that power. For the gcd lines start with \(m\) and the preceding final residue minus one. The quotients and remainders there use consecutive Euclidean divisions, with the final nonzero remainder one.
+
+```text
+391739, base 2
+  squares: 0:4,0:16,0:256,0:65536,10963:332639,282455:65076,10810:187186,89443:287219,210586:4907,61:182570,85086:300346,230275:21491,1179:2800,20:5220,69:218409,121771:41512,4398:378022,364785:121369
+  391738: 0:4,0:1024,171:121495,103165:221370,2772:362082,277608:60,3:114243,816:221376,2949:344409,192020:302501,32055:227867,70598:1
+  195869: 0:2,0:32,0:8192,1370:188482,138193:23931,11153:17603,13496:81094,4448:336082,2402:72522,966:144966,80823:357897,345364:391738
+    gcd: 1:2,195868:1,2:0
+  2: 0:4
+    gcd: 130579:2,1:1,2:0
+
+195869, base 2
+  squares: 0:4,0:16,0:256,0:65536,21927:147733,111426:140095,100202:143487,105113:140972,101461:40175,8240:70065,25063:39478,7956:178720,163072:88832,40287:149821,114598:136379,94957:99008,50046:124090
+  195868: 0:16,0:4096,1370:94926,68320:137992,49361:119771,24140:41878,38211:85801,38913:24035,18384:92039,64084:117785,74621:1
+  97934: 0:4,0:64,0:16384,12002:71270,14618:59208,21179:98969,19947:99239,90550:56130,25456:98896,75645:187111,94580:195868
+    gcd: 1:2,97933:1,2:0
+  8516: 0:16,11:86961,62588:17120,7764:76924
+    gcd: 2:42023,1:34900,1:7123,4:6408,1:715,8:688,1:27,25:13,2:1,13:0
+  92: 0:16,0:4096,1370:94926,67895:132215
+    gcd: 1:63655,2:4904,12:4807,1:97,49:54,1:43,1:11,3:10,1:1,10:0
+
+27767, base 5
+  squares: 0:25,0:625,14:1887,128:6593,1565:12294,5443:6655,1595:660,15:19095,13131:10548,4006:25702,23790:15874,9074:26118,24566:25802,23976:1612
+  27766: 0:25,0:15625,3710:55,24:9762,2339:19097,17676:21602,12349:15465,14370:16140,937:1
+  13883: 0:5,0:125,8:13739,3262:5273,2334:18084,6869:18509,17132:14074,13238:5186,4818:27766
+    gcd: 1:2,13882:1,2:0
+  2: 0:25
+    gcd: 1156:23,1:1,23:0
+
+13883, base 2
+  squares: 0:4,0:16,0:256,4:10004,7208:11352,9282:5898,2505:9489,6485:9866,7011:4243,1296:10681,8217:7150,3682:5294,2018:10542
+  13882: 0:4,0:1024,737:12325,10078:526,160:10538,8107:6897,2630:428,325:1
+  6941: 0:2,0:32,0:8192,5903:1419,1008:5790,1769:7943,4090:10980,4186:13882
+    gcd: 1:2,6940:1,2:0
+  1262: 0:4,0:64,1:2501,2045:617,262:1720,1175:8555,6581:11932
+    gcd: 1:1952,6:219,8:200,1:19,10:10,1:9,1:1,9:0
+  22: 0:4,0:64,46:1638
+    gcd: 8:787,2:63,12:31,2:1,31:0
+
+3623, base 5
+  squares: 0:25,0:625,107:2964,2424:3144,2728:1192,392:648,115:3259,2931:2068,1180:1484,607:3095,2643:3436
+  3622: 0:25,4:1133,372:2780,1138:2546,2174:3468,3289:1
+  1811: 0:5,0:125,108:1716,979:1771,725:1489,1271:3622
+    gcd: 1:2,1810:1,2:0
+  2: 0:25
+    gcd: 150:23,1:1,23:0
+
+2129, base 3
+  squares: 0:9,0:81,3:174,14:470,103:1613,1222:131,8:129,7:1738,1418:1722,1392:1716,1383:249
+  2128: 0:470,28:1958,229:1
+  1064: 0:174,131:1763,1420:2128
+    gcd: 1:2,1063:1,2:0
+  304: 0:470,356:186,151:1789
+    gcd: 1:341,5:83,4:9,9:2,4:1,2:0
+  112: 0:470,356:186,11:947
+    gcd: 2:237,3:235,1:2,117:1,2:0
+
+1811, base 6
+  squares: 0:36,0:1296,927:819,370:691,263:1188,779:575,182:1023,577:1582,1381:1733,1658:651
+  1810: 0:36,13:1333,1164:802,767:829,298:1
+  905: 0:6,2:1292,729:1497,1307:1277,1221:1810
+    gcd: 1:2,904:1,2:0
+  362: 0:36,16:508,333:441,140:35,30:1040
+    gcd: 1:772,1:267,2:238,1:29,8:6,4:5,1:1,5:0
+  10: 0:36,16:508
+    gcd: 3:290,1:217,1:73,2:71,1:2,35:1,2:0
+
+631, base 3
+  squares: 0:9,0:81,10:251,99:532,448:336,178:578,529:285,128:457,330:619
+  630: 0:9,1:98,82:394,209:505,462:368,361:1
+  315: 0:3,0:27,10:467,393:461,245:301,217:630
+    gcd: 1:2,314:1,2:0
+  210: 0:9,7:371,339:529,238:587
+    gcd: 1:45,13:1,45:0
+  126: 0:9,1:98,38:620,522:458,243:555,508:242
+    gcd: 2:149,1:92,1:57,1:35,1:22,1:13,1:9,1:4,2:1,4:0
+  90: 0:9,3:366,308:364,333:269
+    gcd: 2:95,2:78,1:17,4:10,1:7,1:3,2:1,3:0
+
+479, base 13
+  squares: 0:169,59:300,187:427,380:309,199:160,53:213,94:343,245:294
+  478: 0:169,105:405,361:16,10:154,68:230,164:334,205:1
+  239: 0:13,4:281,175:475,423:208,69:229,101:398,284:478
+    gcd: 1:2,238:1,2:0
+  2: 0:169
+    gcd: 2:143,1:25,5:18,1:7,2:4,1:3,1:1,3:0
+
+239, base 7
+  squares: 0:49,10:11,0:121,61:62,16:20,1:161,108:109
+  238: 0:49,2:61,30:211,17:157,105:182,83:1
+  119: 0:7,1:104,4:188,48:184,15:95,63:238
+    gcd: 1:2,118:1,2:0
+  34: 0:49,4:24
+    gcd: 10:9,2:5,1:4,1:1,4:0
+  14: 0:49,2:61,30:211
+    gcd: 1:29,7:7,4:1,7:0
+
+181, base 2
+  squares: 0:4,0:16,1:75,31:14,1:15,1:44,10:126
+  180: 0:16,1:43,3:102,71:1
+  90: 0:4,1:119,9:37,8:180
+    gcd: 1:2,89:1,2:0
+  60: 0:16,6:114,8:148,12:48
+    gcd: 3:40,1:7,5:5,1:2,2:1,2:0
+  36: 0:16,1:59
+    gcd: 3:7,8:2,3:1,2:0
+```
+
+For the primes at most 61 that occur as factors, trial division uses the initial segment of \(2,3,5,7\) through the square root. The successive remainder lists are 2: empty; 3: empty; 5: 1; 7: 1; 11: 1,2; 17: 1,2; 19: 1,1; 23: 1,2. Thus in increasing order of the displayed moduli, each base has order \(m-1\) modulo every prime divisor of its modulus. This order must divide that prime divisor minus one, forcing the divisor to be \(m\). The listed bases also give generators of the corresponding nonzero residue groups.
+
+For coordinate \(t\) the power row \(j\) is the integer representative of \(t^j\bmod p_i\) in \([-(p_i-1)/2,(p_i-1)/2]\). Its positive-power absolute sum over the input set is at most \(A_i=(p_i^2-1)/4\). Indeed the gcd of \(j\) with \(2r_i\) is one or two. In the first case the power permutes the nonzero field residues. In the second case each square occurs exactly twice and no nonsquares occur. Since \(-1\) has odd discrete exponent \(r_i\) in the cyclic group, the squares contain exactly one element from each pair \(x,-x\). Thus the sum of absolute centered representatives with multiplicity is \(2\sum_{v=1}^{(p_i-1)/2}v=A_i\) in both cases. This proof uses only public modular powers, and never computes a discrete logarithm.
+
+Group the positive rows in their natural order with the lengths in the table. The input coefficients of one packed row are the indicated signed power coefficients combined with successive radix weights \(1,B_i,\ldots,B_i^{k-1}\) for its length \(k\). The degree-zero row is the separate all-one input row. For each base direction the homogeneous coefficient equals the sum of the negative magnitudes of its input coefficients. The direction is zero on tags and all other positions, except its separate completion block, where the coefficients are successive negative binary powers. Hence for an input Boolean vector the associated nonnegative integer moment is bounded by the sum of the magnitudes of that direction's input coefficients. Use its exact binary expansion on that block. The packed cap is \(A_i(1+B_i+\cdots+B_i^{k-1})\) for each row length \(k\). Substitution of the exact displayed constants gives the upper bit sizes \(b\) in the table, meaning this cap is strictly below \(2^b\). The degree-zero cap is its input size \(m_i\).
+\[
+\begin{array}{c|l|r|r}
+i&(k,b)&\text{degree-zero bits}&\text{total bits}\\\hline
+0&(7,206),(8,235)&19&27662\\
+1&(9,204),(11,249)&15&3570\\
+2&(12,204),(15,254)&12&470\\
+3&(5,61)&9&70\\
+\end{array}
+\]
+
+For the indicated layer and group length, the following pairs give the positive differences \(2^{253}-B_i^k\) and \(2^b-A_i(B_i^k-1)/(B_i-1)\). Row powers and packed caps therefore satisfy both strict bounds using ordinary integer arithmetic.
+
+```text
+0, 7: 14474011154664523503041038614241079444081575763761713955492125241506340510373; 6584094412365461410886296150955888895459872021121113312606434
+0, 8: 14474010813720870961969002595295855087481846150667067490974453992329693499871; 19730106053611977055128491410481118719754345395671326596998320239915168
+1, 9: 14474011154664523859463163408686935135821717160673314088584788787662162782369; 574636467008913018054828708896719773843886660022036420810284
+1, 11: 14463208169369233000588352370546254975712302289448891785223874315231380212705; 426954844173455778534036314285915692331527167586350841493402333467064583596
+2, 12: 14474011154664523662702586033003670859909573577101977000383879782512334564367; 32828296798193306252698955142697836091515444749130297547744
+2, 15: 13758280257759371923010741707385902239590711198951318916190387533490361908117; 4931274435400598134719336424680194173923369605895365476528089203685910448212
+3, 5: 14474011154664524427946373126085988481658748083205070504932119856585612932041; 430377324535143152
+```
+
+
+The totals give \(31772\) completion bits. Fill the layers in order. This gives a Boolean completion for every exterior Boolean input at any of the sixteen tag choices, and all \(140\) directions vanish on it over the integers.
+
+### Separate layer exclusion and scalar bounds
+
+We first establish the absolute coefficient exclusion on the inputs of each layer. Let \(x\ne0\) be an integral vector on its input coordinates alone satisfying the field annihilator equations of that layer, and suppose \(\sum_t|x_t|\le2(s_i-1)\). The degree-zero equation \(\sum_t x_t=0\bmod q\) gives equality as an integer. Each individual positive power moment \(d_j\) of this row satisfies \(|d_j|\le2(s_i-1)(p_i-1)/2=B_i-1\). The dot product on a packed base row is zero modulo \(q\) and its magnitude is at most \(B_i^k-1<q\). For each layer the longest radix power in the displayed table is below \(2^{253}<q\) by repeated integer multiplication. The packed dot product is zero over the integers. Reduce it modulo \(B_i\) and use the strict digit bound to make the lowest digit zero; divide by \(B_i\) and repeat, proving all power moments zero over the integers.
+
+The positive and negative parts of \(x\), viewed as multiplicities at input indices in \(\mathbb F_{p_i}\), give two multisets of equal size \(r\le s_i-1<p_i\) by the zeroth equation. For either multiset \(t_1,\ldots,t_r\), write \(P(T)=\prod_{\ell=1}^r(1-t_\ell T)\). The product rule and geometric series give \(-TP'(T)/P(T)=\sum_{j\ge1}(\sum_{\ell}t_\ell^j)T^j\). Its first \(r\) terms recursively determine \(P\) by comparing coefficients and dividing by \(1,\ldots,r\) in the auxiliary field. Thus the equal positive power sums imply equal products, so all multiplicities match by the distinct nonzero residues \(t_\ell\). The two supports were disjoint, a contradiction to \(x\ne0\). This proves the exclusion for all layers.
+
+For each layer, take independent width-\(w_*\) integer draws on its input coordinates. The triples \((w_*,c_*,M_*)\) for the table inputs in order are
+\[
+ (g,117063590/10^{11},854);\quad (W_1,697936085/10^{11},143);\quad (W_2,3938353622/10^{11},25);\quad (W_3,18378983570/10^{11},5).
+\]
+In each case, with \(n_*=m_i\), the exact comparisons
+\[
+ (M_*+1)(c_*w_*-1)>w_*-1,\qquad
+ \frac1{M_*+1}+\frac{n_*M_*^2}{w_*}<c_*
+\]
+follow by \(w_*\ge g>2^{93}\) and rational multiplication with the listed constants.
+
+If a nonzero scalar row has atom above \(c_*/w_*\), its field line has a primitive integer representative with coordinates of magnitude at most \(M_*\). Here is the argument. Every nonempty subset of its supported coordinates has atom above the same threshold, since convolution with independent variables cannot raise the largest atom. For a two-coordinate subset a fiber contains more than \(c_*w_*\) points of the \(w_*\)-by-\(w_*\) integer grid. Two differences of such points lie in the same modular line; their determinant has magnitude below \(2w_*^2<q\) and vanishes modulo \(q\), so it vanishes over the integers. The points lie in one integer line of primitive step. Both step coordinates are nonzero, because both field coefficients are nonzero and the difference in a single coordinate is shorter than \(q\). Dividing by the integer gcd is invertible modulo \(q\), and Bezout's identity makes every displacement on the primitive line a multiple of its step. If a coordinate step has magnitude \(m\), the grid length gives \(m(c_*w_*-1)<w_*-1\), so \(m\le M_*\). Every pair ratio admits numerator of absolute magnitude at most \(M_*\) and positive denominator at most \(M_*\).
+
+Induct on the support starting with a unit coefficient on one coordinate. Extending by a new coefficient uses multiplication of the old integral representative by the positive denominator of its ratio to one old coefficient, then appends the numerator times that old entry. Divide all entries by their gcd, which is invertible modulo \(q\) since the magnitudes before division are at most \(M_*^2\). Let \(M\le M_*^2\) be the new maximum. The integer sum has span below \(n_*M_*^2w_*<q\), so a fixed field output has at most one integer target. Fix an attaining coordinate of magnitude \(M\). Meeting the target requires the other draws' sum to hit a specified residue modulo \(M\), then that coordinate is fixed to one value. Each residue differs in total variation from uniform by at most \(M/w_*\), by the interval counts per residue. The ideal sum of independent uniform residues is uniform because those coefficients together with \(M\) have gcd one. Replacing residues successively changes the probability by at most \(n_*M/w_*\). Thus the atom is at most \((1/M+n_*M/w_*)/w_*\), which is less than \(c_*/w_*\) when \(M\ge M_*+1\) by the indicated guard. This completes the induction for all layers.
+
+#### Weighted scalar concentration on any input layer
+
+For a primitive nonzero representative \(x\) with support size \(s\) and maximum magnitude \(M\le M_*\), write \(a_i=|x_i|>0\) on its support and \(E_2=\sum_i a_i^2\). The largest atom of its weighted sum on independent width-\(w_*\) input draws is bounded by \(1415/(1000w_*\sqrt{E_2})\). To prove it, reflect the negative coordinates and translate interval starts, preserving atom sizes. Enlarge each support interval of length \(w_*\) to \(Mh\), where \(h=\lceil w_*/M\rceil\). A probability under the original law is at most \((Mh/w_*)^s\) times its probability under the enlarged law. The sum spans less than \(n_* M_*(w_*+M_*)<q\), so each output modulo \(q\) specifies at most one integer value in the enlarged range.
+
+Choose a pivot coefficient \(a_k=M\). On the other coordinates write each enlarged draw as \(M V_i+R_i\) plus the fixed translation, with \(V_i,R_i\) independent uniforms on their respective intervals of lengths \(h,M\). The desired target modulo \(M\) is met by \(\sum_{i\ne k}a_i R_i\) with probability \(1/M\), because primitivity makes the sum map on the residue groups surjective. Given residues meeting this condition, divide the sum equation by \(M\). The pivot remains an independent uniform draw of length \(Mh\) and the other random terms are \(\sum_{i\ne k}a_i V_i\). The conditional atom is at most \(1/(Mh)\) times the probability that this latter sum lies in some interval of length \(Mh\). Add independent centered uniform jitters of width one to the \(V_i\), making the terms independent continuous uniform laws of widths \(a_i h\). The original interval event implies that the continuous sum lies in the interval enlarged in length by \(\sum_{i\ne k}a_i\). Its probability is at most that of the interval of the same length centered at its mean. Indeed the density of a centered uniform interval is even and nonincreasing on the positive half-line, and convolution by another centered uniform preserves this because the derivative at \(z>0\) is proportional to the difference of the old density at \(z+w/2\) and \(z-w/2\). Averaging an even nonincreasing density over a centered interval is nonincreasing in its length. Consequently the centered enlarged probability divided by \(Mh\) is at most \((1+n_* M_*/(Mh))\) times the density at zero after convolving with the additional continuous uniform of width \(Mh\). If the support consists only of the pivot, the desired atom bound holds directly with \(M=1\).
+
+For independent continuous centered uniforms of widths \(a_i h\), the density at zero is at most \(\sqrt{2}/(h\sqrt{E_2})\). If \(M^2\ge E_2/2\), conditioning on all but the largest width bounds the density by \(1/(Mh)\le\sqrt{2}/(h\sqrt{E_2})\). Otherwise set \(r_i=E_2/a_i^2\ge2\), so that \(\sum_i r_i^{-1}=1\). We prove the required sinc inequality for every real \(r\ge2\):
+\[
+ I_r:=\int_{\mathbb R}\left|\frac{\sin(\pi z)}{\pi z}\right|^r dz
+ \le \sqrt{2/r}.
+ \tag{11}
+\]
+The even moments \(I_2=1\) and \(I_4=2/3\) are the densities at zero of sums of two or four independent centered unit-width uniforms, by Fourier inversion. The sum of two has density \(1-|x|\) on \([-1,1]\), and its convolution square gives \(I_4=\int_{-1}^1(1-|x|)^2\,dx=2/3\). The signed third sinc power similarly has integral \(3/4\), the density at zero of the sum of three widths one, computed as \(\int_{-1/2}^{1/2}(1-|x|)\,dx\). These inversion identities can be proved by convolving the distributions with a centered Gaussian and using its absolutely convergent Fourier representation, then taking the variance to zero by continuity of the densities and dominated convergence of the sinc powers, all of which are integrable.
+
+The difference between \(I_3\) and \(3/4\) is
+\[
+ \frac4{\pi^3}\sum_{j\ge0}\int_{2j+1}^{2j+2}
+            \frac{|\sin(\pi x)|^3}{x^3}\,dx ,
+\]
+since the signed sinc is negative on those positive intervals and its negative half is identical by evenness. In the first interval fold around \(3/2\) and write \(0\le u\le1/2\). The resulting weight multiplying \(\sin^3(\pi u)\) is \((1+u)^{-3}+(2-u)^{-3}\), decreasing there by differentiation. Bound it by \(9/8\) through \(u=1/4\) and by \(64/125+64/343\) thereafter. The two integrals of \(\sin^3(\pi u)\), computed from \((-\cos(\pi u)+\cos^3(\pi u)/3)/\pi\), are \((2/3-5\sqrt2/12)/\pi\) and \((5\sqrt2/12)/\pi\). The higher intervals have numerator integral \(4/(3\pi)\) each and \(x^{-3}\le(2j+1)^{-3}\). Bound their weight sum by
+\(\sum_{j\ge1}(2j+1)^{-3}\le1/27+\int_1^\infty(2t+1)^{-3}\,dt=1/27+1/36\).
+In consequence
+\[
+ \begin{split}
+ I_3
+ &\le \frac34+\frac4{\pi^4}\left[
+  \frac98\left(\frac23-\frac{5\sqrt2}{12}\right)
+  +\left(\frac{64}{125}+\frac{64}{343}\right)\frac{5\sqrt2}{12}
+  +\frac43\left(\frac1{27}+\frac1{36}\right)\right]\\
+ &<\frac{31}{40}.
+ \end{split}
+\]
+For the last comparison use \(\sqrt2>1414/1000\) by squaring (its coefficient in brackets is negative) and \(\pi>6283/2000\). Substituting these rational bounds and multiplying positive denominators gives a value below \(775/1000\).
+
+For \(2\le r\le3\), Hölder between the second and third moments gives \(I_r\le(31/40)^{r-2}<e^{-(r-2)/4}\) for \(r>2\). The inequality \(31/40<e^{-1/4}\) follows already from the lower Taylor polynomial of degree three at \(1/4\). Since \(r e^{-(r-2)/2}\) decreases for \(r\ge2\), this proves (11) on the first interval including its endpoint. For \(3\le r\le4\), convexity of each integrand in \(r\) yields \(I_r\le11/10-13r/120\) by interpolating \(31/40\) and \(2/3\). The maximum of \(\sqrt r(11/10-13r/120)\) there occurs at \(r=44/13\), with squared value \((11/15)^2(44/13)<2\). For \(r\ge4\), use the bound \(\sin(\pi z)/(\pi z)\le e^{-\pi^2 z^2/6}\) on \(|z|\le1\), proved below in the scalar Fourier estimate, and bound the absolute value by \(1/(\pi|z|)\) on \(|z|>1\). Then
+\[
+ \sqrt r I_r \le \sqrt{6/\pi}+\frac4{3\pi^4}
+ < \frac{1383+14}{1000}<\sqrt2
+\]
+using \(\pi>6283/2000\) and monotonicity of \(\sqrt r/((r-1)\pi^r)\) for \(r\ge4\). This proves (11) in all cases. Hölder now bounds the product integral by \(\sqrt{2}/(h\sqrt{E_2})\): after changing variables by \(a_i h\), the \(i\)-th powered factor integral is at most \(\sqrt{2}/(a_i h\sqrt{r_i})=\sqrt{2}/(h\sqrt{E_2})\). The reciprocal exponents sum to one. Gaussian smoothing justifies inversion of the full product by its absolute integrability as established by this bound.
+
+Multiplying the density bound by \(1/M\), the widening factor \(1+n_* M_*/(Mh)\), and the enlargement factor proves the asserted constant. Indeed \(Mh\ge w_*>2^{93}\) and \((1+M_*/w_*)^{n_*}\le1+2n_* M_*/w_*\) by the binomial expansion bounded by a geometric series. Hence \(\sqrt2(1+n_* M_*/w_*)(1+2n_* M_*/w_*)<1415/1000\).
+
+#### Joint density of weighted continuous boxes
+
+For real column vectors \(a_i\in\mathbb R^2\) spanning the plane, consider the sum \(Y=\sum_i a_i U_i\) with independent continuous uniforms of width \(\ell\), centered at zero. If \(A\) has columns \(a_i\), its density is bounded by
+\[
+ \frac{2}{\ell^2\sqrt{\det(AA^\top)}} .
+ \tag{12}
+\]
+We give the full inequality because its two-dimensional constant is used in the comparison cutoff. Rescale each coordinate by \(\ell^{-1}\) and whiten by \((AA^\top)^{-1/2}\). It is enough to show the bound \(2\) for columns \(b_i\) with \(\sum_i b_i b_i^\top=I_2\) and width-one uniforms. Delete zero columns. If some \(\|b_i\|^2>1/2\), take the coordinate along \(b_i\) and its perpendicular coordinate. The latter sum uses only the other draws. Its squared coefficient sum is one, by the matrix identity projected onto that perpendicular direction. Its density is therefore bounded by \(\sqrt2\) from the continuous scalar result above. Conditionally on the other draws, the first coordinate has an independent uniform term of width \(\|b_i\|\). For each rectangle in these perpendicular coordinates the probability is consequently at most the rectangle's area times \(\sqrt2/\|b_i\|<2\). This implies the claimed bound on the joint density, for example by applying the rectangle bound to a partition into rational rectangles and then approximating Borel sets by open rectangles.
+
+Otherwise put \(c_i=\|b_i\|^2\le1/2\) and \(u_i=b_i/\sqrt{c_i}\). The absolute characteristic function of the width-one sum in frequency \(2\pi x\) is \(\prod_i f_i(u_i^\top x)^{c_i}\), where \(f_i(z)=|\sin(\pi\sqrt{c_i}z)/(\pi\sqrt{c_i}z)|^{1/c_i}\). Its integral is at most \(\prod_i(\int_{\mathbb R} f_i)^{c_i}\) by the following integration inequality valid when \(\sum_i c_i u_i u_i^\top=I_2\):
+\[
+ \int_{\mathbb R^2}\prod_i f_i(u_i^\top x)^{c_i}\,dx
+ \le \prod_i\left(\int_{\mathbb R} f_i\right)^{c_i}.
+ \tag{13}
+\]
+For a proof first take nonnegative continuous functions of compact support and positive integrals. For \(t>0\) let \(f_i(t,\cdot)\) be their convolution with the heat kernel \((4\pi t)^{-1/2}\exp(-z^2/(4t))\). It is positive, solves the heat equation by differentiation of the kernel, and tends pointwise to \(f_i\) as \(t\) tends to zero. Write \(F(t,x)=\prod_i f_i(t,u_i^\top x)^{c_i}\), and let \(d_i(t,x)\) be the one-dimensional logarithmic derivative of \(f_i(t,\cdot)\) at \(u_i^\top x\). Then
+\[
+ \partial_t F-\Delta_x F
+   =F\left(\sum_i c_i d_i^2-\left\|\sum_i c_i d_i u_i\right\|^2\right)\ge0 .
+\]
+Indeed the second logarithmic derivative terms cancel because each \(u_i\) is unit. For any unit vector \(v\), Cauchy--Schwarz with weights \(c_i\) and \(\sum_i c_i(v^\top u_i)^2=1\) gives the inequality in parentheses. On compact positive time intervals the integrand and its derivatives needed for this computation decay in \(x\) as a Gaussian times a polynomial: compact support bounds each heat kernel by its translated Gaussian envelope, and each logarithmic derivative or second derivative quotient by a polynomial in \(|u_i^\top x|\), directly by dividing the differentiated kernel formula by the positive convolution. The matrix identity combines the envelopes into a decaying Gaussian in \(|x|\). Thus integration by parts and differentiation under the integral are valid, and \(\int F(t,x)\,dx\) is nondecreasing. On substituting \(x=\sqrt t\,y\), the heat kernels as \(t\) tends to infinity converge after their common prefactors to \(\exp(-(u_i^\top y)^2/4)\int f_i\). The remaining prefactor is \((4\pi)^{-1}\) because \(\sum_i c_i=2\), by taking the trace of the matrix identity. Compact support gives a common Gaussian envelope in \(y\) for \(t\ge1\). Dominated convergence and \(\int_{\mathbb R^2}\exp(-|y|^2/4)\,dy=4\pi\) give the right side of (13) for the limit. Fatou's lemma at \(t=0\) proves (13) for compact support. Increasing continuous compact cutoffs and monotone convergence give it for these integrable sinc powers.
+
+By the scalar sinc integral bound, each \(\int f_i\le\sqrt2\) after scaling by \(\sqrt{c_i}\). Taking the product with \(\sum_i c_i=2\) gives \(2\). The integrable characteristic function bounds every density value by that integral: add independent centered Gaussian noise, use its Fourier integral and the characteristic function, then let the variance tend to zero. The resulting uniform density bound also holds for the original Borel probabilities by convergence against bounded continuous tests and approximation of open sets. Undoing the initial linear rescaling of the two output coordinates establishes (12).
+
+The same calculation improves the continuous density estimate when all whitened squared column lengths are at most \(1/3\). The integration exponents \(r\) in (13) are then at least three. For \(3\le r\le4\), the scalar calculation before (12) gives \(rI_r^2\le(11/15)^2(44/13)<6/\pi\), using \(\pi<22/7\).
+
+For \(r\ge4\), use the sine bound with its quartic term proved in the scalar Fourier estimate below. On \(|z|\le1\) it bounds \(|\sin(\pi z)/(\pi z)|^r\) by \(\exp(-Az^2-Bz^4)\), where \(A=\pi^2r/6\) and \(B=\pi^4r/180\). For any \(x\ge0\), \(e^{-x}\le1-x+x^2/2\), by twice integrating the bound on its second derivative. The polynomial on the right is positive. Bound the remaining integral by extending this quadratic expression in \(Bz^4\) times the Gaussian to the whole line. Gaussian integration by parts gives fourth and eighth moments relative to its integral of \(3/(4A^2)\) and \(105/(16A^4)\). Thus the contribution on \(|z|\le1\) to \(\sqrt r I_r\) is at most
+\[
+\sqrt{6/\pi}\left(1-\frac{3}{20r}+\frac{105}{800r^2}\right)
+\le\sqrt{6/\pi}\left(1-\frac{15}{128r}\right).
+\]
+For \(|z|>1\), use \(1/(\pi |z|)\) for the absolute sinc. Its contribution is at most \(2\sqrt r/((r-1)\pi^r)\). The function \(2r^{3/2}/((r-1)\pi^r)\) decreases for \(r\ge4\), since its logarithmic derivative is \(3/(2r)-1/(r-1)-\log\pi<0\), using \(\log\pi>1/2\) from integration over \([1,2]\). At four its value is \(16/(3\pi^4)<16/243<15/128\). Since \(\sqrt{6/\pi}>1\), the tail is no greater than the subtracted Gaussian term. Hence \(\sqrt r I_r\le\sqrt{6/\pi}\) for every \(r\ge3\).
+
+In (13), the scalar estimate at the whitened column exponents bounds each integral by \(\sqrt{6/\pi}\). The exponents \(c_i\) sum to two, so the same integration and rescaling now bound the joint density by \((6/\pi)/(\ell^2\sqrt{\det(AA^\top)})\).
+
+#### From the finite boxes to the integral row lattice
+
+Let \(A\) be a two-by-\(n_*\) integer matrix of rank two with entries of magnitude at most \(M_*\), where \(M_*\) is the primitive coefficient cap above. Its two field rows act on independent width-\(w_*\) input draws. Pick two pivot columns as a matrix \(P\), ordering them so that \(d=\det P>0\). Then \(d\le2M_*^2<q\). Let \(\Lambda\) be the additive lattice in \(\mathbb Z^2\) generated by all columns of \(A\), and let \(h=[\mathbb Z^2:\Lambda]\). The pivot lattice \(P\mathbb Z^2\) has index \(d\) in \(\mathbb Z^2\), so \([\Lambda:P\mathbb Z^2]=d/h\). These index identities follow by comparing determinants or by counting cosets in the inclusions.
+
+Translate the boxes to start at zero, which only translates the target, then enlarge each of them to the integer length \(d\ell\), with \(\ell=\lceil w_*/d\rceil\). The probability in the original law is at most \((d\ell/w_*)^{n_*}\) times the enlarged-law probability. Both coordinates of the integer output have span below \(NM_*(w_*+d)<q\). Therefore a specified field output has at most one integer representative in the rectangular range of the enlarged sum. Fix that integer target and split the nonpivot variables as \(dV_i+R_i\), where \(V_i,R_i\) are independent uniforms on integers \(0,\ldots,\ell-1\) and \(0,\ldots,d-1\). The quotient \(\Lambda/P\mathbb Z^2\) is killed by \(d\), since \(d\mathbb Z^2\subseteq P\mathbb Z^2\) by the adjugate formula. The independent uniform residues \(R_i\) mapped by the corresponding nonpivot columns have a uniform sum over \(\Lambda/P\mathbb Z^2\): the map from their residue product group is onto, since the remaining columns generate the quotient. Thus the necessary pivot congruence has probability at most \(h/d\), with zero probability if the target is outside \(\Lambda\).
+
+Given any residues satisfying that condition, multiply the equation by \(P^{-1}\). The pivot draws remain two independent integer uniforms of width \(d\ell\). The other coefficients are the nonpivot columns of \(P^\# A\) where \(P^\#=dP^{-1}\) is the adjugate matrix. These coefficients are integers of magnitude at most \(2M_*^2\). The conditional probability of the equation is at most \((d\ell)^{-2}\) times the probability that the nonpivot coarse sum lies in a translated rectangle with widths \(d\ell\). Add independent centered unit jitters to \(V_i\). The resulting sum has jittered inputs, and each output coordinate changes by at most \(NM_*^2\). Therefore it lies in the corresponding wider rectangle of width \(t'=d\ell+2NM_*^2\) whenever the original event occurs. This continuous probability is at most \((t')^2\) times the largest density of the continuous nonpivot sum plus an independent centered uniform square of side \(t'\). In fact the event is strictly inside the enlarged rectangle because the integer interval has diameter \(d\ell-1\), leaving a half-unit margin. Using an open rectangle, the convolution with its indicator is lower semicontinuous by Fatou, so its essential supremum bounds its pointwise values as well. The claimed bound follows by evaluating the normalized convolution at the center.
+
+In (12) the matrix of coefficients for that convolution is \(P^\#A\) with its two pivot columns multiplied by \(t'/(d\ell)\ge1\); use continuous width \(\ell\) in each variable. Indeed the two original pivot columns after transformation are \(d e_1,d e_2\). Increasing them increases the positive semidefinite sum of the column outer products, so cannot decrease its determinant: whiten the old positive definite sum and compare the eigenvalues of the new one with one. Also \(\det P^\#=d\) in dimension two. Accordingly (12) bounds the conditional atom by
+\[
+ \left(\frac{t'}{d\ell}\right)^2
+ \frac{2}{d\ell^2\sqrt{\det AA^\top}} .
+\]
+Multiplying by \(h/d\) and the enlargement factor bounds the original maximum atom by
+\[
+ \frac{2000000001\,h}{10^9w_*^2\sqrt{\det AA^\top}} .
+ \tag{14}
+\]
+For the numerical slack, \(d\ell\ge w_*\), \((d\ell/w_*)^{n_*}\le1+2Nd/w_*\) by the binomial-to-geometric bound, and \(t'/(d\ell)\le1+2NM_*^2/w_*\). In our application \(M_*<2048\), \(n_*<2^{19}\), \(d<2^{23}\), and \(w_*>2^{93}\). These give \(2(1+2Nd/w_*)(1+2NM_*^2/w_*)^2<2000000001/10^9\): the correction factors are bounded by \((1+2^{-50})^3\) from the displayed bounds on \(N,d,M_*,w_*\), and \(2((1+2^{-50})^3-1)<10^{-9}\) by expansion.
+
+It remains to interpret the denominator in (14). The saturated row lattice is
+\[
+ \mathcal R= \{A^\top y:y\in\mathbb R^2,\ A^\top y\in\mathbb Z^{n_*}\}
+           =A^\top\Lambda^* ,
+\]
+where \(\Lambda^*\) consists of vectors with integer inner products with all columns of \(A\). Use an integer basis of \(\Lambda\) of the form \((u,0),(v,w)\): take \(w>0\) to be the gcd of the second coordinates and find a vector with that coordinate using the Euclidean algorithm, then take the positive generator \(u\) of the first coordinates of the remaining kernel. Its determinant \(uw=h\) counts cosets by reducing the second coordinate modulo \(w\) and then the first modulo \(u\). The inverse transpose matrix is a basis of \(\Lambda^*\), of determinant \(1/h\) and denominators dividing \(h\). The embedding \(A^\top\) scales areas by \(\sqrt{\det AA^\top}\), by the Gram determinant. Thus the covolume of \(\mathcal R\) is \(\sqrt{\det AA^\top}/h\), and row vectors of this lattice reduce modulo \(q\) to the field row span of \(A\), since \(h\le d<q\).
+
+In our application the field rows annihilate the public directions. Every integral row of \(\mathcal R\) therefore annihilates them modulo \(q\), including the degree-zero direction. If any nonzero integral row had squared Euclidean norm less than \(2s_i\), its absolute coefficient sum would be at most \(2s_i-1<q\) by integrality. The degree-zero equation would make its sum zero as an integer, so its absolute coefficient sum would be even and at most \(2(s_i-1)\). This violates the deterministic moment exclusion. Therefore every nonzero row has squared Euclidean norm at least \(2s_i\). Choose a shortest nonzero row \(v_1\) in \(\mathcal R\); it is primitive in that lattice, so extends to a basis by the Euclidean algorithm on its two basis coordinates. Replace the second basis row by its difference from a nearest integer multiple of \(v_1\), giving parallel component at most \(\|v_1\|/2\). Its length is at least \(\|v_1\|\) by shortestness. The orthogonal component is thus at least \((\sqrt3/2)\|v_1\|\), making the covolume at least \(\sqrt3s_i\).
+
+#### Scalars and rank-two outputs annihilating an input table
+
+For each input layer a scalar annihilator with atom above \(c_*/w_*\) has a bounded primitive representative by the spacing argument. Its squared Euclidean norm is at least \(2s_i\), using the degree-zero parity and absolute coefficient exclusion just as for the row lattice. Thus every scalar annihilator has atom at most \(1415/(1000w_*\sqrt{2s_i})\), since in each case \(c_*<1415/(1000\sqrt{2s_i})\).
+
+For a rank-two output on any input layer, suppose its atom exceeds \(c_*/w_*^2\). Choose two independent active column directions and a nonzero scalar projection killing each in turn. Each projection has atom above \(c_*/w_*\): condition on all draws but the one on the killed column, when the other output equation fixes at most one value on its independent width-\(w_*\) box. The two projected rows are independent and remain independent after scaling to the bounded primitive integer representatives. They define the integer matrix of (14). Their field row span annihilates the table. Every integral row of its saturated lattice also annihilates the table modulo \(q\) by the denominator argument in (14). Its covolume is at least \(\sqrt3 s_i\) by the degree-zero parity and coefficient exclusion. We refine the numerical constant as follows. Write \(s=s_i\), \(C=2000000001/10^9\), and \(C'=191/100\). The cutoffs satisfy \(c_i>C'/(\sqrt3\,s_i)\) from the lower bound \(1732050807568/10^{12}<\sqrt3\) and the positive differences below. If the atom is above the cutoff, (14) gives \(\operatorname{covol}(\mathcal R)<C\sqrt3\,s/C'\). Take reduced basis rows \(a,b\) as in the preceding covolume proof. Write \(A_1=\|a\|_2^2\le A_2=\|b\|_2^2\), and let \(G\) be the Gram matrix. Its off-diagonal entry has magnitude at most \(A_1/2\). Thus
+\[
+\det G\ge A_1A_2-A_1^2/4\ge 2sA_2-s^2,
+\qquad
+A_2<\frac{s}{2}\bigl(1+3(C/C')^2\bigr)<43s/20 .
+\]
+Here the quadratic is increasing for \(2s\le A_1\le A_2\), and the final inequality follows from \(10\cdot2000000001^2<11\cdot1910000000^2\).
+
+Each nonzero integral row of the saturated lattice has absolute coefficient sum at least \(2s\). Indeed, below \(2s\) its degree-zero congruence is an equality over the integers and makes the absolute coefficient sum even, contrary to the moment exclusion. For either reduced basis row \(v\), \(v_j^2-|v_j|\le\|v\|_2^2-\|v\|_1<3s/20\). For \(s=942, 158, 28, 6\) this gives \(|v_j|\) at most 12, 5, 2, 1, respectively. Also \(G\succeq sI\), since \(A_1-|G_{12}|\ge A_1/2\ge s\) and \(A_2\ge A_1\). Thus in the cases with \(s\ne6\), whitened squared column lengths are bounded by 48/157, 25/79, 2/7, respectively, each at most \(13/40\). For \(s=6\), the squared norms of the reduced basis rows equal 12, since they are integers in \([12,12.9)\). The squared covolume is less than \(108(C/C')^2<119\). Therefore the square of the integer off-diagonal Gram entry is greater than 25, while reduction bounds its magnitude by six. Negate one row if necessary to obtain \(G_{12}=6\). Both rows and their difference have norm squared 12 and absolute coefficient sum at least 12, so their entries all have magnitude at most one. Thus any column with two nonzero entries has equal signs. Direct inversion gives \(G^{-1}=\frac1{108}\left(\begin{smallmatrix}12&-6\\-6&12\end{smallmatrix}\right)\). On the allowable columns \((0,0),(1,0),(0,1),(1,1)\) up to sign, the whitened squared length is at most \(1/9\).
+
+The squared lengths are invariant under an invertible real row transformation \(P\), since a column \(Pv_j\) uses inverse Gram matrix \((P^\top)^{-1}G^{-1}P^{-1}\). In particular they have the same values in the pivot matrix used for (14) before widening. If the two pivot columns are increased by \(\kappa=t'/(d\ell)\), the Gram matrix increases in the positive semidefinite order. Its inverse decreases in that order by whitening the original matrix and comparing the new eigenvalues with one. Each widened whitened squared length is therefore at most \(\kappa^2(13/40)\le(1+2^{-50})^2(13/40)<1/3\). This is the coefficient matrix actually used in the pivot-jitter integral.
+
+Use the stronger continuous density at its invocation in the proof of (14). The determinant of the Gram matrix remains at least the pre-widening determinant, so the same residue and width factors apply, bounded by \((1+2^{-50})^3<1+2^{-48}\). The factor multiplying the reciprocal covolume is at most
+\[
+\frac{6}{\pi}(1+2^{-50})^3
+<\frac{12000}{6283}(1+2^{-48})<\frac{191}{100},
+\]
+using \(191\cdot6283-1200000=53>1200000/2^{48}\). This gives an atom at most \((191/100)/(w_*^2\operatorname{covol}(\mathcal R))\le C'/(\sqrt3 s_i w_*^2)<c_i/w_*^2\), contradicting the assumed atom. This establishes each of the four cutoffs. The four positive differences \(10^{11}c_i s_i\cdot1732050807568-1910000000\cdot10^{14}\) are \(631723312671040\), \(25505530022240\), \(1256818716288\), \(8185021946560\).
+
+Index the 140 deterministic directions as \(h_0,\ldots,h_{139}\), in layer order. Write \(r=u\) for the search vector defined by these independent boxes and the displayed centering expression; it has no moment shifts. The public directions \(h_j\) are used solely in the independent polynomial perturbation of C7, only on the right ciphertext exponents. All prescribed completions cancel this perturbation regardless of \(\mu\). The uncentered honest integer \(u(v)\) is nonnegative and at most \(\sum_{i>0}(w_i+1)+W+2\): use \(\sum_{i>0}v_i u_i\le\sum_{i>0}u_i\) and the two half-sum roundings in \(A_0\) and \(u_0\). This upper bound is at most
+\[
+ (N+27662\cdot2560336/1048576+3570\cdot6082000/1048576+470\cdot13138620/1048576+70\cdot30647073/1048576+5\cdot30647073/1048576)g+N+31779 < H,
+\]
+as \(27662\cdot2560336/1048576+3570\cdot6082000/1048576+470\cdot13138620/1048576+70\cdot30647073/1048576+5\cdot30647073/1048576<120000\) and \(31779<120000\). Each individual box width is below \(q\), and the checked representative range inequality gives \(2H+1<q\). The centered bound below is stronger than needed for the actual search.
+
+### Lemma 4.5 for the bounded search sampler
+
+For any stack \(\mathbf W\) define \(\operatorname{gp}(\mathbf W)=\max_y\Pr[\mathbf W r=y]\) on the actual sampled integer vector \(r=u\), reducing modulo \(q\) for the matrix application. If its row space has rank \(d\), choose \(d\) independent columns, including column zero when nonzero. Fix all nonpivot draws. First solve for each selected nonhomogeneous coordinate, which are independent and have probability at most \(1/g\) each. If column zero was selected, its fixed value determines the independent diamond once the nonhomogeneous coordinates are fixed. It contributes at most \(1/W\le1/g\). If column zero vanishes, it need not be fixed. Thus \(\operatorname{gp}(\mathbf W)\le g^{-d}\) for every stack. If its row space is spanned by exterior unit vectors \(e_i\), \(i\in[N]\), the output has exactly the fibers of the corresponding exterior coordinates because each linear map factors as an injective map following that projection. These exterior coordinates are independent uniforms of width \(g\), so every supported output has probability exactly \(g^{-d}\). This proves the equality clause also for the empty span. For every \(v\) in the row space, \(v^\top r\) is a fixed linear function of the stack output, so each stack fiber is contained in one fiber of \(v^\top r\); hence \(\operatorname{gp}(v^\top)\ge\operatorname{gp}(\mathbf W)\). This supplies the full rank inequality, equality clause, and row-space inequality for the sampler, independently of whether its input Boolean vectors pass the system.
+
+For the ciphertext-specific comparison distribution write \(\operatorname{gp}_{\rm eff}(\mathbf W)=\max_y\Pr[\mathbf W t=y]\) for \(t=r+\sum_j\xi_j h_j\) in the equivalent experiment of C7. Averaging translates gives \(\operatorname{gp}_{\rm eff}\le\operatorname{gp}\). If any \(h_j\) has nonzero image, condition on the other shifts and \(r\): the output depends injectively on the remaining uniform scalar, and hence has mass at most \(1/q\). If all \(h_j\) vanish under the stack, the two output laws coincide. The joint box and Fourier proofs below bound this effective probability on rank-two and higher outputs. Neither the statement nor the proof of the preceding rank lemma uses this second distribution.
+
+### Lemma 5.5 on the whole Boolean domain
+
+For every \(v\in\{0,1\}^{N'+1}\) with \(v_0=1\), including a vector with invalid or absent binary completion, let \(c_v\) be the public center specified in search_spread. The search sampler has \(r(v)=u(v)\) on its entire support. The exact expansion in search_spread expresses \(r(v)-c_v\) as a sum of independent centered uniform draws with signs \(v_i-1/2\), the centered diamond, and a rounding correction of absolute value at most \(3/2\). The pointwise centered bound is below \(H/2\), and its second moment is at most \(\sigma_+^2\) by the variance calculation there. No shift or seed occurs in \(c_v\). These bounds are for arbitrary Boolean \(v\) and hold in particular for \(v=e_0\). For every completed witness the honest pairing identity in C7 has scalar \(r(v)\) because the separate right polynomial perturbation cancels. The hypothesis of completion is used for that pairing identity, not for the unrestricted range or second moment.
+
+In the independent-coordinate variant of the background statement, let \(r_0,\ldots,r_N\) be independent width-\(g\) uniforms and \(c_v=\lfloor (1+\operatorname{wt}(v))(g+3)/2\rfloor\). Here the floor changes the mean by at most \(1/2\) since the mean is half-integral. The mean-centered sum over the \(1+\operatorname{wt}(v)\) selected entries has variance \((1+\operatorname{wt}(v))(g^2-1)/12\). Thus its centered RMS about \(c_v\) is at most \(g\sqrt{(1+\operatorname{wt}(v))/12}+1/2\). The pointwise distance is at most \((1+\operatorname{wt}(v))(g-1)/2+1/2 < (N+1)(g+1)\le H\). If the variant is used outside the guarded construction, its original bound \(B=(N+1)(g+1)\) applies by the same inequality. This establishes both sampler cases of the background range statement.
+
+### Fourier bound for arbitrary rank-two fibers
+
+For this subsection take any fixed public seed and live offsets, independently of the box draws. The output is evaluated on the effective ciphertext mask \(t\) of C7. If a rank-two output does not annihilate all perturbation directions, its atom is at most \(1/q<\theta_c\). For outputs annihilating the directions, the shifts disappear. The proof uses the independent nonhomogeneous draws and diamond, and never assumes that the output rows are Boolean or passing.
+
+The homogeneous coordinate is a function of all nonhomogeneous draws plus the diamond. When it appears in a rank-two output, a scalar projection eliminating its column depends only on independent nonhomogeneous draws. After conditioning on all those draws in the full output, the diamond is a single independent variable in the nonzero homogeneous direction. This gives the decomposition used below.
+
+### Scalar Fourier bounds with explicit slack
+
+Let \(\delta=g/q\) and write \(x=\delta|t|\) for the least absolute integer frequency representative. The width-\(g\) factor is \(|\sin(\pi x)/(g\sin(\pi x/g))|\), with value one at zero. We use a fourth-order envelope for \(\sin y/y\) on \(0\le y\le\pi\). Put \(H_0(y)=\sin y-y\cos y\), \(K(y)=(1-4y^2/15)\sin y-(y+y^3/15)\cos y\), and \(H(y)=(1-y^2/3-y^4/45)\sin y-y\cos y\). They all vanish at zero, and
+\[
+ H_0'=y\sin y,\qquad
+ K'=(7y/15)H_0+(y^3/15)\sin y,\qquad H'=(y/3)K.
+\]
+Thus \(H\ge0\) on the interval. Dividing by \(y\sin y\) on its interior and integrating \(\cot y-1/y+y/3+y^3/45\le0\) from zero gives
+\(\sin y/y\le\exp(-y^2/6-y^4/180)\), including the endpoint by continuity. The denominator satisfies \(\sin z/z\ge1-z^2/6\) for \(0\le z\le\pi/g\) by the sine series and \(-\log(1-s)\le2s\) for \(0\le s\le1/2\) by integration. For \(x\le1\) this gives \(|\phi(t)|^a\le e^{-c_a x^2-v_a x^4}\) where
+\[
+ c_a=411a/250,\qquad v_a=27a/50 .
+\]
+Indeed \( (6283/2000)^2(1-2/2^{186})/6>411/250\) and \( (6283/2000)^4/180>27/50\), by clearing denominators. The bounds \(6283/2000<\pi<22/7\) used here and below follow by integrating the alternating series bounds for \(1/(1+t^2)\) in \(\pi=16\arctan(1/5)-4\arctan(1/239)\). Explicitly, the lower expression is \(16(1/5-1/(3\cdot5^3)+1/(5\cdot5^5)-1/(7\cdot5^7))-4/239\) and the upper expression is \(16(1/5-1/(3\cdot5^3)+1/(5\cdot5^5))-4(1/239-1/(3\cdot239^3))\). Clearing denominators places the first above \(6283/2000\) and the second below \(22/7\). To derive the identity, the double-angle formula gives \(\tan(2\arctan(1/5))=5/12\) and \(\tan(4\arctan(1/5))=120/119\). The tangent of \(4\arctan(1/5)-\arctan(1/239)\) is one by the subtraction formula. The angle is positive and below \(4/5<\pi/2\), so it equals \(\pi/4\).
+
+For \(x>1\), the concave sine lower bound on \([0,\pi/2]\) gives \(|\phi(t)|^a\le(2x)^{-a}\). Monotonicity on each positive grid bounds the normalized tail after multiplication by \(g\) by \(2^{1-a}(\delta+1/(a-1))\). The main grid sum after normalization and multiplication by \(g\) is at most the whole-line integral plus the zero-grid-point allowance \(\delta\), again by monotonicity. For the integral, \(e^{-s}\le1-s+s^2/2\) for \(s\ge0\), by integrating the second derivative bound \(e^{-s}\le1\) twice. Substitute \(s=v_a x^4\), multiply by the Gaussian and integrate. Integration by parts gives the fourth and eighth Gaussian moments relative to its integral as \(3/(4c_a^2)\) and \(105/(16c_a^4)\). Therefore
+\[
+ gF_a\le
+ \sqrt{\pi/c_a}\left(1-\frac{3v_a}{4c_a^2}+\frac{105v_a^2}{32c_a^4}\right)
+ +\delta+2^{1-a}(\delta+1/(a-1)).
+\]
+For \(a\ge28\) the last two terms sum to less than \(10^{-9}\), using \(\delta<2^{-155}\) and the worst exponent 28. The following small rational certificate supplies the scalar constants. For each row the displayed \(R\) satisfies \(R^2c_a>22/7\), and \(R(1-3v_a/(4c_a^2)+105v_a^2/(32c_a^4))+10^{-9}<M\).
+\[
+\begin{array}{c|rr}
+ a & R & M\\\hline
+ 28&2613/10000&260/1000\\
+ 37&228/1000&228/1000\\
+ 43&211/1000&2104/10000\\
+ 56&185/1000&185/1000
+\end{array}
+\]
+For an additional check on the second comparison, multiplying the left side by \(10^6\) yields numbers below \(259946,227120,210281,184513\), respectively. Each is below \(10^6 M\). These are rational comparisons using \(c_a=411a/250,v_a=27a/50\). This proves \(gF_{56}<185/1000\) directly from the width-\(g\) Fourier factor.
+
+#### Fourier moments with multiple distinct directions
+
+Let \(U\subseteq\mathbb F_q^k\) be the image of the two Fourier variables under evaluation on \(3\le k\le7\) columns of pairwise distinct directions. Projection onto every coordinate pair is an isomorphism. We bound the normalized \(a\)-th moment of the product of their absolute Fourier factors for \(9\le a\le233\). Put \(\delta=g/q\) and \(x=\delta |t|\) for the least absolute integer representative \(t\). The geometric-sum formula gives \(|\phi(t)|=|\sin(\pi x)/(g\sin(\pi x/g))|\), with value one at zero. For \(0\le y<\pi\), \(\sin y/y\le e^{-y^2/6}\). Indeed, \(\sin y-y\cos y\) has derivative \(y\sin y\ge0\), and \((1-y^2/3)\sin y-y\cos y\) has derivative \((y/3)(\sin y-y\cos y)\ge0\). Both vanish at zero. Dividing the second inequality by \(y\sin y\) and integrating yields the bound, including the endpoint by continuity. The sine series gives \(\sin z/z\ge1-z^2/6\) for \(0\le z\le 2\pi/g\). Since \(-\log(1-s)\le2s\) for \(0\le s\le1/2\), for \(x\le1\) the factor to power \(a\) is at most \(\exp(-cx^2)\), with \(c=411a/250\) because \(a\pi^2(1-2/g^2)/6>c\). The inequalities \(6283/2000<\pi<22/7\) were proved in the scalar Fourier bound above.
+
+For \(1<x<2\) the sine lower bound gives \(g\sin(\pi x/g)>3x\). For \(x\ge2\) concavity on \([0,\pi/2]\) gives \(g\sin(\pi x/g)\ge2x\). Bound each decreasing power on a positive grid by its first endpoint plus its integral divided by the step. The normalized mass outside \(x\le1\) is then at most
+\[
+ \frac2g\left[3^{-a}(2^{-155}+1/(a-1))+2^{-a}(2^{-(a+155)}+2^{-(a-1)}/(a-1))\right]
+ =\frac{T_a}{g}.
+\]
+The main part has normalized sum at most \((\delta+C)/g\), with \(C=\sqrt{\pi/c}<489/1000\) the Gaussian integral. The full normalized sum is below \(1/(2g)\), since \(\delta<2^{-155}\) and \(T_a<6/100000\) for \(a\ge9\) by bounding it at nine. For each tail coordinate drop all but it and one other coordinate. Pairwise bijective projection gives the product of the corresponding normalized one-dimensional bounds. Summing over the possible tail coordinates adds at most \(k T_a/(2g^2)\).
+
+The main part is at most \(q^{-2}\) times the Gaussian sum on \(\mathcal L=\{z\in\mathbb Z^k:z\bmod q\in U\}\), a full-rank lattice containing \(q\mathbb Z^k\). Start with a shortest nonzero vector, then repeatedly take a shortest vector in the orthogonal projection along the already chosen span. In each projected lattice a shortest vector is primitive. It extends to an integer basis because the Euclidean algorithm sends its coordinates in an integer basis to a vector with its greatest common divisor, one, in the first coordinate and zeros elsewhere. Projecting along that vector sends the remaining basis vectors to a real basis that generates the projected lattice over the integers. Lifting the chosen vectors back gives an integer basis of \(\mathcal L\).
+
+Write \(h_i\) for the positive orthogonal length at stage \(i\). Lift a shortest vector of stage \(i+1\) into stage \(i\) and subtract multiples of the stage \(i\) vector until the component in its direction is of size at most \(h_i/2\). Shortestness gives \(h_{i+1}\ge\sqrt3h_i/2\ge4h_i/5\), and \(h_1\ge1\). Put \(d_j=\prod_{i=1}^j h_i\). Its square is the sum of squares of the \(j\)-row minors of the first \(j\) integer basis columns by the Gram determinant formula. The reductions lie in a two-dimensional space. Subtract integer lifts of combinations of a maximal independent subset of the reduced columns from all other columns. These operations preserve the minors and leave at least \(j-2\) columns divisible by \(q\), so \(d_j\ge q^{j-2}\) for \(j\ge3\). For \(j=2\), if both reductions are independent, every pair minor is nonzero by the projection property. Otherwise a nonzero minor is divisible by \(q\). In the independent case there is a stronger bound. On every four indices the minors satisfy \(M_{ij}M_{uv}-M_{iu}M_{jv}+M_{iv}M_{ju}=0\) for \(i<j<u<v\), by expanding the two-column determinants. If all six minors on those rows had magnitude one, the left side would be odd. Therefore at \(k=4\) the six squared minors sum to at least \(9\).
+
+For every five rows the ten squared minors sum to at least \(24\). If all absolute minors are at least two, their sum is at least 40. Otherwise use a pair of determinant \(+1\) or \(-1\) as an integer coordinate basis in the two-column row space. The resulting pair is \((1,0),(0,1)\) and a basis change of determinant \(+1\) or \(-1\) preserves all absolute minors. Replacing each remaining row by its primitive integer vector (divide by the positive greatest common divisor) only decreases the corresponding minors. The remaining three rows have both coordinates nonzero because they are independent of both coordinate axes. Each supplies to the sum of squares its squared Euclidean norm from its minors with the two axes. The axis pair contributes one. The only primitive directions with squared norm two are \((1,1),(1,-1)\). Those of squared norm five are \((1,\pm2),(2,\pm1)\), whose mutual determinants have magnitude at least three, by the four possible slopes. All other primitive nonaxis vectors have squared norm at least ten. These elementary restrictions give the following exhaustive cases.
+
+- If both norm-two directions occur, the minor between them contributes four and the sum of their squared minors against the third row \((x,y)\) is \((x+y)^2+(x-y)^2=2(x^2+y^2)\). The axis and norm contributions give a total of \(9+3(x^2+y^2)\ge24\).
+- If exactly one norm-two direction occurs and the other two are norm five, the total is at least \(1+(2+5+5)+9+1+1=24\). If their norms squared are five and ten, the norm-ten row has coordinates of magnitude one and three, so its minor with the norm-two row has magnitude at least two. The total is at least \(1+(2+5+10)+4+1+1=24\). If the larger norm squared is above ten, it is at least thirteen, since neither eleven nor twelve is a sum of two positive integer squares. Then even three unit contributions give \(1+(2+5+13)+3=24\). When both remaining norms squared are at least ten the bound is at least \(1+(2+10+10)+3>24\).
+- If no norm-two direction occurs and at least two norm-five directions occur, the total is at least \(1+15+9+2>24\). If fewer than two norm-five directions occur the three norms squared alone sum to at least 25.
+
+At \(5\le k\le7\), sum this five-row bound over all five-row subsets. Each coordinate pair occurs in \(\binom{k-2}3\) of them. Therefore the sum over all squared minors is at least \(24\binom k5/\binom{k-2}3=(24/10)\binom k2\). It is an integer, so we use \(D_3^2=3,D_4^2=9,D_5^2=24,D_6^2=36,D_7^2=51\), with \(d_2\ge D_k\). When the two basis columns were dependent modulo \(q\), any nonzero minor is divisible by \(q\) and gives the same lower bound.
+
+A Gaussian sum along any translated line of spacing \(h\) is at most \(1+C/(\delta h)\). Integrate the bound \(1+2R/h\) on the count in a radius-\(R\) interval across Gaussian level sets. In triangular basis coordinates apply this uniform bound to each successive line. The normalized sum is at most \(g^{-2}\delta^2\prod_i(1+C/(\delta h_i))\). If \(d_2\le2^{32}\), then \(h_3\ge q/2^{32}\), and \(h_i\ge h_3/3\) for \(i\ge3\). The last at most five factors contribute at most \((1+3\cdot2^{-61})^5<1+2^{-56}\). The first two factors multiplied by \(\delta^2\) contribute at most \(C^2/d_2+3\delta+\delta^2\). If \(d_2>2^{32}\), every product of \(j\) different lengths is at least \((4/5)^{j(k-j)}d_j\), by comparing the \(r\)-th chosen index to \(r\). Each pair product is above \(d_2/10\), and each product for \(j\ge3\) is above \(d_j/15\). Expanding the product multiplied by \(\delta^2\), the pair contribution is at most \(210/2^{32}\), the terms of degree \(j\ge3\) sum to at most \(128\cdot15/g\) because \(\delta^{2-j}/d_j\le g^{2-j}\), and the remaining terms are at most \(30\delta+\delta^2\) because \(h_i\ge (4/5)^6\). With \(\delta<2^{-155}\) and \(g\ge2^{93}\), both cases give a main bound at most \(g^{-2}(\pi/(cD_k)+10^{-7})\). Add the tail and use \(\pi<22/7\). The resulting upper bound on \(g^2\) times the normalized moment is
+\[
+ A_{a,k}=\frac{22/7}{(411a/250)L_k}+10^{-7}+\frac{kT_a}{2},
+ \qquad L_k=\frac{\lfloor\sqrt{10^{12}D_k^2}\rfloor}{10^6}.
+ \tag{9}
+\]
+For \(k=2\), the normalized moment equals \(F_a^2\) by invertible projection. Dropping the quartic correction gives \(gF_a\le \sqrt{\pi/c_a}+2^{-155}+T_a\) from the one-dimensional main and tail grid bounds of this section. Since \(\sqrt{\pi/c_a}<1/2\) and \(2^{-155}+T_a<1\), the square is bounded by
+\[
+  A_{a,2}=\frac{22/7}{411a/250}+2(2^{-155}+T_a).
+\]
+Thus (9) and this expression bound all the group sizes. For later use,
+\[
+ 1000 a A_{a,k} < C_k,\qquad
+ (C_2,C_3,C_4,C_5,C_6,C_7)=(1913,1105,638,392,320,271).
+\]
+These comparisons follow from \(aT_a\le9T_9\): in the displayed formula for \(T_a\), the factors \(a/(a-1)\), \(a/3^a\), and \(a/4^a\) decrease for \(a\ge9\). Use \(9T_9<2/10000\) and \(a10^{-7}\le233/10^7\). For \(L_3,L_4,L_5,L_6,L_7\) use the lower bounds \(1732/1000,3,4898/1000,6,714/100\), respectively. For each \(k\ge3\) it suffices to compare the rational \((22/7)/( (411/250)L_k)+233/10^7+k/10000\) with \(C_k/1000\). At \(k=2\), compare \((22/7)/(411/250)+466\cdot2^{-155}+4/10000\) with \(1913/1000\). The rounded-up millionths of these six rational upper bounds, in order, are \(1912115,1104086,637663,390830,319245,268473\) or smaller. These are all below \(1000C_k\).
+
+#### Rank-two mass for the four-layer sampler
+
+All rows in this argument have zero coefficients on the homogeneous coordinate and the four tags unless explicitly considering those coordinates. Condition on a fixed seed and live offset, independent of the raw box sampler and the private perturbation amplitudes. If an output does not annihilate every perturbation direction, its atom is at most \(1/q<\theta_c\) by the uniform translation in a nonzero image direction. Otherwise the output on the nonhomogeneous coordinates is given by its coefficients on the original independent draws.
+
+The nonhomogeneous and nontag coordinates form consecutive blocks \(0,\ldots,4\), where zero means the exterior. The width on block \(i\) is \(w_i\), with \(w_0=g\) and \(w_i=W_i\) otherwise. For a row whose components vanish on all blocks above \(i<4\), its restriction to block \(i\) annihilates the next table. Indeed its evaluations on the next table's directions have contributions only from block \(i\), because both the homogeneous coefficient and the restriction to its completion block vanish. Thus the conditional scalar and rank-two bounds on block \(i\) are
+\[
+ F_i=1415/(1000w_i\sqrt{2s_i}),\qquad c_i/w_i^2,
+ \qquad (s_i)=(942,158,28,6),\qquad (c_i)=(117063590,697936085,3938353622,18378983570)/10^{11} .
+\]
+For the final block the width is \(W\). A nonzero scalar row on that block has conditional atom at most \(1/W\) by fixing all but one active draw. A rank-two output has atom at most \(1/W^2\) by fixing all but two draws on independent active columns. These two estimates do not require any final parity directions. Write \(d=1048576\) and \(r_i=d w_i/g\) for \(i=0,\ldots,4\). The four differences \(2\cdot10^6s_i r_i^2-1415^2r_4^2\) for the input layers, in order, are \(190903923934611192975\), \(190905273999763192975\), \(190904561204627192975\), \(190904043257427192975\). Their positivity gives \(F_i<1/W\). The three differences \(10^{11}(c_0r_i^2-c_i d^2)\), \(i=1,2,3\), and the last difference \(10^{11}(c_0r_4^2-d^2)\) are \(502573201159680\), \(1346456434595328\), \(1230000465155680\), \(4455755180451110\). Thus \(c_i/w_i^2\le c_0/g^2=\theta_c\) and \(1/W^2<\theta_c\).
+
+A nonzero homogeneous-zero scalar row that uses a tag column has atom at most \(1/W\). If it uses no tag, condition on all draws below its highest active block and apply the corresponding scalar estimate. Thus the same bound holds for any nonzero homogeneous-zero scalar annihilator. For a rank-two output with nonzero homogeneous column, project away that column. The projected scalar has atom at most \(1/W\); for fixed nonhomogeneous draws the second equation fixes at most one value of the independent diamond, giving atom at most \(1/W^2\). If the homogeneous column is zero but some tag column is nonzero, project away that tag and fix its draw after the same projected bound. These cases cost at most \(\theta_c\).
+
+When the homogeneous and tag columns vanish, take the largest active block. If that block has rank two, condition on the preceding draws and use its conditional rank-two bound. If it has rank one, one scalar projection kills that line. Its nonzero row is supported on earlier draws and has atom at most \(1/W\), by the scalar conclusion. After conditioning on those draws, the other equation uses the active block and has atom at most \(1/W\) by the corresponding scalar bound. The product is at most \(1/W^2<\theta_c\). Fibers of even higher rank are contained in a two-output fiber along any two independent outputs. This proves the global cutoff for the effective sampler.
+
+### Universal heavy classification for the bounded search sampler
+
+Use \(\theta=3/(4g)\) in the bounded sampler. Rank at least two gives \(\operatorname{gp}\le g^{-2}<\theta\) by the unrestricted rank lemma. For a rank-one space take a generator \(v\). A nonzero homogeneous coefficient gives mass at most \(1/W\) by conditioning on all nonhomogeneous draws and fixing the diamond. If the homogeneous coefficient is zero and a widened coordinate appears, conditioning on other coordinates gives mass at most \(1/W_1\) since this is the smallest widened width. Both are below \(\theta\) by the chosen widths. Hence a heavy generator is supported only on exterior coordinates.
+
+If four or more exterior coefficients are nonzero, Fourier inversion and Hölder with four factors give mass at most \(F_4\). To evaluate this bound, the sum of two independent uniform variables on \(\{0,\ldots,g-1\}\) has counts \(1,2,\ldots,g-1,g,g-1,\ldots,1\). Their absolute differences are less than \(q\). Thus \(g^4 F_4=g^2+2\sum_{i=1}^{g-1} i^2=(2g^3+g)/3\), using the finite sum of squares, which follows by telescoping \((i+1)^3-i^3=3i^2+3i+1\). It follows that \(F_4\le3/(4g)\) because \(g\ge2\). A heavy generator has support at most three.
+
+For any pair in that support divide the two coefficients by the first and call the ratio \(\alpha\ne0\). Conditioning on the other exterior coordinates shows that some equation \(x+\alpha y=z\) on two width-\(g\) consecutive boxes has more than \(3g/4\) solutions, since otherwise no atom exceeds \(\theta\). The selected \(x\) values and the selected \(y\) values are both sets of that many distinct integers in intervals of length \(g\), because either coordinate determines the other. Each set contains adjacent integers: a subset with no adjacent members has size at most \(g/2\) since \(g\) is even. Adjacency of \(y\) implies that the signed representative of \(\alpha\) has magnitude at most \(g-1\), by subtracting the two solutions. Adjacency of \(x\) gives the same bound on the signed representative of \(\alpha^{-1}\). Their integer product is congruent to one modulo \(q\) and has magnitude at most \((g-1)^2<q-1\) by \(g<2^{98}\), \(q>2^{253}\). Thus the product is one as an integer, so \(\alpha=\pm1\). Normalize by one nonzero coefficient. It follows that a heavy line has a generator \(x\) with at most three nonzero entries, all exterior and equal to \(+1\) or \(-1\). Its Euclidean norm is at most \(\sqrt3<2\). For effective atoms, averaging translations shows that heavy implies this same bounded-sampler classification. Expansion along \(1,T\) preserves fiber probabilities for both masks, as proved in msis_bound, so it gives the same rank and existence statement for every relative stack.
+
+## Amendment search_spread
+
+Set \(\sigma_+=g\sqrt{(N+27662\cdot6555320432896/1099511627776+3570\cdot36990724000000/1099511627776+470\cdot172623335504400/1099511627776+70\cdot939243083467329/1099511627776+8\cdot939243083467329/1099511627776)/48}+2\) and
+\[
+ {\rm search\_spread}=\left(\frac{20}{37}\left(\frac{16517995}{10^7}\sqrt{\sigma_+}+2\frac{129879}{100000}\sqrt{W/2}\right)\right)^2,\qquad W=30647073g/1048576.
+\]
+For the centered anchor with completed Boolean vector \(v\), let \(\mu_i=(w_i+3)/2\), \(\mu_\diamond=(W+3)/2\), and subtract the public integer
+\[
+ c_v=\left\lfloor A_0+\mu_\diamond+
+               \sum_{i>0}(v_i-1/2)\mu_i\right\rfloor.
+\]
+For every internal Boolean \(v\) with \(v_0=1\), the centered integer \(X=u(v)-c_v\) is the sum of centered independent box draws with coefficients \(v_i-1/2\), the centered diamond with coefficient one, and an absolute rounding correction of at most \(3/2\). Before rounding its variance is bounded by
+\[
+ \frac{g^2}{48}\bigl(N+27662\cdot6555320432896/1099511627776+3570\cdot36990724000000/1099511627776+470\cdot172623335504400/1099511627776+70\cdot939243083467329/1099511627776+8\cdot939243083467329/1099511627776\bigr)
+     =\frac{g^2}{48}(N+27662\cdot6555320432896/1099511627776+3570\cdot36990724000000/1099511627776+470\cdot172623335504400/1099511627776+70\cdot939243083467329/1099511627776+8\cdot939243083467329/1099511627776)
+\]
+from the uniform interval variance \((w^2-1)/12\). Hence its root mean square is at most \(\sigma_+\). Deterministically it is at most \(\sum(w_i-1)/4+(W-1)/2+3/2<H/2\) by the formula for \(H\) in Bsearch. Condition on the seed, the completed input and the first-source values used to select the decoding branch. The integer box and diamond draws retain their independent laws under this conditioning. The completed witness cancels every public moment shift, so this is the actual centered log in the group.
+
+### Quantitative comparison with the Gaussian law
+
+Smooth the centered log before rounding by adding an independent centered continuous uniform of width one to each discrete box or diamond before its signed coefficient. Conditional on the discrete draws, the jitter has mean zero. Each smoothed draw is uniform on the continuous interval of its original width. Let \(\sigma_0^2=g^2(N+27662\cdot6555320432896/1099511627776+3570\cdot36990724000000/1099511627776+470\cdot172623335504400/1099511627776+70\cdot939243083467329/1099511627776+8\cdot939243083467329/1099511627776)/48\) be the variance of the result. The coefficients count the completion draws, the four ordinary tags, and the diamond with four times the variance of an ordinary tag. The variance weight at denominator \(1099511627776\) has numerator \(898455094710753582\), between \(48\cdot130^2\cdot1099511627776\) and \(48(13099/100)^2\cdot1099511627776\). Thus \(130g<\sigma_0=\sigma_+-2<131g-2\) using \(g>2^{93}\) and \(\sigma_+/\sigma_0<1+1/200000\) because \(2/\sigma_0<1/200000\).
+
+Divide the smoothed centered sum by \(\sigma_0\) to obtain \(Y\), with \(\sum_i a_i^2=3\) for its independent normalized uniform half-widths. Since \(130g<\sigma_0\) by squaring its formula, the diamond has half-width at most \(30647073/(2097152\cdot130)<7/60\), and every ordinary draw has half-width at most half of this because it has width at most \(W\) and is multiplied by \(1/2\). All \(N\) exterior draws have half-width \(a_e=g/(4\sigma_0)\) with \(1/524<a_e<1/520\).
+
+Write \(\psi(t)=\mathbb E\cos(tY)=\prod_i\sin(a_i t)/(a_i t)\), using symmetry and independence. For \(0\le t\le14\), every \(a_i t\le49/30\). The sine series gives \(\sin y/y\ge1-y^2/6\), while \(\log(1-s)\ge-s-s^2\) for \(0\le s\le1/2\), since the difference has derivative \((s-2s^2)/(1-s)\ge0\) and vanishes at zero. Together with the scalar Fourier upper sine bound proved above this yields
+\[
+ e^{-t^2/2-t^4/8000}\le\psi(t)\le e^{-t^2/2}.
+\]
+Indeed \(\sum_i a_i^4/36=[N+27662(2560336/1048576)^4+3570(6082000/1048576)^4+470(13138620/1048576)^4+70(30647073/1048576)^4+20(30647073/1048576)^4]g^4/(36\cdot256\sigma_0^4)<1/8000\). Consequently \(|\psi(t)-e^{-t^2/2}|\le(t^4/8000)e^{-t^2/2}\) on this interval. For \(14<t\le\pi/a_e\) retain just the exterior factors and bound them by \(\exp(-Na_e^2 t^2/6)\le\exp(-t^2/6)\), from \(N=391693\) and \(a_e>1/524\). Beyond \(\pi/a_e\) they give \((a_e t)^{-N}\), since the sine numerator is at most one. The integral of the latter bound is \(\pi^{1-N}/(a_e(N-1))<10^{-30}\). The first tail and the Gaussian tail together integrate to at most \(2e^{-196/6}/(14/6)<10^{-12}\) by \(t^2/6\ge(14/6)t\) there, with \(e>5/2\). For the tail integrals weighted by \(1/t^2\) the same upper bounds hold. The Gaussian moments from integration by parts and \(\sqrt{\pi/2}<63/50\) now give
+\[
+ \int_0^\infty|\psi(t)-e^{-t^2/2}|\,dt<1/2100,\qquad
+ \int_0^\infty \frac{|\psi(t)-e^{-t^2/2}|}{t^2}\,dt<1/6200.
+\]
+
+Let \(Z\) be standard normal. For any continuous compactly supported \(h\), the first integral implies
+\[
+ |\mathbb E h(Y)-\mathbb E h(Z)| \le \frac{1}{2100\pi}\int_{\mathbb R}|h(x)|\,dx .
+\]
+To see this without any inversion assumptions on \(h\), add independent normal noise of standard deviation \(\epsilon>0\) to each law. The smoothed density is the expectation of the translated Gaussian density, whose Fourier integral converges absolutely. Interchanging expectation with that integral gives the density difference bounded uniformly by \((1/\pi)\int_0^\infty|\psi(t)-e^{-t^2/2}|\,dt\), since the smoothing multiplies by \(e^{-\epsilon^2 t^2/2}\). Dominated convergence against the bounded continuous \(h\) as \(\epsilon\) tends to zero gives the inequality. The standard normal transform used here follows by differentiating its integral in \(t\) and integrating by parts to obtain derivative \(-t\) times the transform, with initial value one.
+
+For the absolute mean, \(\int_0^\infty(1-\cos(tx))\,dt/t^2=C|x|\) by substitution, with \(C\) finite and positive. Taking a standard normal input and interchanging nonnegative integrals gives \(C\sqrt{2/\pi}=\int_0^\infty(1-e^{-t^2/2})dt/t^2=\sqrt{\pi/2}\), the second equality by integration by parts. Thus \(C=\pi/2\), and the second comparison integral implies \(|\mathbb E|Y|-\sqrt{2/\pi}|<2/(6200\pi)\). The bounds on \(\pi\) in the scalar Fourier section give
+\[
+ 7977/10000<\sqrt{2/\pi}<7981/10000,
+\]
+by squaring and clearing denominators. The resulting upper bound on \(\mathbb E|Y|\) is \(7981/10000+2/(6200\pi)\). Jensen applied conditionally on the discrete draws and the at most \(3/2\) rounding correction bound \(\mathbb E|X|\) by \(\sigma_0(7981/10000+2/(6200\pi))+3/2\). Using \(\pi>3\) and \(\sigma_0>130g>2^{100}\), this is at most \((7983/10000)\sigma_+\).
+
+The two later searches use increments \(X_j=u_{b_j}-\lfloor(W+3)/2\rfloor\) at the first two tag coordinates. Each is uniform in a centered box of even width \(W\), with absolute mean \(W/4\) and magnitude at most \(W/2\). For width \(2m\), the centered support is \(1-m,\ldots,m\) and the sum of the magnitudes is \(m^2\). The anchor and increments need not be independent. Because the preliminary search always returns the exact anchor, the later log arguments equal these draws for every run. Their unconditional marginal bounds suffice.
+
+### Ordinary signed search at three scales
+
+For the anchor set \(R_0=\sigma_+\). For both increments set \(R_1=R_2=293W/1000\). The preceding variance bound gives anchor RMS at most \(R_0\). Each centered increment is uniform on \(1-W/2,\ldots,W/2\), with absolute mean \(W/4\) and mean-square value \((W^2+2)/12\): its variance is \((W^2-1)/12\) and its mean is \(1/2\). Thus its RMS is at most \(293W/1000\), as can be seen by multiplying by \(12\) and using \(W>2^{96}\). The \(L^2\) triangle inequality bounds the RMS of the sum of the three recovered magnitudes by \(R_0+2R_1\). It is strictly below the declared spread. Put \(x=\sqrt{R_1/R_0}>15/100\) since \(R_1>4g\) and \(R_0<131g\). The square root of the declared spread divided by \(\sqrt{R_0}\) is \(a+2bx\), with \(a=(20/37)(16517995/10^7)>89/100\) and \(b=(20/37)(129879/100000)\sqrt{500/293}>91/100\) by squaring. Thus
+\[
+ (a+2bx)^2-1-2x^2
+   =(a^2-1)+4abx+(4b^2-2)x^2
+   >(89/100)^2-1+4(89/100)(91/100)(15/100)>0.
+\]
+This proves the needed spread bound for the actual sum of the three recovered magnitudes.
+
+### Midpoint traversal for the two increments
+
+Each increment \(x\) is uniform on the \(W\) consecutive integers \(1-W/2,\ldots,W/2\) with \(A=W/2\), conditional on the first-source selector. Put $U=21/25$ and $b=\lfloor\sqrt{A/U}\rfloor>2^{48}$, so $Ub^2\le A<U(b+1)^2$. Use babies $iP$ for $0\le i\le b+1$. From giant ordinal zero alternate centers $2bi$ and $-2(b+1)i$, positive first at each $i$. Giant $c$ stores the sign class of $Q-cP$. Check new insertions across lists and compare giants only at distinct centers. A baby match gives $c\pm i$ and opposite giant values give $(c+c')/2$. The full signed equality and the final group check use the native verification below. For positive centers use cells with integer offsets \([-b,b-1]\), for negative centers use \([-b-1,b]\), and for zero use \([-b-1,b-1]\). They partition the integers and every absolute offset is at most \(b+1\). The valid bounded log is unique by $2H+1<q$.
+
+At normalized giant time $u\le U$ use baby radius $h(u)=7u/8$ through $8/11$, then $h(u)=1/5+3u/5$. Insert giant $j$ at $j/b$ and baby $i$ at the first time $i/b\le h(u)$, with babies first at ties. At $U$ finish the giants through ordinal $\lceil Ub\rceil+8$, then insert the remaining babies. The nearest same-sign center has ordinal at most $|x|/b+2<Ub+4$, and residual at most $b+1$. Thus the terminal sweep covers the support. At most 12 terminal entries exceed the two axes. The same schedule is used for both increments.
+
+At a prefix containing indices through $bu,bh$, where $0\le u\le U$, $0\le h\le1$, the ordinary signed cells cover probability at least $uh/U-16/b$. Take $\max(0,\lfloor(bu-7)/2\rfloor)$ centers on each side and the half-open integer intervals of radius $\lfloor bh\rfloor$ there. These intervals are disjoint. Their farthest endpoint has absolute value at most $(bu-7)(b+1)+b\le Ub^2-5b$, so they lie strictly inside the support. If $bu\ge9$ and $bh\ge1$ they contain at least $2(bu-9)(bh-1)$ integers. After division by $W$ the deficit from $uh/U$ is at most $(9+U)/(Ub)+2/b<16/b$, using $b^2/W\ge(1-2/b)/(2U)$. For smaller axes the asserted lower bound is nonpositive.
+
+For positive odd $d$ and $j\ge1$, pair positive giant index $d+j$ with negative index $j$, then interchange those indices. Their midpoint targets are $db-j$ and $-d(b+1)-j$. If $2(d+j)+2\le bu$ and $j<b(1-h)-2$, the pairs have arrived. Here $j<b/2$. The targets have nearest same-sign center distance at least $b-j$, hence are outside all radius-$bh$ ordinary cells. The opposite sign centers are no closer. Both magnitudes are at most $(d+j)(b+2)\le Ub^2/2+Ub<A-1$. Offsets $0<j<b/2$ give distinct integers within each sign and never cross zero.
+
+Define $G(z,v)=z^2/2$ for $v\ge z$, and $zv-v^2/2$ for $0\le v<z$, the area of $t,w\ge0$ with $t+w\le z,w\le v$. The rectangles $[d-1,d+1)\times[j-1,j)$ tile the quadrant. In scaled coordinates each has area $2/b^2$, which accounts for two targets. The region $t+w\le(u/2-4/b)_+$ and $w\le(1-h-3/b)_+$ lies in qualifying rectangles up to zero-area boundaries, since the sample indices satisfy $d/b\le t+1/b,j/b\le w+1/b$. Both partial slopes of $G$ are at most $1/2$ here, so this erosion loses at most $7/(2b)$. Together with $b^2/W\ge(1-2/b)/(2U)$ and $G\le U^2/8$, the additional probability is at least $G(u/2,1-h)/(2U)-4/b$.
+
+Write $S(u,h)=1-uh/U-G(u/2,1-h)/(2U)$. Before a regular event $(u,h(u))$, all $j<bu$ and $i<bh(u)$ precede it despite ties. Apply disjoint coverage at $((u-1/b)_+,(h-1/b)_+)$, vacuous if either axis erodes to zero, since then $u\le8/(7b)$ on the regular schedule. For terminal baby \(i\le b\), the giants of the planned subprefix and all babies through \(i-1\) precede it. Apply coverage at \((U,(i-1)/b)\) for \(i\ge1\), and bound the difference from \(S(U,i/b)\) by \(2/b\) using the slope in the baby radius. Baby zero occurs in the main schedule at time zero. Thus each event in the uninterrupted order is needed with probability at most $S+24/b$ by the $20/b$ coverage error and the two slope bounds of two.
+
+Sum giants on the $1/b$ mesh in $u$, babies through $b$ on the mesh in $h$ with $u=U$ after $h(U)$. Composed slopes are below 4 and 6 by the forward and inverse slopes $7/8,5/3$. Full cells cost at most slope$/b$ each, plus two units for the giant zero endpoint and partial cell. Mesh error is below 12. Charge up to 12 extras in full, including giants past $\lfloor Ub\rfloor$ and baby $b+1$. The expected count is at most $b\int S(du+dh)+24(2b+12)/b+24<b\int S(du+dh)+256$.
+
+For the first segment the integrand in $u$ is $(15/8)(1-15u^2/(16U))$. On $[8/11,U]$ it is $(8/5)(1+(4-16u-9u^2)/(25U))$. For the final segment from $h(U)$ to 1 it is $1+1/(4U)-1/4-(3/4+1/(2U))h+h^2/(4U)$ in $h$. Primitives are $(15/8)(u-5u^3/(16U))$, $(8/5)(u+(4u-8u^2-3u^3)/(25U))$ and $(3/4+1/(4U))h-(3/8+1/(4U))h^2+h^3/(12U)$. At the given limits $0,8/11,U$ and $h(U)=88/125,1$, the differences are $10205/9317$, $129888016/2183671875$, $1395011/39375000$. Their sum is $I=20620561/17325000$. The squared comparison
+\[
+ U(12987/10000)^2-I^2=166454182817/1200622500000000>0
+\]
+gives the expected primary count $(12987/10000)\sqrt{W/2}+256$ for each of the two increments. Each increment has this uniform marginal law, even though it can be correlated with the anchor. The anchor uses the same midpoint indices with its own schedule.
+
+### Local probabilities for exact anchor midpoints
+
+Let \(K=\sum_{i>0}(2v_i-1)u_i\) be the integer sum of nonhomogeneous signed boxes at the completed anchor \(v\). Its centered continuous counterpart, obtained after independently adding centered width-one jitters before taking the signs, has variance
+\[
+ s_0^2=\sum_{i>0}w_i^2/12=4\sigma_0^2-W^2/3
+      =g^2 S/(48d^2).
+\]
+Here \(d=1048576\), \(S=4R_{\mathrm{var}}-16r_4^2\) where \(r_4\) is the numerator of the widest ratio \(W/g\), and \(R_{\mathrm{var}}\) is the displayed variance numerator at denominator \(d^2\). Thus \(S=3578792489507537064\). In particular \(s_0>2^{100}\) and \(s_0<2\sigma_+\). Write \(\mu_K=\mathbb E K\), and let \(\phi_K(t)\) be the real characteristic function of \((K-\mu_K)/s_0\). Uniform boxes are symmetric about their means. Integrating the individual integer frequencies over one period yields the exact grid identity
+\[
+ s_0\Pr[K=k]=\frac{1}{2\pi}\int_{-\pi s_0}^{\pi s_0}
+                e^{-it(k-\mu_K)/s_0}\phi_K(t)\,dt.
+\]
+
+With \(a_i=w_i/(2s_0)\) and \(z=t/(2s_0)\), each characteristic factor is \(\sin(a_i t)/(w_i\sin z)\). Its continuous counterpart is \(\sin(a_i t)/(a_i t)\). We have \(\sum_i a_i^2=3\), and \(a_i<1/14\) since \(2s_0> (398/100)\sigma_0\) and \(W/\sigma_0<27/100\) by the displayed width and variance. At \(0\le t\le14\), all \(|a_i t|<1\). Thus the sine and logarithm bounds give the continuous characteristic product between \(e^{-t^2/2-t^4/16000}\) and \(e^{-t^2/2}\). Indeed its fourth coefficient is \(\sum_i a_i^4/36=V_{\mathrm{ord},4}g^4/(36\cdot16d^4s_0^4)\), where
+\[
+ V_{\mathrm{ord},4}=d^4[N+27662(2560336/1048576)^4+3570(6082000/1048576)^4+470(13138620/1048576)^4+74(30647073/1048576)^4].
+\]
+The cross-multiplied difference \(36\cdot16S^2-16000\cdot48^2V_{\mathrm{ord},4}=4213094164323149797835698007492039479296\) is positive.
+
+The discrete denominator supplies the factor \((z/\sin z)^{423469}\). For \(0\le t\le14\), \(\log(z/\sin z)\le z^2/3\) by \(\sin z/z\ge1-z^2/6\) and \(-\log(1-x)\le2x\) for \(0\le x\le1/2\). With \(s_0>2^{100}\) and fewer than \(2^{19}\) summands, the logarithm of this factor is below \((49/3)2^{-181}<2^{-176}\). The factor differs from one by less than \(2^{-160}\) using \(e^x\le1+2x\) for such \(x\). It follows that \(|\phi_K(t)-e^{-t^2/2}|\le (t^4/16000)e^{-t^2/2}+2^{-160}\) there.
+
+For \(14<t\le\pi/a_e\) with \(a_e=g/(2s_0)\), each of the \(N\) exterior factors is bounded by \(\exp(-(a_e t)^2(1-2/g^2)/6)\): the numerator uses the sine bound on \([0,\pi]\) and \(z\le\pi/g\) controls its discrete denominator as just shown. We have \(a_e>1/524\) since \(s_0<2\sigma_0<2\cdot131g\), and \(N(1-2/2^{186})/(6\cdot524^2)>1/10\) by rational multiplication. Thus the product is at most \(e^{-t^2/10}\). For \(\pi/a_e<t\le\pi s_0\), \(\sin z\ge2z/\pi\) by concavity, so the exterior product is bounded by \((\pi/(2a_e t))^N\). Its integral to infinity is \(2^{-N}\pi/(a_e(N-1))<10^{-30}\). Both earlier tails, including the Gaussian tail, contribute less than \(2e^{-196/10}/(14/10)<10^{-7}\), since \(t^2/10\ge(14/10)t\) there and \(e>5/2\). These bounds and the Gaussian Fourier integral put the pointwise inversion error below \(1/10000\): the positive half integral is below \(3(63/50)/16000+14\cdot2^{-160}+10^{-7}+10^{-30}<3/10000\), and \(\pi>3\). Thus for \(y=(k-\mu_K)/s_0\),
+\[
+ s_0\Pr[K=k]\ge \frac{199}{500}(1-y^2/2)-\frac1{10000},
+\]
+using the Gaussian density lower bound when \(1-y^2/2>0\) and nonnegativity otherwise.
+
+Fix an integer target \(x\). Write \(M=A_0+\mu_\diamond+\mu_K/2\) and \(c_v=\lfloor M\rfloor\). Conditional on the diamond value, the two preimages under \(X=A_0-c_v+u_\diamond+\lceil K/2\rceil\) are \(k_j=2(x+c_v-A_0-u_\diamond)-j\), for \(j\in\{0,1\}\). Thus
+\[
+ k_j-\mu_K = 2x+2(c_v-M)-j-2(u_\diamond-\mu_\diamond).
+\]
+The diamond is independent of \(K\). In the square of this displacement the cross term with the diamond therefore has mean zero. For each \(j\), the mean square over the diamond is at most \((2|x|+3)^2+(W^2-1)/3\), since \(|2(c_v-M)-j|<3\) and the diamond has variance \((W^2-1)/12\). The pointwise lower bound supplied by lattice inversion holds for every preimage, including those where its polynomial right side is negative. Averaging it with this mean-square bound gives the required unconditional lower bound.
+
+### Midpoint traversal for the anchor
+
+Put $A_*=131/100$, $a=\sqrt{A_*\sigma_+}$, and $b=\lceil a\rceil+1$. Use the same signed strides and baby indices $0,\ldots,b+1$ as for the increments. Retain the giant cells meeting $[-\lceil H/2\rceil,\lceil H/2\rceil]$, which contains the anchor by the deterministic bound \(|X|<H/2\) proved above. The exact entry and match ranges are verified in the native ledger below. Write $r_s=43/40$, $U_s=1/r_s=40/43$, and $h(u)=\min(r_su,1)$ for $u\ge0$. Schedule baby $i$ at time $\min(i/b,1)/r_s$ and giant $j$ at time $j/b$, preferring babies on ties. Both extra baby indices are placed at $U_s$. Keep the giant table until the baby list ends, with both comparison types active before that point.
+
+Count only primary insertions here. Fix the full scheduled prefix and outward tail with no stopping. Let $C_0(X)$ be the position by which both entries of the nearest ordinary cell match for target $X$ have been inserted. The actual primary traversal is a prefix of this list, and finishes by $C_0(X)$, because it verifies that match on arrival. A verified earlier match makes its prefix shorter. Comparisons and adaptive work are charged independently below.
+
+For the selected ordinary center let \(I\) be the absolute residual, \(J\) the ordinal, \(x=\min(I/b,1)\), \(u=J/b\), \(v=\max(u,x/r_s)\), and \(H(x,u)=h(v)+v\). Both entries arrive by \(v\), giving \(C_0\le bH+18\) including floors and the extra babies. \(H\) is increasing and 2-Lipschitz in \(x\), with nonconstant slope \(1+1/r_s\). Condition on selector and ordinary draws: the independent diamond gives a uniform interval of \(W\) integers. In a full center cell the signed residual is uniform on \(-m,\ldots,m-1\) with \(m=b\) or \(b+1\). Its absolute value is dominated by \(mU+1\) for uniform \(U\in[0,1]\), since the discrete CDF at \(y\in[0,m)\) is \((2\lfloor y\rfloor+1)/(2m)\ge\max(0,(y-1)/m)\). Then \(x\) is dominated by \(\min(1,U+2/b)\); the full-cell conditional mean of this same \(C_0\) is at most \(bf(u)+22\), \(f(u)=\int_0^1 H(x,u)\,dx\).
+
+At most four cells are incomplete, at zero or the uniform interval ends, with probability at most $4(2b+2)/W$. If the planned hit is at or before baby table fill, $C_0$ is at most $3b$ including endpoint indices (as $U_s<1$ and $b>2^{48}$). After fill the bound with $f(u)=1+u$ holds pointwise. The excess at the incomplete cells is therefore at most $24b(b+1)/W<3000$ since $a^2/W<15$, $b\le a+2$ and $W>2^{96}$.
+
+For a complete cell define \(f(u)=\int_0^1 H(x,u)\,dx\). For \(u\le U_s\), split at \(x=r_su\). Below this split \(H=(1+r_s)u\); above it \(H=(1+1/r_s)x\). Hence
+\[
+ f(u)=(1+r_s)r_su^2+(1+1/r_s)(1-r_s^2u^2)/2
+=(1+1/r_s)/2+r_s(1+r_s)u^2/2.
+\]
+For \(u\ge U_s\), \(v=u\) for all \(x\) and \(f(u)=1+u\). Both pieces give \(1+1/r_s\) at the join. It is increasing and $(1+r_s)$-Lipschitz. The nearest-center bound $J\le |X|/b+2$ gives $bf(J/b)\le bf(|X|/a^2)+2(1+r_s)$ since $b\ge a$. The bound $f(u)\le2+u$ and $\mathbb E|X|\le\sigma_+$ give $\mathbb E f(|X|/a^2)<3$. Replacing the exterior $b$ by $a$ costs at most six, and replacing $X$ by the centered sum $S$ costs less than one by $|X-S|<2^{18}$ for the centered, smoothed sum \(S=\sigma_0Y\); multiplying its normalized difference by \(a(1+r_s)/a^2\) is smaller than one and the Lipschitz bound. The total absolute change from replacing \(X\) by the smoothed \(S\) is at most \(3/2+(N+31772+4)/4+1/2<2^{18}\), since the ordinary boxes carry coefficients of magnitude \(1/2\) and the diamond carries coefficient one. All the additive allowances so far are below 4096.
+
+For every \(v\ge0\), the identity \((|x|-v)_+=(|x-v|+|x+v|)/2-v\) and the absolute-moment cosine integral bound the difference of its expectations under \(Y\) and a standard normal \(G\) by \(2/(6200\pi)<1/9000\). Indeed shifting by \(v\) multiplies the symmetric characteristic functions by a cosine of magnitude at most one in that identity. Since \(\sigma_0\le\sigma_+\), \(f(|S|/a^2)\le f(|Y|/A_*)\). Integrating the explicitly piecewise derivative of \(f\) gives
+\[
+ f(u)-f(0)=\int (u-v)_+\left[r_s(1+r_s){\bf 1}_{[0,U_s]}(v)\,dv-r_s\,\delta_{U_s}(dv)\right].
+\]
+The total variation is \(1+2r_s\); taking \(u=|Y|/A_*\) or \(|G|/A_*\) shows that the Gaussian replacement adds at most \((1+2r_s)/(9000 A_*)\).
+
+Write \(\alpha=(1+1/r_s)/2\), \(\beta=r_s(1+r_s)/2\), and \(R=A_*U_s=262/215\). With \(F=\Pr(|G|\le R)\) and \(\varphi\) the normal density, its centered derivative \(\varphi'(x)=-x\varphi(x)\) gives the respective truncated moments \(F-2R\varphi(R)\) and \(2\varphi(R)\) by integration by parts. Applying the two pieces yields
+\[
+\begin{aligned}
+\mathbb E f(|G|/A_*)&=\alpha F+\frac{\beta}{A_*^2}(F-2R\varphi(R))+(1-F)+\frac{2}{A_*}\varphi(R)\\
+ &=1+\left(\frac{83}{86}-1+\frac{3569}{3200}\frac{10000}{17161}\right)F
++\frac{1-r_s}{A_*}\varphi(R)\\
+ &=1+\frac{3630743}{5903384}F-\frac{15}{262}\varphi(R).
+\end{aligned}
+\]
+Set \(y=R^2/2\). Taylor's formula with the signed exponential remainder gives
+\[
+ F \le \frac{2R}{\sqrt{2\pi}}\sum_{j=0}^{10}\frac{(-y)^j}{(2j+1)j!},
+ \qquad
+ \varphi(R)\ge \frac{1}{\sqrt{2\pi}}\sum_{j=0}^{11}\frac{(-y)^j}{j!}.
+\]
+For the first inequality integrate the even-degree upper polynomial in \(x^2/2\) from zero to \(R\); the second uses the odd-degree lower polynomial. Squaring using \(6283/2000<\pi<22/7\) shows
+\(250659/100000<\sqrt{2\pi}<250714/100000\).
+Substituting \(R=262/215\) in the rational expressions gives the bounds
+\[
+ F<777025/10^6,\qquad \varphi(R)>189820/10^6.
+\]
+For explicit finite arithmetic the first ratio uses \(t_{10}=1\), \(t_j=1-y(2j+1)t_{j+1}/((j+1)(2j+3))\) for \(j=9,\dots,0\), with \(2R t_0/(250659/100000)<777025/10^6\). The second uses \(u_{11}=1\), \(u_j=1-y u_{j+1}/(j+1)\) for \(j=10,\dots,0\), with \(u_0/(250714/100000)>189820/10^6\). These rational comparisons follow by multiplying by the positive powers of \(215\), \(2\), and the factorial denominators. Using \(1144552/10^6<\sqrt{A_*}<1144553/10^6\), verified by squaring, the coefficient multiplying \(\sqrt{\sigma_+}\) before the extra giant matches is at most
+\[
+ U'=\frac{1144553}{10^6}
+ \left(1+\frac{3630743}{5903384}\frac{777025}{10^6}
+       -\frac{15}{262}\frac{189820}{10^6}
+       +\frac{1+2r_s}{9000 A_*}\right)
+ <\frac{16794}{10000}.
+\]
+This last rational comparison is by cross multiplication.
+
+Take $X=db-j$ or $X=-d(b+1)-j$ for odd $d>0$ and $j>0$, with positive and negative giant indices $(d+j,j)$ and $(j,d+j)$, respectively. Put $v=(d+j)/b$, $w=j/b$, $A'=83/43$, $C'=83/20$ and $F_*=(A'-C'v-A'w)_+$. For $v<20/43+2/b$, $w<1/3$, the saving from $C_0$ is at least $(bF_*-9)_+$. If $bF_*>9$, then $2v<U_s-4/b$. Both giant ordinals are at most $2(d+j)+1$ and precede table fill. Their centers are retained since the first $b+1$ ordinals have magnitude below $3b^2<H/2$. Their midpoint is $X$. Through the later giant the two floor counts give at most $bC'v+6$ insertions, so traversal stops by then. The ordinary hit waits for a baby of index at least $b-j$. Adjacent same-sign centers around $db$ or $-d(b+1)$ are spaced by $2b$ or $2(b+1)$, and opposite-sign centers are no closer. Baby $b-j$ arrives at $(1-w)/r_s<U_s$, through at least $bA'(1-w)-3$ insertions with babies first at ties. Thus both counts use the order defining $C_0$. The targets are distinct, since $0<j<b/3$ and consecutive odd $d$ shift the midpoints by at least $2b$ within each sign.
+
+For those target integers \(|X|\le db+b\), and write \(t=d/b\). Here \(s_0>1.99\sigma_+\) since \(10000S\,2^{196}>199^2R_{\mathrm{var}}(2^{98}+1)^2\) and \(2/\sigma_0<2^{-98}\). Expanding \(b^2\le(\sqrt{(131/100)\sigma_+}+2)^2\) gives \(b^2<(1311/1000)\sigma_+\), using \(\sigma_+>2^{99}\). Hence \(2b^2/s_0<2622/1990<33/25\). Also \((2b+3)/s_0<2^{-40}\) by the same upper bound on \(b\) and lower bounds on \(s_0,\sigma_+\). Squaring the displayed exact variance gives \(W/s_0<1/7\). Since \(t\le20/43+2/b<1/2\), the preceding mean-square estimate for either adjacent preimage, divided by \(s_0^2\), is at most
+\[
+ ((33/25)t+2^{-40})^2+1/147 < (33t/25)^2+1/140 .
+\]
+Indeed the additional square cross term is smaller than \(2^{-38}<1/140-1/147\). The two preimages are disjoint, so each target has mass at least \(2\ell(t)/s_0\ge\ell(t)/\sigma_+\), where
+\[
+ \ell(t)=\frac{199}{500}\left(1-\frac12\big((33t/25)^2+1/140\big)\right)-\frac1{10000}.
+\]
+The polynomial is positive and below \(2/5\) on this range and its derivative has magnitude below \((2/5)(33/25)^2/2<1/2\).
+
+Use the area-two rectangles $[d-1,d+1)\times[j-1,j)$ indexed by positive odd $d$ and positive $j$. They partition the nonnegative quadrant. At $(x,y)$ in one of them write $v=(x+y)/b$, $w=y/b$. The discrete saving lower bound is at least $(bF_*(v,w)-20)_+$, since $2C'+A'+9<20$. The density factor is at least $\ell(v-w)-1/(2b)$. A rectangle meeting the positive support has $j<(20/63)b+1<b/3$ and $d+j<(20/43)b+2$, so the distinctness and bounded-center statements apply to its indexed samples. Multiplying the lower bounds gives at least $bF_*(v,w)\ell(v-w)-10$, from $F_*<2$ and $20\ell+F_*/2<10$, also when the lower bound is zero. The two signs cancel the area-two factor. With $dx\,dy=b^2dv\,dw$ and support area below $1/2$, the expected saving is at least $b^3(I_\ell-5/b)/\sigma_+$, where
+\[
+ I_\ell=\int_0^{20/43}\int_0^{\min(v,(A'-C'v)/A')}(A'-C'v-A'w)\ell(v-w)\,dw\,dv .
+\]
+Substitute $u=v-w$ on the saving triangle, with Jacobian one. The positive range in $w$ is $[0,(A'-C'u)/(A'+C')]$ and $0\le u\le L=A'/C'=20/43$. Integrating the saving first in $w$ gives
+\[
+ I_\ell=\int_0^L\frac{(A'-C'u)^2\ell(u)}{2(A'+C')}\,du
+=\frac{A'^2}{A'+C'}\sum_{i=0}^2\frac{c_i L^{i+1}}{(i+1)(i+2)(i+3)}
+=\frac{208933228313}{11307684307500},
+\]
+Here \((c_0,c_1,c_2)=(55507/140000,0,-216711/625000)\) are the coefficients of \(\ell\). Expanding \((1-u/L)^2\) gives \(L^{i+1}(1/(i+1)-2/(i+2)+1/(i+3))\); multiplying the three indicated fractions gives the displayed \(I_\ell\). Since \(b\ge a>2^{48}\), the saved coefficient of \(\sqrt{\sigma_+}\) is at least
+\[
+ \frac{131}{100}\frac{1144552}{10^6}
+     \left(\frac{208933228313}{11307684307500}-\frac5{2^{48}}\right)
+ >\frac{277038}{10^7}.
+\]
+The inequality uses only multiplication by positive integers. Therefore the anchor's combined schedule needs at most \((16516962/10^7)\sqrt{\sigma_+}+4096\) expected ordinary candidate positions, since \(16794000/10^7-277038/10^7=16516962/10^7\).
+
+### Native signed names and their exact verification
+
+For the group-oracle analysis the protected signed name is an exact sign class. Its native BN254 realization below uses the same six-field-product recurrence for each ordinary candidate. Let \(p\) be the native base-field prime and \(q\) the protected group order. With the BN254 integer \(v=4965661367192848881\) they are
+\[
+ p=36v^4+36v^3+24v^2+6v+1,\qquad
+ q=36v^4+36v^3+18v^2+6v+1 .
+\]
+In particular \(p>2^{253}\) and \(q\mid p^6+1\). In fact \(p\equiv6v^2\bmod q\), and
+\[
+ 1296v^8-36v^4+1
+ = (36v^4+36v^3+18v^2+6v+1)(36v^4-36v^3+18v^2-6v+1).
+\]
+It follows that \(q\mid p^4-p^2+1\), whose product by \(p^2+1\) is \(p^6+1\). Thus on the target subgroup \(Y^{p^6}=Y^{-1}\). The map \(Y\mapsto Y^{p^6}\) is a fixed base-field linear map on the native degree-twelve representation. The sign class of \(Y\) is determined by \((Y+Y^{-1})/2\): \(Y,Y^{-1}\) are exactly the roots of the corresponding monic quadratic, with multiplicities if they coincide.
+
+Choose a uniform linear form \(L\) on the twelve native coordinates independently of the ciphertext and witness. For an arithmetic progression of multiplicative group elements \(Y_i=Y_0 Z^i\), let \(u_i=L((Y_i+Y_i^{-1})/2)\). Each progression uses a separate state consisting of twelve consecutive \(u_i\) and its stride. The polynomial \(\prod_{j=0}^{11}(T-Z^{p^j})\) has base-field coefficients by invariance under Frobenius. Its multiset of roots is closed under reciprocal, has product one, and includes \(Z,Z^{-1}\), so its coefficients \(c_j\) satisfy \(c_0=c_{12}=1\), \(c_j=c_{12-j}\). Applying the recurrence to the two exponentials and then the linear projection yields
+\[
+ u_{i+12}=-u_i-c_6u_{i+6}-\sum_{j=1}^{5}c_j(u_{i+j}+u_{i+12-j}).
+\]
+The update uses six products and the indicated additions. Store the full canonical representative of \(u_i\) as a table key and keep every index in a colliding bucket. The full-width table keys retain the six-product update. Stored index comparisons and full-key dictionary operations have no field products. Charge six even for each of the initial output positions, and additionally charge their exact native setup below.
+
+At each insertion check the eligible pairs with the opposite list or with a distinct-center giant in the same list. For every equal projection key replay the two underlying native elements from their stored starts, strides and indices by scalar exponentiation. Compare the full native coordinate tuples both directly and after the one fixed \(p^6\) map, using the group law. Output only after a valid equality with the required signed relation and an exact check against the original target. For a giant pair, if two centers are distinct but their residues coincide with the same sign, their center difference would be a nonzero multiple of \(q\), excluded by the sizes below. Thus their equal sign class gives the opposite-residue equality and determines the midpoint. For a baby and giant the equality gives the center plus or minus the baby index; the same verification selects its sign. An exact equality at valid distinct indices in the bounded ordinary search therefore terminates with the true integer. The tables keep the information necessary for that termination regardless of the projection. Stopping the schedule at the first valid match can only shorten the planned prefix through its guaranteed ordinary match.
+
+The index bounds for all streams are below \(2^{70}\). For the anchor the unconditional bound \(|X|<H/2\) gives at most \(b+3\) babies and at most \(U_s b+5+|X|/b\) giants through its ordinary match. Here \(H<2^{115}\), \(2^{48}<b<2^{54}\). For the increments the terminal sweep uses at most \((1+21/25)b+13\) entries with the same absolute bounds on \(b\). All trial centers and their baby displacements that can occur in these prefixes have magnitude less than \(H\): a nearest-center prefix has centers at most \(|X|+2b+2\) in magnitude, and any extra during the initial mixed schedule are bounded by \(3(b+1)^2\) since it uses fewer than \(b+9\) giant ordinals there. Adding any baby index in either case leaves magnitude below \(H\), using \(b^2<180g\), \(b>2^{48}\) and \(H>441693g\). The range also contains the midpoint of any two such centers. These bounds exclude any modular alias of the matching integer, since \(2H+1<q\).
+
+For fixed ciphertext and witness the planned signed classes through the ordinary matches do not depend on \(L\). Each eligible unequal-class pair in those prefixes has distinct symmetrized elements, so its projection difference is uniform over \(\mathbb F_p\). Its equality probability is exactly \(1/p\), because a uniform linear form evaluated on a nonzero vector is uniform. Every actual false replay comes from one of these planned pairs. The expectation of their number over all three logs is at most \(3\cdot2^{140}/p\) by summing over pairs. A replay uses at most two 254-bit binary powers, two multiplications by the starts and one \(p^6\) matrix, so costs less than \(2^{22}\) base-field products using the 1872-product native bound below. Thus all false replays together cost less than one base-field product in expectation. The bound is unconditional because it holds for every fixed ciphertext and witness. It also bounds the number of false replay group multiplications in expectation by one.
+
+Include a fixed allowance of \(10000\) ordinary native products per log for setup and the one terminal exact comparison. There are three progression states (one baby and two signed giant strides), each with at most 12 initial exact native values. Computing three strides needs at most \(3\cdot508\) ordinary products and the initial values at most 36. To form one stride polynomial, apply at most eleven Frobenius maps of at most 144 base products and multiply twelve linear factors successively, at most \(1+\cdots+12=78\) native products even charging multiplication by one. Symmetrization and the linear form of each initial value take a fixed \(p^6\) map and at most twelve base products, plus one multiplication by one half per native coordinate. The terminal comparison needs two powers and at most one further 254-bit power to verify the signed result, with at most ten extra native operations. Counting each linear map conservatively as one 1872-product allowance, and charging twelve further such allowances per initial value for its remaining scalar work, the total is less than \(10000\). The earlier ledger includes this allowance at the full native extension cost. Abstract group oracle names retain the protected authorization, and neither the table keys nor the replay modify the encryption experiment.
+
+For the pointwise search bound, run a second ordinary traversal alongside the signed table. At widths \(b=1,2,4,\ldots\) construct the baby table of length \(b\) and scan the giants with stride \(b\) in the interval \(-b\le j\le b\), using exact full group equality. The intervals \(jb+[0,b-1]\) cover all \(|X|\le b^2\). Compute both signed strides by repeated addition of \(P\) or \(-P\), and precompute the latter by ordinary exponentiation. Only accept a match whose integer lies in \([-H,H]\), which by \(2H+1<q\) guarantees correctness. Each stage uses \(O(b)\) ordinary group multiplications and table actions. The first covering stage occurs at \(b\le2\sqrt{|X|+1}\), and the sum of earlier widths is smaller than that \(b\). This traversal thus has pointwise cost \(O(\sqrt{|X|+1})\) plus a fixed initialization.
+
+Maintain the second traversal every ten million primary primitive actions. Count one primitive action for each primary candidate insertion and one for each replay group multiplication, splitting every exponentiation into its constituent multiplications. Give the second traversal two individual actions initially and two after each block, stopping both when either finds the exact result. Its own register operations and lookups use no field products, and every group multiplication is counted as one action at the full 1872-product upper bound. Since the auxiliary full-key traversal finishes after \(O(\sqrt{|X|+1})\) primitive actions, the schedule bounds the number of group operations of the union by the same order even when the primary projection creates arbitrarily many collisions. Setup and the one verified terminal match have the independent fixed allowance above.
+
+Let \(T\) be the planned ordinary candidate count before verification and \(F\) the number of full group multiplications in false replays, ignoring any earlier stop by the auxiliary traversal. By the native bound \(\mathbb E F<1\) and the expected total of all false replay field products is less than one. The auxiliary schedule uses at most \(2+2(T+F)/10^7\) group multiplications. Hence the expected field cost per log, apart from the fixed setup and terminal allowance, is at most
+\[
+ 6(1+624/10^7)\mathbb E T+3745+3744/10^7 .
+\]
+At the anchor, \(\mathbb E T\le(16516962/10^7)\sqrt{\sigma_+}+4096\), so this is below \(6(16517995/10^7)\sqrt{\sigma_+}\). For an increment, \(\mathbb E T\le(12987/10000)\sqrt{W/2}+256\), giving a bound below \(6(129879/100000)\sqrt{W/2}\). If \(a_j\) is the charged coefficient and \(t_j\) its ordinary coefficient, the two differences \(a_j-(1+624/10^7)t_j\) are \(731741/3125000000000\) and \(56007/6250000000\). Multiplying either difference by \(6\cdot2^{48}\) exceeds \(10^7\), which exceeds \(6(1+624/10^7)\cdot4096+3745+3744/10^7\). This covers the additive terms at every allowed width. Adding the three bounds gives \(6(37/20)\sqrt{\mathrm{search\_spread}}\). This bound charges six products for each ordinary candidate and includes the entire expected extra false-replay and auxiliary cost without changing the elementary candidate tariff.
+
+For field work outside the ordinary candidate positions, the source sums, MSMs, pairings, and scalar polynomial computation are in n1 and the operation amendments. Each of four full corners needs at most \(J+J_0+J_1+1\) target accumulations and one subtraction to combine its pairings. Each of three search inputs needs at most two scalar exponentiations of at most 508 multiplications and two target subtractions. The final recovery uses at most two more target operations after its pairing. Charge up to 508 additional ordinary multiplications per inverse for at most twelve inversions, plus \(30000\) ordinary multiplications for the fixed signed-search setup and sign checks. P1 gives \(J\le\lceil(U-1)/\nu\rceil+\lceil(U_e-2)/\nu\rceil=9678\) for every allowed span. Since \(J_0+J_1=63\), the ordinary target count is bounded by
+\[
+ 4(J+J_0+J_1)+3064+12\cdot508+30000\le80000.
+\]
+The corresponding base-field cost is below \(150\cdot10^6\) using 1872 products per ordinary target multiplication. The four scalar polynomial preparations take at most \(5958099696\) products. Allow another \(700\cdot10^6\) operations for the deterministic completion, including every auxiliary product as in C5.
+
+Allow another \(1000000\) base products for the final unbatched G2 power, even though its 508 steps fit the group addition count. For addition of distinct noninverse points use the slope \((y'-y)/(x'-x)\) and for doubling the slope \(3x^2/(2y)\), then compute \(x''=s^2-x-x'\) and \(y''=s(x-x'')-y\). Identity and opposite-point cases require no inversion. Six quadratic-extension products or squares take at most 24 base products. A quadratic-extension inverse uses a conjugate, norm and two products with the inverse norm, at most eight further products plus a 362-product base-field inverse. All 508 steps thus take at most \(508(24+8+362)<1000000\). The four polynomial preparations, \(700000000\) completion products, \(149760000\) fixed native products, \(6000000\) basis products and the final \(1000000\) together cost at most \(6814859696<632000000+6600000000\le632000000+m\). The selector in n1 uses only the counted constant number of first-source additions and tests. With the basis conversion allowance below, this gives the outside-search operation bounds in Proposition 5.7(c) and the decryption consequence of Corollary 5.8(c) on the selected domain using the fixed-shape dispatch explained in C7. The three signed traversals give its separate bounded-search expected work.
+
+### Target group arithmetic in the scalar ledger
+
+Use the native degree-twelve field of the unchanged target group and fix a public basis \(e_0,\ldots,e_{11}\) over its native base field. The constants \(c_{a b j}\) are the actual coordinates specified by \(e_a e_b=\sum_{j=0}^{11} c_{a b j}e_j\). They are stored once for the fixed field. Given variable coordinates \((u_a)\) and \((v_b)\), form all 144 products \(p_{a b}=u_a v_b\); for each output coordinate accumulate \(\sum_{a,b}c_{a b j}p_{a b}\). There are at most \(144+12\cdot144=1872\) scalar products, with additions and signs as indicated, and the result is the exact product in the native field. The target group uses this multiplication in the native field. A change from any fixed output basis of the native pairing to this basis is a fixed 12-by-12 linear map and takes at most 144 scalar products. A group inverse is exponentiation to \(q-1\) using at most 508 of the just-described products since \(q<2^{254}\). These are the actual auxiliary and finalized arithmetic operations. The protected tariff for each ordinary signed candidate is still six products, without a revised unit or native batching.
+
+The conversion allowance outside the full search line includes one map per executed pairing, plus up to twenty maps for the protected target slot, fixed bases and final output. The number of pairings is at most \(4(J+J_0+J_1)+8\) by its amendment. With \(J\le9678\) and \(J_0+J_1=63\), this is fewer than \(40{,}000\) maps and costs less than \(6\cdot10^6\) base products. In the three searches, the candidate and auxiliary tables share this basis from their fixed initial group inputs. There are no per-candidate basis conversions. This extra bound plus the displayed scalar preparation, completion work and ordinary target counts still fits \(632000000+m\) on every run outside the full search.
+
+### Complete bounded-search efficiency
+
+For a ciphertext produced by the stated encryption and a valid witness, the bounded search returns its three centered logs and their total magnitude \(U=|X_0|+|X_1|+|X_2|\), computed by integer absolute values and addition. The signed target-corner mask is reconstructed only in the subsequent key combination. For the complete bounded search, the proved per-log auxiliary schedule and Cauchy--Schwarz give a pointwise cost in group operations bounded by
+\[
+ O\left(\sum_{i=0}^2\sqrt{|X_i|+1}+\log q\right)
+ \subseteq O(\sqrt{U+1})
+\]
+in the fixed protected field, since the sum is at most \(\sqrt{3(U+3)}\) and \(q<2^{254}\). The preceding triangle-inequality bound applies to the RMS of the returned \(U\). The expected table work, all constant setup, and the actual field, source and pairing charges obey the preceding ledgers, with the protected six-product price and the protected \(37/20\) factor. These pointwise, RMS and average statements replace the search portion of Proposition 5.7(d) for the current three-log decoder.
+
+## Amendment Ncmp
+
+Retain \(\theta=3/(4g)\) for the universal Euclidean heavy-stack result. For the actual monitor let \(\theta_c=117063590/(100000000000g^2)\) and use
+\[
+ N_{\rm cmp}(u)=\bigl(uL/2+u(u+2)/8\bigr)
+                 \frac{\theta_c+\varepsilon_f}{\theta+\varepsilon_f}.
+\]
+The denominator is positive. The product \(N_{\rm cmp}(u)(\theta+\varepsilon_f)\) is the ordinary slot count at the lower cutoff with its polynomial failure allowance. Fix the seed and the seed-oracle table. The private encryption coins and shifts retain the independent laws in C7. Every low-fiber comparison has atom at most \(\theta_c\), and every comparison with greater fiber mass has the classification proved in C7, including the interval below the raw cutoff. The bound applies for every fixed seed and live block.
+
+### Coupled transcript and comparison count
+
+Run initially with an independent uniform masked message \(h\), taking all random-oracle outputs other than the key exception independently. To recover the law for a fixed message \(m_b\), set the target's oracle response to \(h\oplus m_b\). Until that particular query, its answer excluded, the two transcripts are identical on common coins. Thus the event of a target query and the first preceding marked events may be measured on the uniform-mask run, which need not know whether a particular key-oracle query hits when producing its answers.
+
+For this analysis maintain a formal table for each group. A formal entry denotes the exponent polynomial, with the factors and search coordinates of C7 and with independent symbols for new valid guessed labels. Reuse names for formally equal polynomials. For a new formal value, choose a uniformly unused, untested name of that group. For a previously unseen string used as an operand, if \(k'\) names have assigned valid entries and \(t'\) names are already known invalid, its probability of validity is
+\[
+ \frac{q-k'}{2^{\ell_{\mathsf{lab}}}-k'-t'} .
+\]
+If it is valid, introduce a new independent uniform field variable as a trial value. This follows from the uniform injection: on the remaining strings the image is a uniform subset of the requisite size, and the injection on those images is a uniform bijection to unused values. Labels previously tested invalid remain invalid. Keep the protected name authorization on target-group strings. Its initially eligible labels are the one received target ciphertext label and the target generator, and thereafter the outputs of answered addition, scalar multiplication, or pairing calls. Reject a name query on any other input label, even if already tested valid. On an authorized name query on \(x\), return the unordered pair of its already assigned label and the label of its inverse. Compute the latter by negating the formal expression and reuse a name for an existing formal inverse, or assign an unused name by the same injection rule. The inverse-only output does not become eligible until an ordinary arithmetic call returns it. In particular a name call creates at most one new entry and its inverse computation requires no extra guess variable. The formal simulation ignores the trial values when choosing answers, and uses the group formulas on symbolic operands. If the trial value collides with any already assigned value, mark a redraw and couple the actual oracle using an unused value as required. This couples correctly because the uniform trial conditional on avoiding those values is uniform on the remaining values. If there is no redraw and no distinct formal entries evaluate to the same field value, the real and symbolic oracles use identical names, validity outcomes and operation results. The assertion follows by induction at each assignment or validity test using the same injection law. The symbolic transcript, with its random-oracle answers, names, validity choices and adversary coins fixed, fixes the comparisons without constraining the private exponent coins, effective-mask draws, or guessed-value variables. This permits a union bound on that unstopped transcript, without conditioning on the absence of earlier polynomial coincidences. Actual and symbolic transcripts agree at least until the first marked event on their coupling.
+
+At initialization, distinct same-group formal expressions remain nonidentical at every fixed effective-mask value. This is the source assertion in C7 and, for the initial target group, the two search-independent expressions. The probability of their first actual collision is at most \(\sum_{s}\binom{L_s}{2}\varepsilon_f\). A comparison of the key with an initial target entry is a nonzero search-independent polynomial difference: the generator is constant and the ciphertext's target item has the independently variable coefficient \(\alpha\). The extra \(L\varepsilon_f\) term also covers these. Identically equal received labels are assigned the same name and are not charged. The protected \(L_1,L_2,L_T\) are upper bounds on the counts of received labels here, since \(L_1\ge n_1+1,\ L_2\ge 2n_2+1\) and \(L_T=2\).
+
+After initialization a guess-free comparison that depends on effective-mask values can only arise in the target group. At the \(j\)-th call its new result can be compared against at most \(L+j-1\) earlier received or result entries and the target. It can also be compared against a pure guessed variable. At most one pure guess can give a guess-free difference, since if two could, subtracting the differences gives the difference of two distinct independent guess variables. Thus there are at most \(L+j+1\) such charged comparisons for call \(j\). The sum is \(QL+Q(Q+3)/2\le(u/2)L+u(u+2)/8\) since \(u/2=Q+1\), with difference \(L+1\). For each guess-free formally different expression, if it is a fixed-effective-mask identity with guessing probability at most \(\theta_c\), that case occurs with probability at most \(117063590/(100000000000g^2)\) on the effective-mask law. A fixed-effective-mask identity with greater fiber mass is good. Its mark kernel and classification use the ordinary space \(V\), and its search fiber determines the mass. The extractor handles these good marks. Off any fixed-effective-mask identity, the actual coincidence probability is at most \(\varepsilon_f\) by C7. Thus the stated product bounds the charged portion, including a search-independent formal difference with no identity.
+
+For an expression genuinely depending on guess variables, its nonlinear dependence in the target group has degree at most one in each guess from either source. A product of two distinct source-sector guesses, or a target guess, has constant coefficient. A single-source guess has as its coefficient an aggregate expression in the other source. If a surviving aggregate is formally nonzero, the fixed-effective-mask source assertion proves that it is nonzero as a private-coin polynomial for every fixed effective mask. Consequently any genuinely guess-dependent difference is a nonzero polynomial at fixed effective masks in the private coins and actual independent uniform guess values. Its coincidence probability is at most \(\varepsilon_f\) by the degree bound. The same argument for one source group uses its linear dependence on guesses with constant coefficients. This accounts also for a redraw by comparing its fresh uniform guess variable to an older entry. There are at most \(L+3Q\) entries or tested strings from the generic operations, as a call can touch two operand names and a result. Hence counting all pairs and each comparison with the key is bounded by \(\binom{L+3u}{2}+L+3u\). Overcounting cross-group pairs only enlarges the bound. All cases involving actual equalities with a prior name or key are included. These arguments prove the full amended charged-mark estimate
+\[
+ \Pr[\text{charged first mark}]
+ \le N_{\rm cmp}(u)(\theta+\varepsilon_f)
+      +\left(\binom{L+3u}{2}+L+3u\right)\varepsilon_f .
+\]
+
+A first mark from a raw unused-string key guess requires that the target label is still unassigned. When it has been assigned, a query using an unused string cannot hit it. For each such query condition on the unstopped symbolic prefix, including the validity tests and assignments to that point, and on the evaluated exponents for which no prior group collision occurred. A remaining target value has a uniform name among untouched strings by the uniform injection, since fixing the evaluated exponents fixes only which field values are assigned and distinguishes no unused string. Ignore earlier key-query misses in this conditioning, because the uniform-mask symbolic answers do not test them. A name marked invalid cannot be the target. Count every \(Q_H\le2^\lambda\) query with the lower bound \(N_{\rm free}=2^{\ell_{\mathsf{lab}}}-L-3\cdot2^{\lambda+1}-1>0\) on untouched strings, giving probability at most \(Q_H/N_{\rm free}\) for a guessed first mark. This bound uses a prefix before any prior marked event and does not require that later operations never collide. Uniform random-oracle coupling adds no error.
+
+
+
+### Ledger and extractability consequences
+
+A target query using an assigned label without a prior mark would require a formal expression for the key, which C7 excludes. Therefore every such event has an initial coincidence, a charged mark, a guessed-name mark, or a good mark. The first three probabilities are bounded above. Targets proves that the probability of a good first mark and extractor failure is at most \(2/q\), conditional on any marked run apart from independent extractor probes. The protected \((8u+8)\varepsilon_f\) term covers it since \(\varepsilon_f\ge1/q\). The \(Q_H/N_{\rm free}\) bound fits the protected label term, and the other original positive terms are not needed for a smaller sum. Thus \(f_b\le E(2Q+2)+s_b\), including any nonnegative value of the explicit reduction advantage. It holds in the full random-oracle and encryption experiment by averaging the conditional bound.
+
+The protected \(E(u)\) with this amended \(N_{\rm cmp}\) is quadratic with nonnegative coefficients: the denominator and \(N_{\rm free}\) are positive, \(L\ge1\), and the expanded binomial polynomial has nonnegative coefficients. If both P5 tests hold, then \(E(2Q+2)-(Q+1)/2^\lambda\) is convex and nonpositive at \(Q=0\) and \(Q=2^\lambda-1\). It is thus nonpositive throughout their interval. The original numerical side condition used the original comparison count. With the amended \(N_{\rm cmp}\), the coefficient of the comparison-slot count in \(E\) is \(\theta_c+\varepsilon_f\). The difference between \(u=2\) and \(u=2^{\lambda+1}\) strictly bounds \(\theta_c<2^{1-2\lambda}\) by the second P5 endpoint, because the slot-count difference including its linear part exceeds \(2^{2\lambda-1}\). The chosen \(\theta_c\) also satisfies this directly. The comparison, name, and witness-sketch arguments use the same adversary class and random-oracle probability space. 
+
+For the bit experiment couple the two real messages with the common uniform \(h\) and all common random-oracle replies except at the target. Transcripts coincide up to its first query, so its probability \(p_T\) is the same for both messages, as are their answers and extractor decisions on runs without such a query. If \(f_b=\Pr[\mathsf{Tgt}\wedge\mathsf{Fail}\mid b]\), the correct-bit-and-failure contribution without a query is at most \((1-p_T)/2\), and the contribution with a query is at most \((f_0+f_1)/2\). Since \(p_T\ge(f_0+f_1)/2\), their sum is at most \(1/2+(f_0+f_1)/4\). The extractability-error consequence and its running times are stated and proved in Targets. The generic degree and view assumptions of the replaced monitored-game calculations are exactly the ones proved in C7; the random-oracle and injection support, and the relation of those bounds to P5, are unchanged.
+
+## Targets
+
+Fix an admissible parameter set, the protected external statement and all valid evaluation points, either bit and its message, and any adversary in the stated experiment with \(Q<2^\lambda\) group calls and at most \(2^\lambda\) queries to each oracle. The encryption algorithms, target slots, coefficient maps, and exact decoder have been specified above independently of the scored subgroup choice.
+
+### Correctness with error \(2/q\)
+
+For each exterior witness compute the deterministic binary completion using the fixed power-moment matrix in Bsearch. Apply the first-source selection rule in n1. This fixes the two selection tags jointly for the four key-tag corners. All sixteen tag choices are internally admissible by D. The chosen three key-zero corners have nonzero step bases on every run, by the support of the private evaluation point and the four-shift argument. The three centered searches therefore recover the exact anchor and increments by search_spread. Undoing their public centers and combining them yields the exact raw mask at the key corner with the same selection tags. Substitution into the pairing identity in C7 gives \([\kappa]_T\), including when the key corner's own first-source sum is zero. The key weight is one, hence the failure probability is zero and at most \(2/q\). The algorithm then uses the same key oracle and message decoding.
+
+### Extraction, reductions and complexity
+
+Use three independent uniform column vectors \(b^{(1)},b^{(2)},b^{(3)}\) on the ordinary coordinate space. They are independent of all simulator, seed and adversary coins. For each G1 record, store its formal coefficient vector on the ordinary \(L_i\) list. For each G2 record, store the three dot products of its coefficients on the ordinary \(R_i\) list with those column vectors. Other received operands, including powers, corrections, the step generator and the target item, start with zero records. Guessed operand variables have zero record. Use the same linear operations as their group expressions. A pairing gives the three products of the left vector and the three stored right scalars; their columns are the sketches of the outer-product matrix for that expression. Thus any target record obtained by additions, scalings or pairs has the three vectors \(Wb^{(j)}\). A name inverse negates the original record, giving the same invariant. Store initial one-hot vectors by index, materializing on first use.
+
+At each computed target result test its own record and the difference with a retained record for a reused label. Also test received target records, which are zero, and name-inverse records on assignment. For this mode the test inspects the three columns separately: normalize any column with nonzero homogeneous entry to that coordinate one, then verify the Boolean bits and the exterior system on the first \(N+1\) coordinates. Return the exterior witness only after these checks. Otherwise continue and eventually output \(\bot\). Initial and subsequent choices make a deterministic algorithm once the probes are fixed. It always returns a witness or \(\bot\) and does not inspect RO queries or the adversary's output.
+
+Before a first mark all formally equal target expressions have the same matrix \(W\). Indeed their formal difference has zero search view by C7, implying zero \(W\), and setting guessed symbols to zero preserves formal equality. Formally equal source records likewise agree after guessed symbols are zero, because the ordinary left and right polynomial lists have independent coefficients in their own distinguished scale sectors, by the spans in D. Thus by induction the retained record and the newly evaluated expression have their correct formal sketches until the first marked comparison. At a good difference mark the guess-free difference is exactly the expression whose \(W\) is being tested, including the case of a previous pure guess with the zero record. At a good key mark the record that obtained the key label is already tested, because all assigned records are tested at their creation and an initial one cannot have nonzero \(W\). This proves the amended record and first-mark test implications. If the extraction algorithm ever finds an earlier witness, that only reduces its failure probability.
+
+For any nonzero ordinary usable stack passing the exterior tests and having a kernel-free relative row space of dimension at most three, C7 gives \(W=\lambda_0 ww^\top\) with \(\lambda_0\ne0\) and a normalized Boolean witness \(w\), so \(Wb^{(j)}=\lambda_0 w(w^\top b^{(j)})\). The three scalar products are independent uniform elements, since \(w\ne0\). All are zero with probability \(q^{-3}<2/q\); every nonzero column normalizes to \(w\) and passes. The same argument applies to every actual good mark, by the rank-one result in C7. Conditioning on a marked run fixes \(W\) independently of extractor probes. Hence \(\Pr[\text{good first mark}\wedge\mathsf{Fail}]\le2/q\). Each update and normalization uses \(O(N+31777)\) scalar operations and a test uses \(O(N+|S|)\). Lazy initialization takes \(O(L+N)\), giving the protected extractor complexity upper bound \(O((Q+1)(nN+|S|)+L)\).
+
+For the full relative B.16(c) test on an arbitrary nonzero usable stack of dimension at most three with a kernel-free row space, the classification in C7 gives a single normalized witness and proportional cells, at least one nonzero. Independent probes for each cell give independent uniform scalars on the witness line after summation across cells, because conditioning on all probes but a coordinate of one nonzero cell leaves a nonzero coefficient of the remaining coordinate. For probes uniform over \(K\) the failure probability is \((q^2)^{-3}\). For ordinary base-field cells and base-field probes it is \(q^{-3}\) by the same argument. Hence the prescribed \(2/q\) bound holds for the full relative kernel-free domain and for the actual scalar implementation.
+
+For bit \(b\) receive the uniform scalar challenge of width \(N+31777\), sample a seed, and program its live block with the corresponding challenge entries, as in ell. Other seed answers and the key oracle are lazy with their exact laws. The private evaluation trials reuse the fixed power-moment directions and the live challenge, and independently sample only the required private evaluation variables. Generate the ciphertext for \(m_b\), run the adversary once and ignore its output. The distributions exactly match the experiment because all programmed responses are jointly uniform and private coins, queries and repeated addresses have their stated joint law. The actual group oracle including name authorization and inverse output is implemented by the lazy injection of Ncmp. Use independent trial points for private monitoring and recovery and no access to the adversary's RO-query transcript.
+
+For detection, run the private evaluated record updates with guessed symbols set to zero. At a reused target result test the computed value against the stored value. Also take the record for the key label if it occurs. Until the first marked expression, formal records remain equal wherever reused, so no spurious private inequality can precede the first mark. A first difference mark is defined only for a guess-free and formally unequal difference. Its record difference is therefore a nonzero polynomial, including when the mark is charged, and evaluates to zero at a private point with probability at most \(\varepsilon_f\) by the complete degree bound with independent uniform formal effective-mask coordinates. A first key mark with an expression has that expression in the key-label record by the same record invariant, with no detection error. Thus for every run whose first mark has an expression, at least one of the two attempted records is the required expression except with probability at most \(\varepsilon_f\). Redraw, guess-dependent collision, and raw name guess marks have no expression, and their probabilities are charged in Ncmp.
+
+At a good mark, the coefficient vector \(f=h v\) has \(h\) a nonzero polynomial and \(v\) spanning its common row space. Differentiating its target exponent in the formal effective-mask coordinates gives the gradient \((\delta s h)v\). At an independent private evaluation point, \(h\) is nonzero except with probability at most \(\varepsilon_f\) by the same degree argument (or by applying the bound to a fixed nonzero coordinate \(f_i\)). The scalar factors \(\delta,s\) are nonzero, so the gradient spans the ordinary space \(V\), and its \(K\)-span is the full relative row space. This is the recovery statement for the altered view. Compute the gradient by reverse accumulation of the saved scalar operations: for a product \(xy\) a derivative weight \(a\) contributes \(ay,ax\) to the inputs, and additions, known scalar multiplications and negation have their linear rules. Each forward and backward pass costs a constant number of operations per answered call, with independent evaluation of the input arrays and accumulation for ordinary coordinates outside the call cost. Use one common independent recovery point for the at most two candidate expressions. The claimed failure bound applies to the required expression at that same point. If the span intersects the kernel of the actual form nontrivially, select a nonzero vector in the intersection by linear algebra and try the radius-two lift. Before returning a putative solution, verify \(A\hat x=0\bmod q\) and its nonzero Euclidean norm at most two. Thus every nonfailure output is sound for the declared, programmed coefficient challenge.
+
+This explicit reduction has success probability \(s_b\). At any good first mark the ordinary space is \(\mathbb F_q w\) for a normalized Boolean witness with \(w_0=1\). The constant coefficient of \(Z(w)/J=1+T\langle a,w\rangle\) is one, so \(Z(w)\ne0\). For each nonzero \(c\in K\), relative linearity then gives \(Z(cw)=cZ(w)\ne0\). A good kernel first mark is impossible for every programmed seed matrix. In particular the original good-kernel charge of B.14(d) holds, since its left side is zero and its right side is nonnegative. The good no-kernel first marks obey the stated witness-failure bound. The recognition, recovery, law, and soundness statements use the same actual M1 instance. No other security assumption is used.
+
+For the finite reduction bound use
+\[
+ t+148Q+(d_R+5)Q_H+C_R+2T_{\rm LIFT},\qquad
+ C_R=8I+3L+2C_{\rm post}+C_{\rm set}+C_{\rm desc}.
+\]
+Here \(I\) is the fixed work of preparing initial values at one evaluation point, \(C_{\rm post}\) is fixed preparation and processing of one trial's gradient apart from the expression pass and lift, and \(C_{\rm set},C_{\rm desc}\) cover fixed setup and description. The implementation below uses the reduction's unit-operation model with table access, bounded uniform sampling, comparisons, register writes and field operations. It bounds its overhead on each execution.
+
+Keep three append-only tables per group. One records classified strings with their actual values or invalid status, one maps assigned exponent values to strings, and one maps strings with expression records to their first record. An independent append-only membership table stores the target name eligibility flags. Use the unit uniform sample from the complement of a table's keys for an unused value or string. The usual conditional injection law uses the numbers of unclassified strings and unassigned exponents, maintained in two integer counters.
+
+A fresh ordinary operand takes a status lookup, one bounded uniform integer draw and one comparison to decide validity. On validity sample an exponent from the complement of the assigned-exponent table, insert the status and reverse exponent entries, and update both counters. Rejection only inserts the invalid status and decrements the unclassified-string count. Classify both ordinary operands even if one causes rejection. An answered call gives a guessed operand its zero expression record if no record exists. For each operand allow at most sixteen unit operations including all of these actions and field or register reads and writes. Ineligible target names are rejected by the separate membership test. An eligible target name uses the same result routine for negation and returns the unordered pair. An inverse-only output never inserts in the eligibility table. An ordinary result inserts its flag if the group is the target, even if its label was already assigned.
+
+A result computation reads up to two actual and two private operand values, uses up to three arithmetic operations at each pair of values, and looks up the resulting actual exponent. A fresh exponent gets one uniform unused string and two insertions, followed by two counter updates. Allow six writes to log the gate and up to eight further actions for access to the first private record, the differing-value comparison and first-pair pointer, recording the expression if absent, updating the log index, eligibility and output. This is at most \(4+6+1+1+2+2+6+8=30\) operations. Allow seven more for any name-pair output or conditional branches. Inserting a record for a known label leaves the first value intact. Before the call loop, look up the true target exponent in the actual exponent table. If it was assigned while preparing the initial labels, reuse the existing label, record and eligibility. Otherwise sample its uniform hidden label and insert the status and exponent entries without either a monitor record or eligibility. Initialize its random-oracle response together with the masked message. This presamples a single injection value without exposing its label. A fresh key-oracle answer uses one lookup, sample and insertion. A fresh seed-oracle answer uses one lookup, \(d_R\) independent coordinate samples and insertion in the law of ell. Repeated entries take the lookup alone. This gives \((d_R+5)Q_H\) separately.
+
+For the common recovery point, evaluate the saved expression log forward, using at most three arithmetic or register operations per gate for the evaluated value. At each of the at most two reverse passes, zero every adjoint once. The two predecessor contributions each use at most a product with a derivative coefficient and an accumulation, with one further multiplication when directly contributing to a derivative leaf \(R_i\). Guessed inputs and other leaves have zero derivative. Addition, known scalar multiplication, inverse and pairing have the usual constant derivative rules on the logged values. The \(R_i\) leaf has derivative \(\delta s e_i\), so no dense leaf work occurs inside either pass. Direct indexed references access the saved operand values and adjoints. Charge up to three additional register actions in each reverse pass for reading its indexed record and loop bookkeeping. This gives at most \(3+2(1+6+3)=23\) operations per call for both trials. The overall variable call count is bounded by \(2\cdot16+37+23+12=104\le148\), allowing a separate twelve for all control actions, call dispatch, known statuses and index updates. When the target required a new reserved label, that label initially has no expression record or name eligibility. Its first observation as a valid guessed operand creates the usual zero record when used. Its first appearance as a result with no record is handled by the same record insertion as any new result. Later reuse always respects its retained expression and eligibility flag. The incoming calls, responses and operation logs fit the same per-call budget whether the oracle answers or rejects.
+
+Initial scalar values for the true run, detection point and common recovery point take at most three copies of \(I\). Initialization of label tables takes the indicated \(3L\) record allowance plus fixed work in \(C_{\rm set}\). Evaluating each QAP and correction list directly gives \(I=O((N+n)D)\). Fixed initialization includes the actual live programmed coefficient row, the deterministic generation of the public power-moment directions, ordinary and sparse exponent setup and mask-message preparation, and does not materialize inactive zero challenge inputs. Descriptions have \(O((N+n)D+\mu)\) processing time. Testing the base-field part of a relative kernel, selecting a kernel vector by fixed-size relative linear algebra, and normalizing a candidate cost at most fixed polynomial work in \(D,\log q\) per trial. The reduction may first solve \(v_0=\langle a,v\rangle=0\) in its recovered ordinary span, for which coordinates are base-field valued after normalization. If a relative kernel line is selected directly, test for a base-field representative by the coordinate ratios of msis_bound. Only one line per trial is lifted. For the only needed recovery guarantee on good runs the relative row space has rank one, so neither choice has a kernel. The fixed postprocessing accordingly fits \(C_{\rm post}=O((N+n)D)\) scalar work apart from lifting and polynomial bit arithmetic in \(\log q\); the number of recovered gradients is fixed. Two lifts and verification suffice. This proves the displayed finite bound and hence \(t+O(Q+d_RQ_H+\mu)+\operatorname{poly}(D,\log q)\), using the same three outside-guard conventions as C7.
+
+By Ncmp and the independent witness-sketch bound, for both bits
+\[
+ \Pr[\mathsf{Tgt}\wedge\mathsf{Fail}\mid b]\le E(2Q+2)+s_b
+       \le (Q+1)/2^\lambda+s_b .
+\]
+This establishes the extraction theorem for every exterior system of the guarded shape and every admissible public evaluation layout, for both message choices and both challenge bits. The extractor is sound on all inputs, and the extraction and reduction times are the bounds proved above. Correctness holds with zero error on every valid witness and coin draw. The rate in M1 is computed for the same uniform live-block challenge and Euclidean norm used in the two reductions.
+
+### Corollary 5.10 for the amended construction
+
+In the protected bit experiment the construction is extractable with error \(\delta(t,Q,Q_H)\) and extractor time \(O((Q+1)(nN+|S|)+L)\). Here \(t\) includes the adversary's description and advice, \(Q\) is the group-call bound, and \(Q_H\) bounds the queries to each random oracle. Set
+\[
+ \delta(t,Q,Q_H)=
+ \begin{cases}
+  (Q+1)/2^{\lambda+1}+\operatorname{Adv}_{\mathcal I}(t_R),
+       & Q<2^\lambda,\ Q_H\le2^\lambda,\\
+  1/2, &\text{otherwise},
+ \end{cases}
+ \qquad
+ t_R=t+O(Q+d_R Q_H+\mu)+\operatorname{poly}(D,\log q).
+\]
+The instance \(\mathcal I\) is the rank-one uniform scalar Module-SIS problem over the coefficient ring \(\mathbb F_q\), with \(N+31777\) columns and Euclidean radius two. Its task is to find a nonzero integer vector \(x\) of Euclidean length at most two with \(Ax=0\bmod q\) for the uniform input row \(A\). The maximum advantage \(\operatorname{Adv}_{\mathcal I}(t_R)\) is the largest success probability of an algorithm with any advice and total time at most \(t_R\) for that instance. Description and advice are included in the time. The two explicit reductions have that time bound and may carry the adversary's advice. They each run the adversary once and use the programmed live block and the lazy simulation above. Hence \(s_0,s_1\le\operatorname{Adv}_{\mathcal I}(t_R)\).
+
+To prove the error assertion within the caps, let \(f_b\) be the target-query-and-extractor-failure probability for bit \(b\) and \(p_T\) the common probability of reaching the target query. The two coupled transcripts agree through the query choice. On runs without the target query the bit and everything the adversary sees have the common law. The contribution to a correct guess with extractor failure there is at most \((1-p_T)/2\). On runs with the query the contribution is at most \((f_0+f_1)/2\). Since \(p_T\ge(f_0+f_1)/2\), their sum is at most \(1/2+(f_0+f_1)/4\). Substitute the two extraction inequalities to get \(1/2+(Q+1)/2^{\lambda+1}+(s_0+s_1)/4\le1/2+\delta(t,Q,Q_H)\). The explicit reductions account for the challenge width and norm in this bound. Outside the caps the event has probability at most one, which equals \(1/2+\delta\). Soundness and the extractor's stated time follow from its verification and fixed per-record work and do not use the caps.
