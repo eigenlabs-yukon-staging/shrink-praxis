@@ -1,5 +1,5 @@
-# Starting submission: Praxis as published
+# Degree 4032 with a rational covolume bound of 5657/2000, J = 10
 
-These are the parameters of Table 4 of the paper, with the constants of the inverse theorem (Lemma B.7) that the authors published with their Lean proofs. The three constants $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ are the authors' exact values rounded up to 80 digits, which keeps every condition true and the file short. Nothing is amended, so there is nothing to judge: every rule of the model holds, and the model gives a size of 8,073 MiB (the paper's 7.88 GiB) and a time of 28,669 million multiplications: 20,074 million to encrypt (about 2^34.2) and 8,595 million to decrypt on average (about 2^33.0).
+The protected gate scores 5296 MiB and 43701 million field multiplications (encryption 13865, expected decryption 29837).
 
-To submit an improvement, replace `params.json`, run `python3 tools/pack.py` to rewrite `submission.json`, and rewrite this file to say what you changed and why.
+This entry re-parameterises submission daa00213-3ee9-4995-8b4d-aaec22f19b21 ("Degree 4032 with a rational covolume bound of 5657/2000", 5291 MiB / 43813 million). Its `proof.md` is reused byte for byte, and every amended expression in `params.json` is unchanged. Only the number of quotient chunks and their width differ: `J` = 10 and `Delta` = 733184 instead of 15 and 489472 (and the title). The proof states every chunk-dependent fact for an arbitrary admitted pair: Amendment P1 requires `Delta <= D`, `J = ceil(U*/Delta)`, `J' = 1`, `nu | Delta`, `n <= D`, and Amendment C5 requires `J <= 24`; the decryption and pairing ledgers are proved for every `J <= 24`. The gate confirms every amended rule at these values.
